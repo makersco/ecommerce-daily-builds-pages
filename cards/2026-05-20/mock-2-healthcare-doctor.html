@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Anbarasi Sivakumar - Digital Card</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@keyframes meshShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes ecgFlow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(125deg, #0f0c29, #302b63, #24243e, #5b8def, #302b63, #0f0c29);
+  background-size: 400% 400%;
+  animation: meshShift 12s ease infinite;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+}
+
+.card-wrap {
+  width: 340px;
+  height: 200px;
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 0 auto;
+  position: relative;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.card-front {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.card-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
+.card-front::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(91, 141, 239, 0.35), transparent 70%);
+  filter: blur(60px);
+  animation: glowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ecg-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 200%;
+  height: 60px;
+  transform: translateY(-50%);
+  opacity: 0.08;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ecg-line svg {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  animation: ecgFlow 8s linear infinite;
+}
+
+.glow-orb-1 {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(91, 141, 239, 0.3), transparent 65%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.glow-orb-2 {
+  position: absolute;
+  top: 50%;
+  right: -30px;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, rgba(91, 141, 239, 0.25), transparent 70%);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(91, 141, 239, 0.13);
+  border: 1px solid rgba(91, 141, 239, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5b8def;
+  margin-bottom: 16px;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2px;
+}
+
+.company {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.card-back {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotateY(180deg);
+}
+
+.back-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.back-row:last-child {
+  margin-bottom: 0;
+}
+
+.back-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.tagline {
+  margin-top: auto;
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 300;
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.flip-hint {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 300;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card-wrap" onclick="this.querySelector('.card-inner').classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-front">
+        <div class="glow-orb-1"></div>
+        <div class="glow-orb-2"></div>
+        <div class="ecg-line">
+          <svg viewBox="0 0 340 60" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,30 20,30 25,20 30,40 35,25 40,30 340,30" fill="none" stroke="rgba(91,141,239,0.4)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="avatar">D</div>
+          <div class="card-content">
+            <div class="name">Dr. Anbarasi Sivakumar</div>
+            <div class="title">Consultant Cardiologist</div>
+            <div class="company">Pantai Heart & Vascular Centre</div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+      <div class="card-back">
+        <div>
+          <div class="back-row">
+            <svg class="back-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 15.46L13 8.46C12.45 7.91 11.55 7.91 11 8.46L3 15.46" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 20V10L8 10V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>+60 16-7720 3358</span>
+          </div>
+          <div class="back-row">
+            <svg class="back-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>anbarasi@pantaiheart.com.my</span>
+          </div>
+          <div class="back-row">
+            <svg class="back-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 21C16.418 21 20 17.418 20 13C20 8.582 16.418 5 12 5C7.582 5 4 8.582 4 13C4 17.418 7.582 21 12 21Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 8V13L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Bangsar, Kuala Lumpur</span>
+          </div>
+        </div>
+        <div class="tagline">Dedicated to exceptional cardiac care</div>
+      </div>
+    </div>
+  </div>
+  <div class="flip-hint">Tap to flip</div>
+</div>
+
+</body>
+</html>

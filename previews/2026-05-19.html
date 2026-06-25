@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loopvote — Momentum Engine</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0e0e10;
+  --bg-secondary: #16161a;
+  --bg-tertiary: #1c1c22;
+  --bg-elevated: #22222a;
+  --border: #2a2a32;
+  --border-strong: #353541;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #6b6b75;
+  --accent: #d97757;
+  --accent-hover: #e08a6e;
+  --accent-soft: rgba(217, 119, 87, 0.12);
+  --secondary: #b8456a;
+  --secondary-soft: rgba(184, 69, 106, 0.12);
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+body { font-family: 'Geist', -apple-system, sans-serif; background: var(--bg-primary); color: var(--text-primary); margin: 0; font-size: 14px; line-height: 1.5; }
+* { box-sizing: border-box; }
+
+.app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar { width: 240px; background: #0a0a0c; border-right: 1px solid #2a2a32; padding: 24px 16px; position: sticky; top: 0; height: 100vh; }
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar { height: 64px; padding: 0 32px; border-bottom: 1px solid #2a2a32; display: flex; align-items: center; justify-content: space-between; background: #0e0e10; }
+.page { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+.hidden { display: none !important; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.split-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.card { background: #16161a; border: 1px solid #2a2a32; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #a1a1aa; cursor: pointer; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 4px; transition: background 0.15s ease, color 0.15s ease; }
+.nav-item i { width: 16px; text-align: center; }
+.nav-item:hover { background: #1c1c22; color: #ffffff; }
+.nav-item.active { background: rgba(217, 119, 87, 0.12); color: #d97757; }
+.nav-item.active i { color: #d97757; }
+
+.post-card { transition: border-color 0.2s ease, transform 0.2s ease; }
+.post-card:hover { border-color: #d97757 !important; transform: translateY(-2px); }
+
+.vote-count { transition: transform 0.2s ease, color 0.2s ease; display: inline-block; }
+.vote-btn { transition: background 0.15s ease; }
+.vote-btn:hover { background: rgba(217, 119, 87, 0.24) !important; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 12px 16px; color: #6b6b75; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #2a2a32; }
+td { padding: 14px 16px; border-bottom: 1px solid #1c1c22; color: #e5e5e5; transition: background 0.1s ease; }
+tr:hover td { background: #1c1c22; }
+
+button { transition: background 0.15s ease, transform 0.1s ease; }
+button:active { transform: scale(0.98); }
+#new-thread-btn:hover { background: #e08a6e !important; }
+
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+.pulse-dot { animation: pulse 2s infinite; }
+
+input[type="range"] { accent-color: #d97757; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand" style="display:flex; align-items:center; gap:10px; padding:0 8px 24px 8px; border-bottom:1px solid #2a2a32; margin-bottom:16px;">
+      <div style="width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg, #d97757, #b8456a); display:flex; align-items:center; justify-content:center; font-weight:700; color:white;">L</div>
+      <div>
+        <div style="font-weight:600; font-size:15px;">Loopvote</div>
+        <div style="font-size:11px; color:#6b6b75;">Momentum v2.4</div>
+      </div>
+    </div>
+
+    <a class="nav-item active" data-page="momentum">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Momentum</span>
+    </a>
+    <a class="nav-item" data-page="threads">
+      <i class="fa-solid fa-comments"></i>
+      <span>Threads</span>
+    </a>
+    <a class="nav-item" data-page="signals">
+      <i class="fa-solid fa-magnifying-glass-chart"></i>
+      <span>Signals</span>
+    </a>
+    <a class="nav-item" data-page="controls">
+      <i class="fa-solid fa-sliders"></i>
+      <span>Controls</span>
+    </a>
+
+    <div style="margin-top:24px; padding:0 12px; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:#6b6b75; margin-bottom:8px;">Workspace</div>
+
+    <a class="nav-item" href="#">
+      <i class="fa-solid fa-users"></i>
+      <span>Team</span>
+    </a>
+    <a class="nav-item" href="#">
+      <i class="fa-solid fa-key"></i>
+      <span>API Keys</span>
+    </a>
+
+    <div style="position:absolute; bottom:24px; left:16px; right:16px; padding:12px; background:#16161a; border:1px solid #2a2a32; border-radius:10px; display:flex; align-items:center; gap:10px;">
+      <div style="width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#d97757,#b8456a); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px;">AZ</div>
+      <div style="min-width:0;">
+        <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Azman Ibrahim</div>
+        <div style="font-size:11px; color:#6b6b75;">Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <h1 id="page-title" style="font-size:18px; font-weight:600; margin:0;">Momentum Feed</h1>
+        <span style="padding:2px 8px; background:rgba(74,222,128,0.12); color:#4ade80; border-radius:12px; font-size:11px; font-weight:500;"><span class="pulse-dot">●</span> Live</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="position:relative;">
+          <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#6b6b75; font-size:12px;"></i>
+          <input type="text" placeholder="Search threads..." style="background:#16161a; border:1px solid #2a2a32; border-radius:8px; padding:8px 12px 8px 32px; color:#fff; font-size:13px; width:240px; font-family:inherit;">
+        </div>
+        <button id="new-thread-btn" style="background:#d97757; color:white; border:none; padding:8px 14px; border-radius:8px; font-weight:500; font-size:13px; cursor:pointer; font-family:inherit;"><i class="fa-solid fa-plus" style="margin-right:6px;"></i>New Thread</button>
+        <div style="width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#d97757,#b8456a); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px;">AZ</div>
+      </div>
+    </header>
+
+    <!-- PAGE 1: MOMENTUM -->
+    <div class="page" id="page-momentum">
+      <div class="stat-grid">
+        <div class="stat-card" style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+            <span style="font-size:12px; color:#a1a1aa; font-weight:500;">Active threads</span>
+            <span style="font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(74,222,128,0.12); color:#4ade80; font-weight:600;">+12%</span>
+          </div>
+          <div style="font-size:28px; font-weight:700; letter-spacing:-0.02em;">1,284</div>
+        </div>
+        <div class="stat-card" style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+            <span style="font-size:12px; color:#a1a1aa; font-weight:500;">Vote throughput</span>
+            <span style="font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(74,222,128,0.12); color:#4ade80; font-weight:600;">+8%</span>
+          </div>
+          <div style="font-size:28px; font-weight:700; letter-spacing:-0.02em;">RM 48,230</div>
+        </div>
+        <div class="stat-card" style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+            <span style="font-size:12px; color:#a1a1aa; font-weight:500;">Signal ratio</span>
+            <span style="font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(248,113,113,0.12); color:#f87171; font-weight:600;">-1.3%</span>
+          </div>
+          <div style="font-size:28px; font-weight:700; letter-spacing:-0.02em;">94.2%</div>
+        </div>
+        <div class="stat-card" style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+            <span style="font-size:12px; color:#a1a1aa; font-weight:500;">Avg decay window</span>
+            <span style="font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(74,222,128,0.12); color:#4ade80; font-weight:600;">+2 min</span>
+          </div>
+          <div style="font-size:28px; font-weight:700; letter-spacing:-0.02em;">23 min</div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3 style="font-size:14px; font-weight:600; margin:0 0 4px 0;">Velocity — Votes per Hour</h3>
+          <p style="font-size:12px; color:#6b6b75; margin:0 0 20px 0;">Top 6 trending threads (last 60 min)</p>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div style="width:140px; font-size:13px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">KLCC infra debate</div>
+            <div style="flex:1; height:24px; background:#0e0e10; border-radius:6px; overflow:hidden; position:relative;">
+              <div style="width:92%; height:100%; background:linear-gradient(90deg,#d97757,#b8456a); border-radius:6px;"></div>
+            </div>
+            <div style="width:60px; text-align:right; font-size:13px; font-weight:600;">487/h</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div style="width:140px; font-size:13px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ringgit hedging</div>
+            <div style="flex:1; height:24px; background:#0e0e10; border-radius:6px; overflow:hidden; position:relative;">
+              <div style="width:78%; height:100%; background:linear-gradient(90deg,#d97757,#b8456a); border-radius:6px;"></div>
+            </div>
+            <div style="width:60px; text-align:right; font-size:13px; font-weight:600;">412/h</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div style="width:140px; font-size:13px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Penang MRT route</div>
+            <div style="flex:1; height:24px; background:#0e0e10; border-radius:6px; overflow:hidden; position:relative;">
+              <div style="width:64%; height:100%; background:linear-gradient(90deg,#d97757,#b8456a); border-radius:6px;"></div>
+            </div>
+            <div style="width:60px; text-align:right; font-size:13px; font-weight:600;">338/h</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div style="width:140px; font-size:13px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Halal cert reform</div>
+            <div style="flex:1; height:24px; background:#0e0e10; border-radius:6px; overflow:hidden; position:relative;">
+              <div style="width:51%; height:100%; background:linear-gradient(90deg,#d97757,#b8456a); border-radius:6px;"></div>
+            </div>
+            <div style="width:60px; text-align:right; font-size:13px; font-weight:600;">269/h</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div style="width:140px; font-size:13px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Selangor budget</div>
+            <div style="flex:1; height:24px; background:#0e0e10; border-radius:6px; overflow:hidden; position:relative;">
+              <div style="width:42%; height:100%; background:linear-gradient(90deg,#d97757,#b8456a); border-radius:6px;"></div>
+            </div>
+            <div style="width:60px; text-align:right; font-size:13px; font-weight:600;">221/h</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div style="width:140px; font-size:13px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">GLC payout cap</div>
+            <div style="flex:1; height:24px; background:#0e0e10; border-radius:6px; overflow:hidden; position:relative;">
+              <div style="width:33%; height:100%; background:linear-gradient(90deg,#d97757,#b8456a); border-radius:6px;"></div>
+            </div>
+            <div style="width:60px; text-align:right; font-size:13px; font-weight:600;">174/h</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:14px; font-weight:600; margin:0 0 4px 0;">Reputation Weights</h3>
+          <p style="font-size:12px; color:#6b6b75; margin:0 0 20px 0;">Contributor distribution by tier</p>
+
+          <div style="display:flex; justify-content:center; margin:16px 0;">
+            <div style="width:180px; height:180px; border-radius:50%; background: conic-gradient(#d97757 0% 38%, #b8456a 38% 62%, #60a5fa 62% 84%, #6b6b75 84% 100%); display:flex; align-items:center; justify-content:center; position:relative;">
+              <div style="width:110px; height:110px; border-radius:50%; background:#16161a; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <div style="font-size:22px; font-weight:700;">3,847</div>
+                <div style="font-size:11px; color:#6b6b75;">contributors</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:8px;"><span style="width:10px; height:10px; border-radius:3px; background:#d97757;"></span><span style="font-size:13px;">Core</span></div>
+              <span style="font-size:13px; color:#a1a1aa; font-weight:500;">38%</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:8px;"><span style="width:10px; height:10px; border-radius:3px; background:#b8456a;"></span><span style="font-size:13px;">Trusted</span></div>
+              <span style="font-size:13px; color:#a1a1aa; font-weight:500;">24%</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:8px;"><span style="width:10px; height:10px; border-radius:3px; background:#60a5fa;"></span><span style="font-size:13px;">New</span></div>
+              <span style="font-size:13px; color:#a1a1aa; font-weight:500;">22%</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:8px;"><span style="width:10px; height:10px; border-radius:3px; background:#6b6b75;"></span><span style="font-size:13px;">Muted</span></div>
+              <span style="font-size:13px; color:#a1a1aa; font-weight:500;">16%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="post-card" style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:20px; display:flex; gap:16px;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:4px; min-width:48px;">
+            <button class="vote-btn" style="background:rgba(217,119,87,0.12); color:#d97757; border:none; width:36px; height:32px; border-radius:8px; cursor:pointer; font-size:14px;"><i class="fa-solid fa-caret-up"></i></button>
+            <span class="vote-count" style="font-size:16px; font-weight:700;">847</span>
+            <span style="font-size:10px; color:#6b6b75;">▲ 124/h</span>
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span style="padding:2px 8px; background:rgba(74,222,128,0.12); color:#4ade80; border-radius:10px; font-size:11px; font-weight:600;">Rising</span>
+              <span style="font-size:12px; color:#6b6b75;">by Aisyah Rahman · 12m</span>
+            </div>
+            <h4 style="font-size:15px; font-weight:600; margin:0 0 6px 0;">Why KLCC's congestion pricing pilot will compound into a 2027 referendum</h4>
+            <p style="font-size:13px; color:#a1a1aa; margin:0 0 12px 0;">If we model the decay against the MRT3 timeline, Tun Razak Exchange becomes the dominant vote sink within 6 weeks...</p>
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div style="display:flex;">
+                <div style="width:24px; height:24px; border-radius:50%; background:#d97757; border:2px solid #16161a; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">A</div>
+                <div style="width:24px; height:24px; border-radius:50%; background:#b8456a; border:2px solid #16161a; margin-left:-8px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">T</div>
+                <div style="width:24px; height:24px; border-radius:50%; background:#60a5fa; border:2px solid #16161a; margin-left:-8px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">S</div>
+                <span style="font-size:11px; color:#6b6b75; margin-left:8px;">+12</span>
+              </div>
+              <span style="font-size:12px; color:#6b6b75;"><i class="fa-solid fa-comment" style="margin-right:4px;"></i>47 replies</span>
+              <div style="flex:1; height:24px;">
+                <svg width="100" height="24" viewBox="0 0 100 24" style="display:block;">
+                  <polyline points="0,18 12,15 24,16 36,10 48,12 60,6 72,8 84,4 100,2" fill="none" stroke="#d97757" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card" style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:20px; display:flex; gap:16px;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:4px; min-width:48px;">
+            <button class="vote-btn" style="background:rgba(217,119,87,0.12); color:#d97757; border:none; width:36px; height:32px; border-radius:8px; cursor:pointer; font-size:14px;"><i class="fa-solid fa-caret-up"></i></button>
+            <span class="vote-count" style="font-size:16px; font-weight:700;">1,342</span>
+            <span style="font-size:10px; color:#6b6b75;">▲ 38/h</span>
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span style="padding:2px 8px; background:rgba(251,191,36,0.12); color:#fbbf24; border-radius:10px; font-size:11px; font-weight:600;">Peaked</span>
+              <span style="font-size:12px; color:#6b6b75;">by Tan Wei Ming · 1h</span>
+            </div>
+            <h4 style="font-size:15px; font-weight:600; margin:0 0 6px 0;">Ringgit hedge strategies post-OPR cut — what BNM isn't saying</h4>
+            <p style="font-size:13px; color:#a1a1aa; margin:0 0 12px 0;">The carry trade unwind across SGD/MYR is creating asymmetric pressure on midcap exporters in Johor...</p>
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div style="display:flex;">
+                <div style="width:24px; height:24px; border-radius:50%; background:#d97757; border:2px solid #16161a; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">A</div>
+                <div style="width:24px; height:24px; border-radius:50%; background:#b8456a; border:2px solid #16161a; margin-left:-8px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">T</div>
+                <div style="width:24px; height:24px; border-radius:50%; background:#60a5fa; border:2px solid #16161a; margin-left:-8px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">S</div>
+                <span style="font-size:11px; color:#6b6b75; margin-left:8px;">+12</span>
+              </div>
+              <span style="font-size:12px; color:#6b6b75;"><i class="fa-solid fa-comment" style="margin-right:4px;"></i>213 replies</span>
+              <div style="flex:1; height:24px;">
+                <svg width="100" height="24" viewBox="0 0 100 24" style="display:block;">
+                  <polyline points="0,8 12,7 24,7 36,6 48,6 60,7 72,12 84,16 100,20" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card" style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:20px; display:flex; gap:16px;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:4px; min-width:48px;">
+            <button class="vote-btn" style="background:rgba(217,119,87,0.12); color:#d97757; border:none; width:36px; height:32px; border-radius:8px; cursor:pointer; font-size:14px;"><i class="fa-solid fa-caret-up"></i></button>
+            <span class="vote-count" style="font-size:16px; font-weight:700;">612</span>
+            <span style="font-size:10px; color:#6b6b75;">▲ 9/h</span>
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span style="padding:2px 8px; background:rgba(96,165,250,0.12); color:#60a5fa; border-radius:10px; font-size:11px; font-weight:600;">Cooling</span>
+              <span style="font-size:12px; color:#6b6b75;">by Siti Khadijah · 3h</span>
+            </div>
+            <h4 style="font-size:15px; font-weight:600; margin:0 0 6px 0;">Penang MRT alignment — Bayan Lepas vs Air Itam corridor analysis</h4>
+            <p style="font-size:13px; color:#a1a1aa; margin:0 0 12px 0;">Ridership models from JKR show the Air Itam route serves 38% more transit-deprived households...</p>
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div style="display:flex;">
+                <div style="width:24px; height:24px; border-radius:50%; background:#d97757; border:2px solid #16161a; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">A</div>
+                <div style="width:24px; height:24px; border-radius:50%; background:#b8456a; border:2px solid #16161a; margin-left:-8px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">T</div>
+                <div style="width:24px; height:24px; border-radius:50%; background:#60a5fa; border:2px solid #16161a; margin-left:-8px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600;">S</div>
+                <span style="font-size:11px; color:#6b6b75; margin-left:8px;">+12</span>
+              </div>
+              <span style="font-size:12px; color:#6b6b75;"><i class="fa-solid fa-comment" style="margin-right:4px;"></i>94 replies</span>
+              <div style="flex:1; height:24px;">
+                <svg width="100" height="24" viewBox="0 0 100 24" style="display:block;">
+                  <polyline points="0,2 12,4 24,8 36,6 48,12 60,10 72,16 84,15 100,18" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: THREADS -->
+    <div class="page hidden" id="page-threads">
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div style="padding:20px 24px; border-bottom:1px solid #2a2a32; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h3 style="font-size:14px; font-weight:600; margin:0 0 4px 0;">All Threads — Signal View</h3>
+            <p style="font-size:12px; color:#6b6b75; margin:0;">Showing 8 of 1,284 active threads</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button style="background:#1c1c22; color:#a1a1aa; border:1px solid #2a2a32; padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer; font-family:inherit;"><i class="fa-solid fa-filter" style="margin-right:6px;"></i>Filter</button>
+            <button style="background:#1c1c22; color:#a1a1aa; border:1px solid #2a2a32; padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer; font-family:inherit;"><i class="fa-solid fa-arrow-down-wide-short" style="margin-right:6px;"></i>Sort</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Author</th>
+              <th>Thread</th>
+              <th>Status</th>
+              <th>Votes</th>
+              <th>Velocity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#d97757; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">AR</div><span>Aisyah Rahman</span></div></td>
+              <td>KLCC congestion pricing pilot referendum</td>
+              <td><span style="padding:3px 10px; background:rgba(74,222,128,0.12); color:#4ade80; border-radius:10px; font-size:11px; font-weight:600;">Rising</span></td>
+              <td style="font-weight:600;">847</td>
+              <td style="color:#4ade80;">+124/h</td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#b8456a; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">TW</div><span>Tan Wei Ming</span></div></td>
+              <td>Ringgit hedge strategies post-OPR cut</td>
+              <td><span style="padding:3px 10px; background:rgba(251,191,36,0.12); color:#fbbf24; border-radius:10px; font-size:11px; font-weight:600;">Peaked</span></td>
+              <td style="font-weight:600;">1,342</td>
+              <td style="color:#4ade80;">+38/h</td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#60a5fa; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">SK</div><span>Siti Khadijah</span></div></td>
+              <td>Penang MRT Bayan Lepas alignment</td>
+              <td><span style="padding:3px 10px; background:rgba(96,165,250,0.12); color:#60a5fa; border-radius:10px; font-size:11px; font-weight:600;">Cooling</span></td>
+              <td style="font-weight:600;">612</td>
+              <td style="color:#4ade80;">+9/h</td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#4ade80; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">ML</div><span>Muhammad Lutfi</span></div></td>
+              <td>Halal certification reform — JAKIM blockchain proposal</td>
+              <td><span style="padding:3px 10px; background:rgba(74,222,128,0.12); color:#4ade80; border-radius:10px; font-size:11px; font-weight:600;">Rising</span></td>
+              <td style="font-weight:600;">524</td>
+              <td style="color:#4ade80;">+87/h</td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#fbbf24; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">NH</div><span>Nurul Huda</span></div></td>
+              <td>Selangor 2026 budget — PTPTN restructuring</td>
+              <td><span style="padding:3px 10px; background:rgba(74,222,128,0.12); color:#4ade80; border-radius:10px; font-size:11px; font-weight:600;">Rising</span></td>
+              <td style="font-weight:600;">489</td>
+              <td style="color:#4ade80;">+62/h</td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#f87171; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">CY</div><span>Chong Yi Hao</span></div></td>
+              <td>GLC dividend payout cap — Khazanah review</td>
+              <td><span style="padding:3px 10px; background:rgba(251,191,36,0.12); color:#fbbf24; border-radius:10px; font-size:11px; font-weight:600;">Peaked</span></td>
+              <td style="font-weight:600;">738</td>
+              <td style="color:#4ade80;">+18/h</td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#a78bfa; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">RP</div><span>Raj Patel</span></div></td>
+              <td>Sabah palm oil sustainability index</td>
+              <td><span style="padding:3px 10px; background:rgba(96,165,250,0.12); color:#60a5fa; border-radius:10px; font-size:11px; font-weight:600;">Cooling</span></td>
+              <td style="font-weight:600;">412</td>
+              <td style="color:#4ade80;">+6/h</td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:28px; height:28px; border-radius:50%; background:#6b6b75; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;">FZ</div><span>Farah Zulkifli</span></div></td>
+              <td>Removed by moderator — duplicate thread</td>
+              <td><span style="padding:3px 10px; background:rgba(107,107,117,0.18); color:#6b6b75; border-radius:10px; font-size:11px; font-weight:600;">Locked</span></td>
+              <td style="font-weight:600;">89</td>
+              <td style="color:#6b6b75;">0/h</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGE 3: SIGNALS -->
+    <div class="page hidden" id="page-signals">
+      <div class="split-grid">
+        <div class="card">
+          <h3 style="font-size:14px; font-weight:600; margin:0 0 4px 0;">Organic vs Amplified Momentum</h3>
+          <p style="font-size:12px; color:#6b6b75; margin:0 0 20px 0;">Last 5 days of signal composition</p>
+
+          <div style="margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#a1a1aa;">Mon</span><span style="color:#6b6b75;">78% organic</span></div>
+            <div style="height:14px; background:#0e0e10; border-radius:4px; overflow:hidden; display:flex;">
+              <div style="width:78%; background:#d97757;"></div>
+              <div style="width:22%; background:#b8456a;"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#a1a1aa;">Tue</span><span style="color:#6b6b75;">82% organic</span></div>
+            <div style="height:14px; background:#0e0e10; border-radius:4px; overflow:hidden; display:flex;">
+              <div style="width:82%; background:#d97757;"></div>
+              <div style="width:18%; background:#b8456a;"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#a1a1aa;">Wed</span><span style="color:#6b6b75;">71% organic</span></div>
+            <div style="height:14px; background:#0e0e10; border-radius:4px; overflow:hidden; display:flex;">
+              <div style="width:71%; background:#d97757;"></div>
+              <div style="width:29%; background:#b8456a;"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#a1a1aa;">Thu</span><span style="color:#6b6b75;">88% organic</span></div>
+            <div style="height:14px; background:#0e0e10; border-radius:4px; overflow:hidden; display:flex;">
+              <div style="width:88%; background:#d97757;"></div>
+              <div style="width:12%; background:#b8456a;"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#a1a1aa;">Fri</span><span style="color:#6b6b75;">94% organic</span></div>
+            <div style="height:14px; background:#0e0e10; border-radius:4px; overflow:hidden; display:flex;">
+              <div style="width:94%; background:#d97757;"></div>
+              <div style="width:6%; background:#b8456a;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:16px; margin-top:8px; font-size:12px;">
+            <div><span style="display:inline-block; width:10px; height:10px; background:#d97757; border-radius:2px; margin-right:6px;"></span>Organic</div>
+            <div><span style="display:inline-block; width:10px; height:10px; background:#b8456a; border-radius:2px; margin-right:6px;"></span>Amplified</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:14px; font-weight:600; margin:0 0 4px 0;">Top Cohorts by Signal</h3>
+          <p style="font-size:12px; color:#6b6b75; margin:0 0 12px 0;">Highest weighted contributor groups</p>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #1c1c22;">
+            <div><div style="font-size:13px; font-weight:500;">KL Policy Wonks</div><div style="font-size:11px; color:#6b6b75;">412 members</div></div>
+            <div style="font-size:14px; font-weight:600; color:#d97757;">96.4</div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #1c1c22;">
+            <div><div style="font-size:13px; font-weight:500;">Penang Economists</div><div style="font-size:11px; color:#6b6b75;">287 members</div></div>
+            <div style="font-size:14px; font-weight:600; color:#d97757;">91.2</div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #1c1c22;">
+            <div><div style="font-size:13px; font-weight:500;">Sabah Stakeholders</div><div style="font-size:11px; color:#6b6b75;">198 members</div></div>
+            <div style="font-size:14px; font-weight:600; color:#d97757;">88.7</div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #1c1c22;">
+            <div><div style="font-size:13px; font-weight:500;">Selangor Devs</div><div style="font-size:11px; color:#6b6b75;">521 members</div></div>
+            <div style="font-size:14px; font-weight:600; color:#d97757;">84.3</div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #1c1c22;">
+            <div><div style="font-size:13px; font-weight:500;">Johor Industry</div><div style="font-size:11px; color:#6b6b75;">156 members</div></div>
+            <div style="font-size:14px; font-weight:600; color:#d97757;">79.1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: CONTROLS -->
+    <div class="page hidden" id="page-controls">
+      <div class="card">
+        <h3 style="font-size:14px; font-weight:600; margin:0 0 4px 0;">Ranking Parameters</h3>
+        <p style="font-size:12px; color:#6b6b75; margin:0 0 24px 0;">Tune the momentum engine — changes apply to staging cohort first</p>
+
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <label style="font-size:13px; font-weight:500;">Half-life decay (minutes)</label>
+              <span class="slider-value" style="font-size:13px; color:#d97757; font-weight:600;">23min</span>
+            </div>
+            <input type="range" min="5" max="120" value="23" style="width:100%; accent-color:#d97757;" oninput="this.parentElement.querySelector('.slider-value').textContent=this.value+'min'">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#6b6b75; margin-top:4px;"><span>5min</span><span>120min</span></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <label style="font-size:13px; font-weight:500;">Vote ceiling cap</label>
+              <span class="slider-value" style="font-size:13px; color:#d97757; font-weight:600;">1500</span>
+            </div>
+            <input type="range" min="100" max="5000" value="1500" style="width:100%; accent-color:#d97757;" oninput="this.parentElement.querySelector('.slider-value').textContent=this.value">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#6b6b75; margin-top:4px;"><span>100</span><span>5000</span></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <label style="font-size:13px; font-weight:500;">Gravity coefficient</label>
+              <span class="slider-value" style="font-size:13px; color:#d97757; font-weight:600;">18</span>
+            </div>
+            <input type="range" min="1" max="50" value="18" style="width:100%; accent-color:#d97757;" oninput="this.parentElement.querySelector('.slider-value').textContent=this.value">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#6b6b75; margin-top:4px;"><span>1</span><span>50</span></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:24px;">
+          <button onclick="alert('Preview applied to staging cohort')" style="background:#d97757; color:white; border:none; padding:10px 16px; border-radius:8px; font-weight:500; cursor:pointer; font-family:inherit;">Preview changes</button>
+          <button style="background:transparent; color:#a1a1aa; border:1px solid #2a2a32; padding:10px 16px; border-radius:8px; font-weight:500; cursor:pointer; font-family:inherit;">Reset to defaults</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:14px; font-weight:600; margin:0 0 4px 0;">Moderator Overrides</h3>
+        <p style="font-size:12px; color:#6b6b75; margin:0 0 16px 0;">Manual safeguards above the ranking algorithm</p>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid #1c1c22;">
+          <div>
+            <div style="font-size:13px; font-weight:500;">Auto-mute below threshold</div>
+            <div style="font-size:11px; color:#6b6b75; margin-top:2px;">Hide threads with signal ratio &lt; 60%</div>
+          </div>
+          <label class="toggle" style="position:relative; display:inline-block; width:36px; height:20px;">
+            <input type="checkbox" checked style="opacity:0; width:0; height:0;">
+            <span style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#d97757; border-radius:20px; transition:0.2s;"></span>
+            <span style="position:absolute; height:14px; width:14px; left:19px; top:3px; background:white; border-radius:50%; transition:0.2s;"></span>
+          </label>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid #1c1c22;">
+          <div>
+            <div style="font-size:13px; font-weight:500;">Boost verified contributors 1.4x</div>
+            <div style="font-size:11px; color:#6b6b75; margin-top:2px;">Apply weighting to Core and Trusted tiers</div>
+          </div>
+          <label class="toggle" style="position:relative; display:inline-block; width:36px; height:20px;">
+            <input type="checkbox" checked style="opacity:0; width:0; height:0;">
+            <span style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#d97757; border-radius:20px; transition:0.2s;"></span>
+            <span style="position:absolute; height:14px; width:14px; left:19px; top:3px; background:white; border-radius:50%; transition:0.2s;"></span>
+          </label>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 0;">
+          <div>
+            <div style="font-size:13px; font-weight:500;">Lock threads after 24h cooling</div>
+            <div style="font-size:11px; color:#6b6b75; margin-top:2px;">Prevent new votes once velocity is &lt; 1/h for 24h</div>
+          </div>
+          <label class="toggle" style="position:relative; display:inline-block; width:36px; height:20px;">
+            <input type="checkbox" style="opacity:0; width:0; height:0;">
+            <span style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#2a2a32; border-radius:20px; transition:0.2s;"></span>
+            <span style="position:absolute; height:14px; width:14px; left:3px; top:3px; background:white; border-radius:50%; transition:0.2s;"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="modal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:100;">
+  <div style="background:#16161a; border:1px solid #2a2a32; border-radius:12px; padding:24px; width:480px; box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h3 style="margin:0; font-size:16px; font-weight:600;">Start a new thread</h3>
+      <button onclick="document.getElementById('modal').classList.add('hidden')" style="background:none; border:none; color:#6b6b75; font-size:18px; cursor:pointer;">×</button>
+    </div>
+    <input type="text" placeholder="Thread title" style="width:100%; background:#0e0e10; border:1px solid #2a2a32; border-radius:8px; padding:10px 12px; color:#fff; font-size:13px; margin-bottom:12px; font-family:inherit;">
+    <textarea placeholder="What's the signal?" rows="4" style="width:100%; background:#0e0e10; border:1px solid #2a2a32; border-radius:8px; padding:10px 12px; color:#fff; font-size:13px; margin-bottom:16px; font-family:inherit; resize:vertical;"></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button onclick="document.getElementById('modal').classList.add('hidden')" style="background:transparent; color:#a1a1aa; border:1px solid #2a2a32; padding:8px 14px; border-radius:8px; cursor:pointer; font-family:inherit;">Cancel</button>
+      <button onclick="document.getElementById('modal').classList.add('hidden'); alert('Thread queued for review')" style="background:#d97757; color:white; border:none; padding:8px 14px; border-radius:8px; font-weight:500; cursor:pointer; font-family:inherit;">Publish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', (e) => {
+    e.preventDefault();
+    const page = item.dataset.page;
+    if (!page) return;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById('page-' + page).classList.remove('hidden');
+    const titles = { momentum:'Momentum Feed', threads:'All Threads', signals:'Signal Analytics', controls:'Ranking Controls' };
+    document.getElementById('page-title').textContent = titles[page];
+  });
+});
+
+document.querySelectorAll('.vote-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const countEl = btn.parentElement.querySelector('.vote-count');
+    let current = parseInt(countEl.textContent.replace(/,/g, ''));
+    current += 1;
+    countEl.textContent = current.toLocaleString();
+    countEl.style.color = '#d97757';
+    countEl.style.transform = 'scale(1.15)';
+    setTimeout(() => { countEl.style.transform = 'scale(1)'; countEl.style.color = ''; }, 200);
+  });
+});
+
+document.getElementById('new-thread-btn').addEventListener('click', () => {
+  document.getElementById('modal').classList.remove('hidden');
+});
+</script>
+</body>
+</html>

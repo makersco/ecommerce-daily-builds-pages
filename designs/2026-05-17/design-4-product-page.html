@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Branchwell Roast — Yirgacheffe Single Origin</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --accent: #3d6b4a;
+    --accent-soft: #e3ece5;
+    --sage: #8fa896;
+    --text: #1c1c1c;
+    --text-muted: #6b6b6b;
+    --border: #e8e3d8;
+    --citrus: #d4a437;
+    --floral: #c08aa8;
+    --cocoa: #6b4423;
+    --radius: 4px;
+    --radius-lg: 12px;
+    --font: 'Outfit', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font);
+    background: #faf7f2;
+    color: #1c1c1c;
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* HEADER / NAV */
+  header.top-nav {
+    height: 72px;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e8e3d8;
+    background: #faf7f2;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: #1c1c1c;
+    letter-spacing: -0.02em;
+  }
+
+  nav.nav-center {
+    display: flex;
+    gap: 40px;
+  }
+
+  nav.nav-center a {
+    color: #1c1c1c;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 8px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease;
+  }
+
+  nav.nav-center a:hover {
+    color: #3d6b4a;
+  }
+
+  nav.nav-center a.active {
+    color: #3d6b4a;
+    border-bottom: 2px solid #3d6b4a;
+    padding-bottom: 6px;
+  }
+
+  .cart-wrap {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cart-icon {
+    color: #1c1c1c;
+    font-size: 18px;
+  }
+
+  .cart-badge {
+    background: #3d6b4a;
+    color: #faf7f2;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    gap: 64px;
+    align-items: center;
+    min-height: 560px;
+    margin-bottom: 96px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: #e3ece5;
+    color: #5a7a64;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #1c1c1c;
+    margin: 0 0 24px 0;
+    max-width: 480px;
+  }
+
+  .hero .lede {
+    font-size: 17px;
+    color: #6b6b6b;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+    max-width: 460px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #6b6b6b;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .meta-value {
+    font-size: 14px;
+    color: #1c1c1c;
+    font-weight: 500;
+  }
+
+  /* COFFEE BAG */
+  .bag {
+    aspect-ratio: 3/4;
+    max-width: 380px;
+    margin: 0 auto;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3d6b4a 0%, #2d5238 100%);
+  }
+
+  .bag::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 4px);
+    pointer-events: none;
+  }
+
+  .bag-label {
+    color: #faf7f2;
+    padding: 48px 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .bag-brand {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+  }
+
+  .bag-divider {
+    width: 32px;
+    height: 1px;
+    background: #faf7f2;
+    opacity: 0.4;
+    margin: 16px 0;
+  }
+
+  .bag-name {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .bag-sub {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  .bag-bottom {
+    position: absolute;
+    bottom: 48px;
+    left: 32px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+    z-index: 2;
+    color: #faf7f2;
+  }
+
+  /* DETAIL SECTION */
+  .detail {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 80px;
+    margin-bottom: 96px;
+  }
+
+  .detail h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 32px 0;
+    letter-spacing: -0.02em;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .bar-label {
+    width: 80px;
+    font-size: 14px;
+    color: #1c1c1c;
+    font-weight: 500;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: #e8e3d8;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    animation: fillBar 1.2s ease-out;
+  }
+
+  @keyframes fillBar {
+    from { width: 0; }
+  }
+
+  .bar-fill.citrus { width: 80%; background: #d4a437; }
+  .bar-fill.floral { width: 60%; background: #c08aa8; }
+  .bar-fill.cocoa { width: 35%; background: #6b4423; }
+
+  .bar-pct {
+    width: 40px;
+    font-size: 13px;
+    color: #6b6b6b;
+  }
+
+  .detail h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 40px 0 16px 0;
+  }
+
+  .brew-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .brew-card {
+    padding: 20px;
+    border: 1px solid #e8e3d8;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .brew-card:hover {
+    transform: translateY(-2px);
+    border-color: #3d6b4a;
+  }
+
+  .brew-icon {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #3d6b4a;
+  }
+
+  .brew-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .brew-detail {
+    font-size: 12px;
+    color: #6b6b6b;
+    line-height: 1.5;
+  }
+
+  /* BUY PANEL */
+  .buy-panel {
+    position: sticky;
+    top: 24px;
+    background: #ffffff;
+    border: 1px solid #e8e3d8;
+    border-radius: 12px;
+    padding: 32px;
+    align-self: start;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .buy-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+
+  .buy-weight {
+    font-size: 13px;
+    color: #6b6b6b;
+    margin-bottom: 24px;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1c1c1c;
+  }
+
+  .price-sub {
+    font-size: 13px;
+    color: #6b6b6b;
+  }
+
+  .field-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #6b6b6b;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .grind-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .grind-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #e8e3d8;
+    background: #ffffff;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    color: #1c1c1c;
+  }
+
+  .grind-btn.active {
+    border-color: #3d6b4a;
+    background: #e3ece5;
+    color: #3d6b4a;
+    font-weight: 500;
+  }
+
+  .grind-btn:active {
+    transform: scale(0.98);
+  }
+
+  .qty-row {
+    margin-bottom: 24px;
+  }
+
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #e8e3d8;
+    border-radius: 8px;
+    height: 48px;
+  }
+
+  .step-btn {
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #1c1c1c;
+    font-family: var(--font);
+  }
+
+  .step-num {
+    width: 48px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .add-cart {
+    width: 100%;
+    height: 48px;
+    background: #3d6b4a;
+    color: #faf7f2;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font);
+    margin-bottom: 12px;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+  }
+
+  .add-cart:hover {
+    opacity: 0.9;
+  }
+
+  .add-cart:active {
+    transform: scale(0.98);
+  }
+
+  .subscribe-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #e8e3d8;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1c1c1c;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--font);
+    box-sizing: border-box;
+  }
+
+  .delivery-note {
+    font-size: 12px;
+    color: #6b6b6b;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  /* CROSS-SELL */
+  .cross-sell {
+    margin-bottom: 96px;
+  }
+
+  .cross-sell h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 32px 0;
+    letter-spacing: -0.02em;
+  }
+
+  .cross-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 320px 320px;
+    gap: 24px;
+  }
+
+  .cross-card {
+    background: #ffffff;
+    border: 1px solid #e8e3d8;
+    border-radius: 12px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .cross-card:hover {
+    transform: translateY(-2px);
+    border-color: #3d6b4a;
+  }
+
+  .cross-card.card-1 {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .cross-card.card-2 {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .cross-card.card-3 {
+    grid-column: 3 / 4;
+    grid-row: 1 / 3;
+    background: linear-gradient(180deg, #3d6b4a 0%, #2d5238 100%);
+    color: #faf7f2;
+    position: relative;
+    overflow: hidden;
+    border: none;
+  }
+
+  .cross-card.card-3:hover {
+    transform: translateY(-2px);
+    border-color: transparent;
+  }
+
+  .cross-card.card-3::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 4px);
+    pointer-events: none;
+  }
+
+  .cross-card.card-3 > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #e3ece5;
+    color: #3d6b4a;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    width: fit-content;
+  }
+
+  .tag-pill.accessory {
+    background: #faf3e3;
+    color: #d4a437;
+  }
+
+  .tag-pill.new-drop {
+    background: rgba(250,247,242,0.15);
+    color: #faf7f2;
+  }
+
+  .cross-title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .cross-title.large {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .cross-desc {
+    font-size: 14px;
+    color: #6b6b6b;
+    margin: 8px 0 16px 0;
+  }
+
+  .cross-card.card-3 .cross-desc {
+    color: rgba(250,247,242,0.75);
+    margin-top: 12px;
+  }
+
+  .cross-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cross-price {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .cross-arrow {
+    color: #3d6b4a;
+    font-size: 16px;
+  }
+
+  .cross-card.card-3 .cross-arrow {
+    color: #faf7f2;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px;
+    border-top: 1px solid #e8e3d8;
+    background: #faf7f2;
+    text-align: center;
+    color: #6b6b6b;
+    font-size: 14px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1c1c1c;
+    color: #faf7f2;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1000;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  /* FOCUS RINGS */
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #3d6b4a;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo">Branchwell</div>
+  <nav class="nav-center">
+    <a href="#" class="active"><i class="fa-solid fa-mug-hot"></i>Coffee</a>
+    <a href="#"><i class="fa-solid fa-blender"></i>Equipment</a>
+    <a href="#"><i class="fa-solid fa-repeat"></i>Subscriptions</a>
+    <a href="#"><i class="fa-solid fa-book-open"></i>Journal</a>
+  </nav>
+  <div class="cart-wrap">
+    <i class="fa-solid fa-bag-shopping cart-icon"></i>
+    <span class="cart-badge">2</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="status-pill">
+        <i class="fa-solid fa-circle" style="font-size:6px;"></i>
+        Roasted 3 days ago
+      </div>
+      <h1>Slow-roasted in batches of forty</h1>
+      <p class="lede">A bright, citrus-forward Yirgacheffe from the Kochere zone. Washed process, picked at peak ripeness, roasted to bring forward jasmine and stone fruit notes.</p>
+      <div class="meta-row">
+        <div>
+          <div class="meta-label">ORIGIN</div>
+          <div class="meta-value">Kochere, Ethiopia</div>
+        </div>
+        <div>
+          <div class="meta-label">PROCESS</div>
+          <div class="meta-value">Washed</div>
+        </div>
+        <div>
+          <div class="meta-label">ALTITUDE</div>
+          <div class="meta-value">1,950–2,200m</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="bag">
+        <div class="bag-label">
+          <div class="bag-brand">BRANCHWELL</div>
+          <div class="bag-divider"></div>
+          <div class="bag-name">Yirgacheffe</div>
+          <div class="bag-sub">Single Origin</div>
+        </div>
+        <div class="bag-bottom">250g · Whole Bean</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="detail">
+    <div class="detail-left">
+      <h2>Tasting Profile</h2>
+
+      <div class="bar-row">
+        <div class="bar-label">Citrus</div>
+        <div class="bar-track"><div class="bar-fill citrus"></div></div>
+        <div class="bar-pct">80%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Floral</div>
+        <div class="bar-track"><div class="bar-fill floral"></div></div>
+        <div class="bar-pct">60%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Cocoa</div>
+        <div class="bar-track"><div class="bar-fill cocoa"></div></div>
+        <div class="bar-pct">35%</div>
+      </div>
+
+      <h3>Brewing</h3>
+      <div class="brew-grid">
+        <div class="brew-card">
+          <div class="brew-icon"><i class="fa-solid fa-filter"></i></div>
+          <div class="brew-title">Pour Over</div>
+          <div class="brew-detail">1:16 ratio · 93°C · 3:30 min</div>
+        </div>
+        <div class="brew-card">
+          <div class="brew-icon"><i class="fa-solid fa-mug-saucer"></i></div>
+          <div class="brew-title">Aeropress</div>
+          <div class="brew-detail">1:15 ratio · 88°C · 2:00 min</div>
+        </div>
+        <div class="brew-card">
+          <div class="brew-icon"><i class="fa-solid fa-droplet"></i></div>
+          <div class="brew-title">Cold Brew</div>
+          <div class="brew-detail">1:8 ratio · 18 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="buy-panel">
+      <div class="buy-title">Yirgacheffe Single Origin</div>
+      <div class="buy-weight">250g · Whole Bean</div>
+      <div class="price-row">
+        <div class="price">RM 68.00</div>
+        <div class="price-sub">/ bag</div>
+      </div>
+
+      <label class="field-label">GRIND</label>
+      <div class="grind-row">
+        <button class="grind-btn active" onclick="selectGrind(this)">Whole Bean</button>
+        <button class="grind-btn" onclick="selectGrind(this)">Filter</button>
+        <button class="grind-btn" onclick="selectGrind(this)">Espresso</button>
+      </div>
+
+      <div class="qty-row">
+        <label class="field-label">QUANTITY</label>
+        <div class="stepper">
+          <button class="step-btn" onclick="decrementQty()"><i class="fa-solid fa-minus"></i></button>
+          <div class="step-num" id="qty">1</div>
+          <button class="step-btn" onclick="incrementQty()"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+
+      <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+      <a href="#" class="subscribe-link">Subscribe &amp; save 15%</a>
+      <div class="delivery-note">
+        <i class="fa-solid fa-truck" style="color:#3d6b4a;"></i> Free delivery on orders over RM 120
+      </div>
+    </aside>
+  </section>
+
+  <!-- CROSS-SELL -->
+  <section class="cross-sell">
+    <h2>Pairs well with</h2>
+    <div class="cross-grid">
+      <div class="cross-card card-1">
+        <div>
+          <div class="tag-pill">BUNDLE</div>
+          <div class="cross-title">Cold Brew Concentrate</div>
+          <div class="cross-desc">32oz bottle. Steeped 18 hours. Mix 1:1 with water or milk.</div>
+        </div>
+        <div class="cross-bottom">
+          <div class="cross-price">RM 42.00</div>
+          <i class="fa-solid fa-arrow-right cross-arrow"></i>
+        </div>
+      </div>
+
+      <div class="cross-card card-2">
+        <div>
+          <div class="tag-pill accessory">ACCESSORY</div>
+          <div class="cross-title">Ceramic Pour-Over Carafe</div>
+          <div class="cross-desc">Handmade matte stoneware. 600ml capacity. Heat-resistant handle.</div>
+        </div>
+        <div class="cross-bottom">
+          <div class="cross-price">RM 138.00</div>
+          <i class="fa-solid fa-arrow-right cross-arrow"></i>
+        </div>
+      </div>
+
+      <div class="cross-card card-3">
+        <div>
+          <div class="tag-pill new-drop">NEW DROP</div>
+          <div class="cross-title large">Subscription</div>
+          <div class="cross-desc">A new single origin delivered every two weeks. Skip or cancel anytime.</div>
+        </div>
+        <div class="cross-bottom">
+          <div class="cross-price">From RM 58 / bag</div>
+          <i class="fa-solid fa-arrow-right cross-arrow"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Branchwell Roast · Roasted weekly in Petaling Jaya
+</footer>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+  function incrementQty() {
+    const el = document.getElementById('qty');
+    let n = parseInt(el.textContent, 10);
+    if (n < 99) n += 1;
+    el.textContent = n;
+  }
+
+  function decrementQty() {
+    const el = document.getElementById('qty');
+    let n = parseInt(el.textContent, 10);
+    if (n > 1) n -= 1;
+    el.textContent = n;
+  }
+
+  function selectGrind(btn) {
+    document.querySelectorAll('.grind-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function addToCart() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+
+</body>
+</html>

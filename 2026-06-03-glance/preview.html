@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GLANCE — Facial Recognition Attendance</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:   #100b07;
+  --bg2:  #181008;
+  --bg3:  #211509;
+  --p1:   #FFDBBB;
+  --p2:   #CCBEB1;
+  --p3:   #997E67;
+  --p4:   #664930;
+  --t1:   #f7ede2;
+  --t2:   #CCBEB1;
+  --t3:   #8a7060;
+  --grad: linear-gradient(135deg,#FFDBBB 0%,#997E67 52%,#664930 100%);
+  --gtext:linear-gradient(135deg,#FFDBBB,#CCBEB1,#997E67);
+  --bdr:  rgba(255,219,187,.1);
+  --bdr2: rgba(255,219,187,.22);
+  --green:#22c55e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(153,126,103,.35);color:#fff}
+
+/* ── cursor ── */
+#cur-dot{width:8px;height:8px;background:var(--p3);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .3s}
+#cur-ring{width:34px;height:34px;border:1.5px solid rgba(153,126,103,.45);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+#cur-dot.hov{width:0;height:0}#cur-ring.hov{width:50px;height:50px;border-color:rgba(153,126,103,.8)}
+@media(pointer:coarse){#cur-dot,#cur-ring{display:none}}
+
+/* ── progress bar ── */
+#pb{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--grad);z-index:9997;transition:width .1s linear}
+
+/* ── layout ── */
+.page{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.divider{height:1px;background:var(--bdr)}
+
+/* ── prism animation ── */
+.prism-mark{animation:pspin 10s linear infinite}
+@keyframes pspin{0%{transform:rotateY(0deg) rotateX(0deg)}100%{transform:rotateY(360deg) rotateX(8deg)}}
+
+/* ── nav ── */
+nav{padding:20px 0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;background:rgba(16,11,7,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);margin-bottom:0}
+.nav-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.nav-logo-mark{width:32px;height:32px;background:var(--grad);border-radius:9px;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.nav-brand:hover .nav-logo-mark{transform:rotate(-8deg) scale(1.1)}
+.nav-back{font-size:13px;color:var(--t3);display:flex;align-items:center;gap:6px;padding:7px 16px;border:1px solid var(--bdr2);border-radius:99px;transition:all .25s;font-family:'Space Grotesk',sans-serif;font-weight:600}
+.nav-back:hover{color:var(--t1);background:rgba(153,126,103,.1);border-color:rgba(153,126,103,.4)}
+
+/* ── hero ── */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:72px 0 80px;min-height:90vh;position:relative;overflow:hidden}
+.hero-lhs{display:flex;flex-direction:column;gap:28px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--p2);padding:6px 16px;border:1px solid var(--bdr2);border-radius:99px;background:rgba(255,219,187,.05);width:fit-content;opacity:0;transform:translateY(12px)}
+.hero-pulse{width:7px;height:7px;border-radius:50%;background:var(--green);animation:gpulse 2.2s ease infinite}
+@keyframes gpulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.0;letter-spacing:-.05em}
+.hero-title .ln{display:block;overflow:hidden}
+.hero-title .li{display:block;transform:translateY(110%)}
+.hero-title em{font-style:italic;background:var(--gtext);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17px;color:var(--t2);line-height:1.78;max-width:440px;opacity:0;transform:translateY(14px)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(14px)}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;padding:13px 28px;background:var(--grad);border-radius:99px;color:#fff;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(153,126,103,.4)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border:1px solid var(--bdr2);border-radius:99px;color:var(--t2);background:transparent;cursor:pointer;transition:all .25s}
+.btn-ghost:hover{color:var(--t1);border-color:rgba(153,126,103,.45)}
+.hero-stats{display:flex;gap:32px;padding-top:20px;border-top:1px solid var(--bdr);opacity:0;transform:translateY(14px)}
+.hs{display:flex;flex-direction:column;gap:4px}
+.hs-num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.04em;background:var(--gtext);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hs-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+
+/* ── orbs ── */
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);animation:ofloat 9s ease-in-out infinite}
+@keyframes ofloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-28px) scale(1.06)}66%{transform:translate(-16px,18px) scale(.94)}}
+
+/* ═══════════════════════════════
+   PHONE MOCKUP
+═══════════════════════════════ */
+.phone-wrap{display:flex;justify-content:center;align-items:center;position:relative;opacity:0;transform:translateY(32px)}
+.phone-outer{
+  width:275px;height:565px;
+  background:linear-gradient(160deg,#1e160e,#0f0b07);
+  border-radius:44px;
+  border:2px solid rgba(153,126,103,.3);
+  box-shadow:0 0 0 1px rgba(153,126,103,.1),0 32px 64px rgba(0,0,0,.7),0 0 80px rgba(153,126,103,.12);
+  padding:14px;
+  position:relative;overflow:hidden;
+}
+.phone-outer::before{
+  content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  width:90px;height:26px;background:#100b07;border-radius:0 0 16px 16px;z-index:10;
+}
+.phone-screen{width:100%;height:100%;border-radius:32px;overflow:hidden;position:relative;background:#100b07}
+.phone-glow{position:absolute;inset:-60px;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(153,126,103,.18) 0%,transparent 70%);pointer-events:none;animation:glow-pulse 4s ease-in-out infinite}
+@keyframes glow-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* app screens */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px 20px;opacity:0;transition:opacity .6s ease}
+.screen.active{opacity:1}
+
+/* screen 1 — welcome */
+.s1{background:linear-gradient(160deg,#1a1108 0%,#241708 100%)}
+.s1-logo{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:800;letter-spacing:-.06em;background:linear-gradient(135deg,#FFDBBB,#997E67);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.s1-sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:32px}
+.s1-icon-wrap{position:relative;margin-bottom:28px}
+.s1-face-icon{width:88px;height:88px;background:rgba(153,126,103,.12);border:2px solid rgba(153,126,103,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px}
+.s1-ring1,.s1-ring2{position:absolute;border-radius:50%;border:1.5px solid rgba(153,126,103,.25)}
+.s1-ring1{inset:-12px;animation:ring-pulse 2s ease-in-out infinite}
+.s1-ring2{inset:-24px;animation:ring-pulse 2s ease-in-out infinite .5s}
+@keyframes ring-pulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.6;transform:scale(1.04)}}
+.s1-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;text-align:center;margin-bottom:8px;color:var(--t1)}
+.s1-desc{font-size:11.5px;color:var(--t3);text-align:center;line-height:1.65;padding:0 8px}
+.s1-dots{display:flex;gap:6px;margin-top:20px}
+.s1-dot{width:6px;height:6px;border-radius:50%;background:rgba(153,126,103,.25);transition:all .3s}
+.s1-dot.on{background:var(--p3);width:18px;border-radius:99px}
+.s1-btn{width:100%;margin-top:20px;padding:12px;border-radius:14px;background:var(--grad);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;border:none;cursor:pointer}
+
+/* screen 2 — camera scan */
+.s2{background:#060504}
+.s2-header{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:0 4px}
+.s2-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--t1)}
+.s2-switch{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t2)}
+.face-frame{position:relative;width:180px;height:220px;margin:0 auto 16px}
+.ff-guide{position:absolute;inset:0;border-radius:50% 50% 48% 48%;border:2px dashed rgba(153,126,103,.3)}
+.ff-tl,.ff-tr,.ff-bl,.ff-br{position:absolute;width:22px;height:22px}
+.ff-tl{top:0;left:0;border-top:3px solid var(--p2);border-left:3px solid var(--p2);border-radius:6px 0 0 0}
+.ff-tr{top:0;right:0;border-top:3px solid var(--p2);border-right:3px solid var(--p2);border-radius:0 6px 0 0}
+.ff-bl{bottom:0;left:0;border-bottom:3px solid var(--p2);border-left:3px solid var(--p2);border-radius:0 0 0 6px}
+.ff-br{bottom:0;right:0;border-bottom:3px solid var(--p2);border-right:3px solid var(--p2);border-radius:0 0 6px 0}
+.scan-line{position:absolute;left:10px;right:10px;height:2px;background:linear-gradient(90deg,transparent,var(--p2),transparent);box-shadow:0 0 12px var(--p3),0 0 24px rgba(153,126,103,.35);animation:scan 2.5s ease-in-out infinite;top:0}
+@keyframes scan{0%{top:0;opacity:.7}50%{top:calc(100% - 2px);opacity:1}100%{top:0;opacity:.7}}
+.face-silhouette{position:absolute;inset:14px;border-radius:50% 50% 46% 46%;background:rgba(153,126,103,.05);border:1px solid rgba(153,126,103,.12);overflow:hidden}
+.face-sil-inner{width:60%;height:55%;background:rgba(153,126,103,.04);border-radius:50%;margin:14% auto 0;border:1px solid rgba(153,126,103,.09)}
+.pulse-ring{position:absolute;inset:-16px;border-radius:50% 50% 48% 48%;border:1px solid rgba(204,190,177,.2);animation:scan-pulse 1.5s ease-in-out infinite}
+.pulse-ring:nth-child(2){inset:-28px;animation-delay:.4s;border-color:rgba(204,190,177,.1)}
+@keyframes scan-pulse{0%,100%{opacity:.2}50%{opacity:.7}}
+.face-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(204,190,177,.28) 1px,transparent 1px);background-size:14px 14px;border-radius:50% 50% 48% 48%;opacity:.35;animation:dots-fade 2.5s ease-in-out infinite}
+@keyframes dots-fade{0%,100%{opacity:.15}50%{opacity:.4}}
+.s2-status{font-size:11px;color:var(--t2);text-align:center;margin-bottom:12px}
+.s2-status strong{color:var(--p2);font-weight:600}
+.s2-btn{width:100%;padding:11px;border-radius:14px;background:var(--grad);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;border:none;cursor:pointer}
+
+/* screen 3 — result */
+.s3{background:#040704}
+.s3-header{width:100%;text-align:center;margin-bottom:20px}
+.s3-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--t1)}
+.success-circle{width:90px;height:90px;border-radius:50%;background:rgba(34,197,94,.1);border:2px solid rgba(34,197,94,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:success-pop .5s cubic-bezier(.34,1.56,.64,1) both;box-shadow:0 0 32px rgba(34,197,94,.2)}
+@keyframes success-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.s3-check{font-size:36px;color:var(--green);animation:check-draw .4s ease .3s both}
+@keyframes check-draw{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.emp-card{width:100%;background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.18);border-radius:14px;padding:14px;margin-bottom:14px}
+.emp-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px}
+.emp-dept{font-size:11.5px;color:var(--t2);margin-bottom:10px}
+.emp-row{display:flex;justify-content:space-between}
+.emp-badge{font-size:10.5px;font-weight:600;color:var(--green);padding:4px 10px;border:1px solid rgba(34,197,94,.25);border-radius:99px;background:rgba(34,197,94,.06)}
+.emp-time{font-size:10.5px;color:var(--t3)}
+.conf-wrap{margin-bottom:14px}
+.conf-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:5px}
+.conf-bar{height:4px;background:rgba(255,255,255,.05);border-radius:99px;overflow:hidden}
+.conf-fill{height:100%;width:96%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:99px;animation:fill-in 1s ease .5s both}
+@keyframes fill-in{from{width:0}to{width:96%}}
+.s3-banner{width:100%;padding:10px;border-radius:12px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.18);font-size:11.5px;font-weight:600;color:var(--green);text-align:center}
+
+.screen-indicators{display:flex;gap:7px;margin-top:14px;justify-content:center}
+.si{width:6px;height:6px;border-radius:50%;background:rgba(153,126,103,.2);transition:all .35s}
+.si.on{background:var(--p3);width:20px;border-radius:99px}
+
+/* ═══════════════════════════════
+   FEATURES — animated rows
+═══════════════════════════════ */
+.features-section{padding:120px 0 40px}
+.feat-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.feat-eyebrow::after{content:'';flex:0 0 40px;height:1px;background:var(--bdr)}
+.feat-headline{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,6vw,80px);font-weight:800;line-height:.98;letter-spacing:-.055em;margin-bottom:80px}
+.feat-headline em{font-style:italic;background:var(--gtext);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* feature row */
+.feat-row{
+  display:grid;
+  grid-template-columns:80px 1fr 1fr;
+  gap:40px;
+  align-items:center;
+  padding:52px 0;
+  border-bottom:1px solid var(--bdr);
+  opacity:0;transform:translateY(40px);
+}
+.feat-row:first-of-type{border-top:1px solid var(--bdr)}
+.feat-num{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--t3)}
+.feat-body{display:flex;flex-direction:column;gap:10px}
+.feat-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.5vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.045em;transition:color .25s}
+.feat-row:hover .feat-name{background:var(--gtext);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.feat-brief{font-size:15px;color:var(--t2);line-height:1.6;max-width:320px}
+.feat-stat{
+  display:flex;align-items:center;justify-content:flex-end;
+}
+/* animated visual per feature */
+.feat-visual{
+  width:72px;height:72px;
+  border:1px solid var(--bdr2);border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,219,187,.04);
+  font-size:28px;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.feat-row:hover .feat-visual{border-color:rgba(153,126,103,.4);background:rgba(153,126,103,.08)}
+/* number counter */
+.feat-counter{font-family:'Space Grotesk',sans-serif;font-size:clamp(42px,5vw,64px);font-weight:800;letter-spacing:-.06em;background:var(--gtext);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.feat-counter-sub{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-top:4px}
+/* visual animations */
+@keyframes face-scan{0%,100%{transform:translateY(0)}50%{transform:translateY(46px)}}
+.scan-anim{width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--p2),transparent);position:absolute;animation:face-scan 2s ease-in-out infinite;box-shadow:0 0 8px var(--p3)}
+@keyframes lock-bounce{0%,100%{transform:scale(1)}40%{transform:scale(1.15)}70%{transform:scale(.95)}}
+.lock-anim{animation:lock-bounce 2.5s ease-in-out infinite}
+@keyframes wifi-grow{0%,100%{opacity:.3}50%{opacity:1}}
+.wifi-anim{animation:wifi-grow 1.8s ease-in-out infinite}
+@keyframes check-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+.check-anim{animation:check-pulse 2s ease-in-out infinite;color:var(--green)}
+@keyframes orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ═══════════════════════════════
+   CTA
+═══════════════════════════════ */
+.cta-section{
+  border:1px solid var(--bdr2);
+  border-radius:28px;
+  padding:64px 56px;
+  margin:80px 0;
+  display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+  background:rgba(255,219,187,.03);
+  opacity:0;transform:translateY(36px);
+}
+.cta-section::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(153,126,103,.1) 0%,transparent 70%);pointer-events:none}
+.cta-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.8vw,44px);font-weight:800;letter-spacing:-.05em;line-height:1.1;margin-bottom:12px}
+.cta-title em{font-style:italic;background:var(--gtext);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-sub{font-size:16px;color:var(--t2);line-height:1.7;max-width:400px}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ── footer ── */
+footer{border-top:1px solid var(--bdr);padding:44px 0 36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.foot-logo{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.04em}
+.foot-mark{width:28px;height:28px;background:rgba(20,14,8,.55);border-radius:8px;border:1px solid rgba(255,211,172,.18);display:flex;align-items:center;justify-content:center}
+.foot-links{display:flex;gap:20px}
+.foot-links a{font-size:13px;color:var(--t3);transition:color .2s}
+.foot-links a:hover{color:var(--t1)}
+.foot-copy{font-size:12.5px;color:var(--t3)}
+
+/* WA FAB */
+#wafab{position:fixed;bottom:28px;right:28px;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;z-index:80;box-shadow:0 8px 28px rgba(37,211,102,.4);transition:transform .2s,box-shadow .2s}
+#wafab:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(37,211,102,.55)}
+#btt{position:fixed;bottom:96px;right:28px;width:44px;height:44px;border-radius:50%;background:rgba(153,126,103,.85);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;cursor:pointer;opacity:0;transition:opacity .3s,transform .2s;z-index:80;border:none}
+#btt.show{opacity:1}#btt:hover{transform:translateY(-2px)}
+
+/* responsive */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:48px;min-height:auto;padding:48px 0 60px}
+  .phone-wrap{order:-1}
+  .feat-row{grid-template-columns:60px 1fr}
+  .feat-stat{display:none}
+  .cta-section{padding:36px;flex-direction:column}
+  footer{flex-direction:column;text-align:center}
+}
+
+    /* ── Orbit logo animation ────────────────────────── */
+    .mkr-orbit .ring1{transform-origin:30px 30px;animation:mkr-spin1 8s linear infinite}
+    .mkr-orbit .ring2{transform-origin:30px 30px;animation:mkr-spin2 12s linear infinite reverse}
+    .mkr-orbit .ring3{transform-origin:30px 30px;animation:mkr-spin3 10s linear infinite}
+    .mkr-orbit .core-outer{transform-origin:30px 30px;animation:mkr-pulse 3s ease-in-out infinite}
+    @keyframes mkr-spin1{from{transform:rotate(-30deg)}to{transform:rotate(330deg)}}
+    @keyframes mkr-spin2{from{transform:rotate(50deg)}to{transform:rotate(410deg)}}
+    @keyframes mkr-spin3{from{transform:rotate(130deg)}to{transform:rotate(490deg)}}
+    @keyframes mkr-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.8}}
+    @media(prefers-reduced-motion:reduce){
+      .mkr-orbit .ring1,.mkr-orbit .ring2,.mkr-orbit .ring3,.mkr-orbit .core-outer{animation:none}
+      .mkr-orbit .ring1{transform:rotate(-30deg)}
+      .mkr-orbit .ring2{transform:rotate(50deg)}
+      .mkr-orbit .ring3{transform:rotate(130deg)}
+    }
+    </style>
+</head>
+<body>
+
+<div id="pb"></div>
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<a id="wafab" href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%27m%20interested%20in%20the%20GLANCE%20Facial%20Recognition%20Attendance%20system." target="_blank"><i class="fab fa-whatsapp"></i></a>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-wrap">
+    <a href="https://makersco.github.io/ecommerce-daily-builds/" class="nav-brand">
+      <div class="nav-logo-mark prism-mark">
+        <svg class="mkr-orbit" viewBox="0 0 60 60" width="18" height="18" fill="none">
+            <ellipse class="ring1" cx="30" cy="30" rx="20" ry="7.5" stroke="#FFD3AC" stroke-width="2.8" fill="none"/>
+            <ellipse class="ring2" cx="30" cy="30" rx="20" ry="7.5" stroke="#FFB5AB" stroke-width="2.8" fill="none"/>
+            <ellipse class="ring3" cx="30" cy="30" rx="20" ry="7.5" stroke="#DBB06B" stroke-width="2.8" fill="none"/>
+            <circle class="core-outer" cx="30" cy="30" r="6.5" fill="#E39A7B"/>
+            <circle cx="30" cy="30" r="3.8" fill="#FFD3AC"/>
+          </svg>
+      </div>
+      <span>Makers Co</span>
+    </a>
+    <button class="nav-back" onclick="history.back()"><i class="fas fa-arrow-left" style="font-size:11px"></i> Back</button>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-lhs">
+    <div class="hero-tag" id="h-tag"><span class="hero-pulse"></span>Automation · AI · Attendance</div>
+    <h1 class="hero-title" id="h-title">
+      <span class="ln"><span class="li">Face.</span></span>
+      <span class="ln"><span class="li">Scan.</span></span>
+      <span class="ln"><span class="li"><em>Marked.</em></span></span>
+    </h1>
+    <p class="hero-sub" id="h-sub">GLANCE is a mobile attendance system that identifies employees in under a second using on-device AI. No cards. No PINs. Just a glance.</p>
+    <div class="hero-actions" id="h-actions">
+      <a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%27m%20interested%20in%20GLANCE%20Facial%20Recognition%20Attendance." target="_blank" class="btn-primary">
+        <i class="fab fa-whatsapp" style="font-size:14px"></i> Get This Built
+      </a>
+      <a href="mailto:soonfookwg96@gmail.com?subject=GLANCE Attendance System" class="btn-ghost">
+        <i class="fas fa-envelope" style="font-size:13px"></i> Email Us
+      </a>
+    </div>
+    <div class="hero-stats" id="h-stats">
+      <div class="hs"><span class="hs-num">&lt;1s</span><span class="hs-lbl">Recognition</span></div>
+      <div class="hs"><span class="hs-num">99.2%</span><span class="hs-lbl">Accuracy</span></div>
+      <div class="hs"><span class="hs-num">iOS+Android</span><span class="hs-lbl">Platform</span></div>
+    </div>
+  </div>
+
+  <!-- PHONE -->
+  <div class="phone-wrap" id="h-phone">
+    <div style="position:relative">
+      <div class="orb" style="width:400px;height:400px;background:rgba(153,126,103,.12);top:-60px;right:-100px;animation-delay:0s"></div>
+      <div class="orb" style="width:250px;height:250px;background:rgba(102,73,48,.08);bottom:40px;left:-80px;animation-delay:4s"></div>
+      <div class="phone-glow"></div>
+      <div class="phone-outer">
+        <div class="phone-screen">
+          <!-- Screen 1: Welcome -->
+          <div class="screen s1 active" id="screen1">
+            <div class="s1-logo">GLANCE</div>
+            <div class="s1-sub">Facial Recognition Attendance</div>
+            <div class="s1-icon-wrap">
+              <div class="s1-ring2"></div><div class="s1-ring1"></div>
+              <div class="s1-face-icon">🫥</div>
+            </div>
+            <div class="s1-title" id="ob-title">Advanced AI Detection</div>
+            <div class="s1-desc" id="ob-desc">AI-powered face detection for secure and instant employee identification</div>
+            <div class="s1-dots">
+              <div class="s1-dot on" id="d1"></div>
+              <div class="s1-dot" id="d2"></div>
+              <div class="s1-dot" id="d3"></div>
+            </div>
+            <button class="s1-btn">Get Started →</button>
+          </div>
+
+          <!-- Screen 2: Camera -->
+          <div class="screen s2" id="screen2">
+            <div class="s2-header">
+              <span class="s2-title">Face Scan</span>
+              <div class="s2-switch"><i class="fas fa-rotate"></i></div>
+            </div>
+            <div class="face-frame">
+              <div class="ff-guide"></div>
+              <div class="ff-tl"></div><div class="ff-tr"></div>
+              <div class="ff-bl"></div><div class="ff-br"></div>
+              <div class="face-silhouette"><div class="face-sil-inner"></div></div>
+              <div class="face-dots"></div>
+              <div class="pulse-ring"></div><div class="pulse-ring"></div>
+              <div class="scan-line"></div>
+            </div>
+            <div class="s2-status"><strong>Scanning…</strong> Keep face in frame</div>
+            <button class="s2-btn"><i class="fas fa-camera" style="margin-right:6px"></i>Capture</button>
+          </div>
+
+          <!-- Screen 3: Result -->
+          <div class="screen s3" id="screen3">
+            <div class="s3-header"><div class="s3-title">Recognition Result</div></div>
+            <div class="success-circle"><div class="s3-check">✓</div></div>
+            <div class="emp-card">
+              <div class="emp-name">Ahmad bin Razali</div>
+              <div class="emp-dept">Engineering · Senior Dev</div>
+              <div class="emp-row">
+                <span class="emp-badge">✓ Verified</span>
+                <span class="emp-time">09:07 AM · Jun 3</span>
+              </div>
+            </div>
+            <div class="conf-wrap">
+              <div class="conf-label"><span>Confidence</span><span>96.4%</span></div>
+              <div class="conf-bar"><div class="conf-fill"></div></div>
+            </div>
+            <div class="s3-banner">🎯 Attendance Marked</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-indicators">
+        <div class="si on" id="si1"></div>
+        <div class="si" id="si2"></div>
+        <div class="si" id="si3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+     FEATURES — animated rows
+═══════════════════════════════ -->
+<div class="features-section">
+  <div class="feat-eyebrow">What it does</div>
+  <h2 class="feat-headline">Four reasons<br/>to use <em>GLANCE.</em></h2>
+
+  <div class="feat-row" id="fr1">
+    <div class="feat-num">01</div>
+    <div class="feat-body">
+      <div class="feat-name">Instant Recognition</div>
+      <div class="feat-brief">Identifies any registered face in under a second — even in low light.</div>
+    </div>
+    <div class="feat-stat">
+      <div style="text-align:center">
+        <div class="feat-visual" style="margin:0 auto 10px">
+          <div class="scan-anim"></div>
+          <i class="fas fa-face-viewfinder" style="color:var(--p2);font-size:26px;position:relative;z-index:1"></i>
+        </div>
+        <div class="feat-counter">&lt;1s</div>
+        <div class="feat-counter-sub">Match time</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat-row" id="fr2">
+    <div class="feat-num">02</div>
+    <div class="feat-body">
+      <div class="feat-name">Zero Touch Entry</div>
+      <div class="feat-brief">No cards, no PINs, no friction. Just walk up and look.</div>
+    </div>
+    <div class="feat-stat">
+      <div style="text-align:center">
+        <div class="feat-visual" style="margin:0 auto 10px">
+          <i class="fas fa-hand-sparkles lock-anim" style="color:var(--p1);font-size:26px"></i>
+        </div>
+        <div class="feat-counter">0</div>
+        <div class="feat-counter-sub">Touches needed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat-row" id="fr3">
+    <div class="feat-num">03</div>
+    <div class="feat-body">
+      <div class="feat-name">Can't Be Fooled</div>
+      <div class="feat-brief">Blocks photos, videos and printed masks from faking an entry.</div>
+    </div>
+    <div class="feat-stat">
+      <div style="text-align:center">
+        <div class="feat-visual" style="margin:0 auto 10px">
+          <i class="fas fa-shield-halved check-anim" style="font-size:26px"></i>
+        </div>
+        <div class="feat-counter">99.2%</div>
+        <div class="feat-counter-sub">Accuracy rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat-row" id="fr4">
+    <div class="feat-num">04</div>
+    <div class="feat-body">
+      <div class="feat-name">Runs Everywhere</div>
+      <div class="feat-brief">Works on iOS, Android, and tablet — all syncing to one live admin dashboard.</div>
+    </div>
+    <div class="feat-stat">
+      <div style="text-align:center">
+        <div class="feat-visual" style="margin:0 auto 10px">
+          <i class="fas fa-mobile-screen wifi-anim" style="color:var(--p3);font-size:26px"></i>
+        </div>
+        <div class="feat-counter">2</div>
+        <div class="feat-counter-sub">Platforms</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div class="cta-section" id="cta">
+  <div>
+    <div class="cta-title">Want GLANCE for<br/>your <em>business?</em></div>
+    <div class="cta-sub">We'll set up the whole system — app, admin dashboard, employee enrolment — in days, not months.</div>
+  </div>
+  <div class="cta-actions">
+    <a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20GLANCE%20Facial%20Recognition%20Attendance%20for%20my%20business." target="_blank" class="btn-primary" style="font-size:15px;padding:14px 30px">
+      <i class="fab fa-whatsapp"></i> Start on WhatsApp
+    </a>
+    <a href="mailto:soonfookwg96@gmail.com?subject=GLANCE Attendance System" class="btn-ghost" style="font-size:15px;padding:13px 26px">
+      <i class="fas fa-envelope"></i> Email Us
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="https://makersco.github.io/ecommerce-daily-builds/" class="foot-logo">
+    <div class="foot-mark">
+      <svg class="mkr-orbit" viewBox="0 0 60 60" width="18" height="18" fill="none">
+            <ellipse class="ring1" cx="30" cy="30" rx="20" ry="7.5" stroke="#FFD3AC" stroke-width="2.8" fill="none"/>
+            <ellipse class="ring2" cx="30" cy="30" rx="20" ry="7.5" stroke="#FFB5AB" stroke-width="2.8" fill="none"/>
+            <ellipse class="ring3" cx="30" cy="30" rx="20" ry="7.5" stroke="#DBB06B" stroke-width="2.8" fill="none"/>
+            <circle class="core-outer" cx="30" cy="30" r="6.5" fill="#E39A7B"/>
+            <circle cx="30" cy="30" r="3.8" fill="#FFD3AC"/>
+          </svg>
+    </div>
+    <span>Makers Co</span>
+  </a>
+  <div class="foot-links">
+    <a href="https://makersco.github.io/ecommerce-daily-builds/">Daily Builds</a>
+    <a href="https://makersco.github.io/Makers-Co-Website/">Main Site</a>
+    <a href="https://makersco.github.io/Makers-Co-Website/#contact">Contact</a>
+  </div>
+  <p class="foot-copy">© 2026 Makers Co · Kuala Lumpur, Malaysia</p>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── Hero entrance ── */
+window.addEventListener('DOMContentLoaded',()=>{
+  const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+  tl.to('#h-tag',  {opacity:1,y:0,duration:.8,delay:.2})
+    .to('.hero-title .li',{y:'0%',duration:1.1,stagger:.12},'-=.45')
+    .to('#h-sub',  {opacity:1,y:0,duration:.85},'-=.6')
+    .to('#h-actions',{opacity:1,y:0,duration:.8},'-=.65')
+    .to('#h-stats',{opacity:1,y:0,duration:.8},'-=.55')
+    .to('#h-phone',{opacity:1,y:0,duration:.9,ease:'power3.out'},'-=.7');
+});
+
+/* ── Custom cursor ── */
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mx=-100,my=-100,rx=-100,ry=-100;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function raf(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(raf)})();
+document.querySelectorAll('a,button,.feat-row').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.classList.add('hov');ring.classList.add('hov')});
+  el.addEventListener('mouseleave',()=>{dot.classList.remove('hov');ring.classList.remove('hov')});
+});
+
+/* ── Scroll progress + btt ── */
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  btt.classList.toggle('show',scrollY>500);
+  document.getElementById('pb').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+},{passive:true});
+
+/* ── Feature row reveals ── */
+['fr1','fr2','fr3','fr4'].forEach((id,i)=>{
+  ScrollTrigger.create({
+    trigger:'#'+id, start:'top 80%',
+    onEnter(){
+      gsap.to('#'+id,{opacity:1,y:0,duration:.85,ease:'power3.out',delay:i*.06});
+    }
+  });
+});
+
+/* ── Magnetic buttons ── */
+document.querySelectorAll('.btn-primary,.btn-ghost').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*.28;
+    const y=(e.clientY-r.top-r.height/2)*.28;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{
+    btn.style.transition='transform .5s cubic-bezier(.34,1.56,.64,1)';
+    btn.style.transform='';
+    setTimeout(()=>btn.style.transition='',600);
+  });
+});
+
+/* ── CTA reveal ── */
+ScrollTrigger.create({
+  trigger:'#cta',start:'top 85%',
+  onEnter(){gsap.to('#cta',{opacity:1,y:0,duration:.9,ease:'power3.out'})}
+});
+
+/* ── Phone screen cycling ── */
+const screens=['screen1','screen2','screen3'];
+const inds=['si1','si2','si3'];
+const durs=[3800,5000,3500];
+let cur=0;
+const obT=['Advanced AI Detection','Quick Attendance','Secure & Reliable'];
+const obD=[
+  'AI-powered face detection for secure and instant identification',
+  'Mark your attendance in seconds with just a glance at the camera',
+  'Enterprise-grade security ensuring your data is always protected'
+];
+let obC=0;
+function cycleOb(){
+  obC=(obC+1)%3;
+  const t=document.getElementById('ob-title'),d=document.getElementById('ob-desc');
+  if(t)t.textContent=obT[obC];if(d)d.textContent=obD[obC];
+  ['d1','d2','d3'].forEach((id,i)=>{ const el=document.getElementById(id); if(el)el.classList.toggle('on',i===obC); });
+}
+function goTo(idx){
+  document.getElementById(screens[cur]).classList.remove('active');
+  document.getElementById(inds[cur]).classList.remove('on');
+  cur=idx;
+  document.getElementById(screens[cur]).classList.add('active');
+  document.getElementById(inds[cur]).classList.add('on');
+  if(cur===0){setTimeout(cycleOb,1200);setTimeout(cycleOb,2500)}
+  setTimeout(()=>goTo((cur+1)%3),durs[cur]);
+}
+setTimeout(()=>goTo(1),durs[0]);
+</script>
+</body>
+</html>

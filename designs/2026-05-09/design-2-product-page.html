@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaSole — Every step, a statement.</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #050508;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+
+  .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .glass-strong {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .glass-card {
+    background: rgba(99,102,241,0.06);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(99,102,241,0.18);
+  }
+
+  /* Gradient backgrounds */
+  .bg-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(99,102,241,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.14) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 60% 30%, rgba(236,72,153,0.06) 0%, transparent 50%),
+      #050508;
+  }
+
+  /* Glow effects */
+  .glow-indigo { box-shadow: 0 0 40px rgba(99,102,241,0.3), 0 0 80px rgba(99,102,241,0.1); }
+  .glow-sm { box-shadow: 0 0 20px rgba(99,102,241,0.25); }
+  .text-glow { text-shadow: 0 0 30px rgba(99,102,241,0.5); }
+
+  /* Sticky banner */
+  .sticky-banner {
+    height: 36px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #6366f1);
+    background-size: 200% 100%;
+    animation: shimmerBg 4s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  @keyframes shimmerBg {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+
+  /* Nav */
+  .navbar {
+    background: rgba(5,5,8,0.75);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: sticky;
+    top: 36px;
+    z-index: 99;
+  }
+
+  /* Thumbnail active */
+  .thumb-active {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 16px rgba(99,102,241,0.5);
+  }
+
+  /* Size selector */
+  .size-btn {
+    min-width: 48px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .size-btn:hover { border-color: rgba(99,102,241,0.5); color: #e2e8f0; }
+  .size-btn.active {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #fff;
+    box-shadow: 0 0 16px rgba(99,102,241,0.4);
+  }
+  .size-btn.unavailable {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  /* Color selector */
+  .color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .color-btn.active {
+    border-color: #6366f1;
+    box-shadow: 0 0 12px rgba(99,102,241,0.5);
+  }
+  .color-btn.active::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* Tabs */
+  .tab-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #94a3b8; }
+  .tab-btn.active {
+    color: #6366f1;
+    border-bottom-color: #6366f1;
+  }
+
+  /* Add to cart */
+  .btn-cart {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-cart::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: 0.5s;
+  }
+  .btn-cart:hover::before { left: 100%; }
+  .btn-cart:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(99,102,241,0.45); }
+  .btn-cart:active { transform: translateY(0); }
+
+  .btn-wishlist {
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: #94a3b8;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-wishlist:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.08); }
+  .btn-wishlist.loved { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.12); }
+
+  /* Quantity */
+  .qty-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .qty-btn:hover { background: rgba(99,102,241,0.2); border-color: rgba(99,102,241,0.4); }
+
+  /* Stars */
+  .star { color: #fbbf24; font-size: 14px; }
+  .star-empty { color: #374151; }
+
+  /* Review card */
+  .review-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.2s;
+  }
+  .review-card:hover { border-color: rgba(99,102,241,0.25); background: rgba(99,102,241,0.04); }
+
+  /* Related product card */
+  .product-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(99,102,241,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(99,102,241,0.1);
+  }
+
+  /* Badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+  .badge-green { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.25); }
+  .badge-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.25); }
+  .badge-amber { background: rgba(251,191,36,0.15); color: #fde68a; border: 1px solid rgba(251,191,36,0.25); }
+
+  /* Floating CTA */
+  .float-cta {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 200;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    border-radius: 50px;
+    padding: 14px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    border: none;
+  }
+  .float-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 48px rgba(37,211,102,0.5); }
+
+  /* Image main */
+  .img-main {
+    border-radius: 24px;
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 1;
+    transition: all 0.4s;
+  }
+
+  .thumb-img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .thumb-img:hover { border-color: rgba(99,102,241,0.5); }
+
+  /* Countdown */
+  .countdown-box {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .count-unit {
+    background: rgba(239,68,68,0.15);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'Space Grotesk', monospace;
+    font-weight: 700;
+    font-size: 18px;
+    color: #fca5a5;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  /* Progress bar */
+  .stock-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .stock-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  /* Spec row */
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+  }
+  .spec-row:last-child { border-bottom: none; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+  ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.4); border-radius: 99px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    right: 28px;
+    background: rgba(99,102,241,0.95);
+    backdrop-filter: blur(16px);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 300;
+    transform: translateX(140%);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 32px rgba(99,102,241,0.4);
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* Image zoom overlay */
+  .zoom-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(20px);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+  }
+  .zoom-overlay.active { display: flex; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fiu { animation: fadeInUp 0.5s ease forwards; }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.4); }
+  }
+  .pulse-dot { animation: pulse-dot 1.5s ease infinite; }
+
+  /* Tab panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cart badge */
+  .cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #6366f1;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .cart-badge.visible { transform: scale(1); }
+
+  /* Breadcrumb */
+  .breadcrumb-item { color: #475569; font-size: 13px; }
+  .breadcrumb-item:last-child { color: #94a3b8; }
+  .breadcrumb-sep { color: #334155; margin: 0 8px; }
+
+  /* Responsive tweaks */
+  @media (max-width: 768px) {
+    .float-cta span.label { display: none; }
+    .float-cta { padding: 14px; border-radius: 50%; width: 54px; height: 54px; justify-content: center; }
+    .tab-btn { padding: 10px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body class="bg-mesh">
+
+<!-- Sticky Banner -->
+<div class="sticky-banner">
+  🎨 Design by Makers Co &nbsp;·&nbsp; soonfookwg96@gmail.com &nbsp;·&nbsp; WhatsApp +60172996254
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <a href="#" class="font-space font-bold text-xl text-white text-glow tracking-tight">
+        Nova<span class="text-indigo-400">Sole</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm text-slate-400">
+        <a href="#" class="hover:text-white transition-colors">New Drops</a>
+        <a href="#" class="hover:text-white transition-colors">Collections</a>
+        <a href="#" class="hover:text-white transition-colors">Limited Edition</a>
+        <a href="#" class="hover:text-white transition-colors">About</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="text-slate-400 hover:text-white transition-colors hidden md:block" onclick="toggleSearch()">
+        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+      </button>
+      <button class="text-slate-400 hover:text-white transition-colors relative" id="cartBtn">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="text-slate-400 hover:text-white transition-colors">
+        <i class="fa-regular fa-user"></i>
+      </button>
+      <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 px-4 py-3 flex flex-col gap-3 text-sm text-slate-400">
+    <a href="#" class="hover:text-white transition-colors py-1">New Drops</a>
+    <a href="#" class="hover:text-white transition-colors py-1">Collections</a>
+    <a href="#" class="hover:text-white transition-colors py-1">Limited Edition</a>
+    <a href="#" class="hover:text-white transition-colors py-1">About</a>
+  </div>
+  <!-- Search bar -->
+  <div id="searchBar" class="hidden border-t border-white/5 px-4 py-3">
+    <input type="text" placeholder="Search sneakers, brands, sizes..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 transition-colors">
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+  <div class="flex items-center">
+    <span class="breadcrumb-item">Home</span>
+    <span class="breadcrumb-sep">/</span>
+    <span class="breadcrumb-item">Sneakers</span>
+    <span class="breadcrumb-sep">/</span>
+    <span class="breadcrumb-item">Limited Edition</span>
+    <span class="breadcrumb-sep">/</span>
+    <span class="breadcrumb-item text-slate-300">NovaSole Phantom X1</span>
+  </div>
+</div>
+
+<!-- Main Product Section -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16">
+
+    <!-- Left: Image Gallery -->
+    <div class="animate-fiu">
+      <!-- Main image -->
+      <div class="relative group">
+        <div class="glass rounded-3xl p-3 glow-indigo">
+          <img id="mainImg" src="https://picsum.photos/seed/sneaker1/800/800" alt="NovaSole Phantom X1" class="img-main cursor-zoom-in" onclick="openZoom(this.src)">
+        </div>
+        <!-- Badges -->
+        <div class="absolute top-6 left-6 flex flex-col gap-2">
+          <span class="badge badge-red"><i class="fa-solid fa-fire text-xs"></i> Limited Drop</span>
+          <span class="badge badge-amber"><i class="fa-solid fa-star text-xs"></i> Bestseller</span>
+        </div>
+        <!-- Zoom hint -->
+        <div class="absolute bottom-6 right-6 glass rounded-full px-3 py-1.5 text-xs text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
+          <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Click to zoom
+        </div>
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="flex gap-3 mt-4 overflow-x-auto pb-1">
+        <div class="thumb-active rounded-[14px] border-2 p-0.5 flex-shrink-0">
+          <img src="https://picsum.photos/seed/sneaker1/400/400" alt="View 1" class="thumb-img rounded-[10px]" onclick="changeMainImg(this.src, this.parentElement)">
+        </div>
+        <div class="rounded-[14px] border-2 border-transparent p-0.5 flex-shrink-0">
+          <img src="https://picsum.photos/seed/sneaker2/400/400" alt="View 2" class="thumb-img rounded-[10px]" onclick="changeMainImg(this.src, this.parentElement)">
+        </div>
+        <div class="rounded-[14px] border-2 border-transparent p-0.5 flex-shrink-0">
+          <img src="https://picsum.photos/seed/sneaker3/400/400" alt="View 3" class="thumb-img rounded-[10px]" onclick="changeMainImg(this.src, this.parentElement)">
+        </div>
+        <div class="rounded-[14px] border-2 border-transparent p-0.5 flex-shrink-0">
+          <img src="https://picsum.photos/seed/shoe4/400/400" alt="View 4" class="thumb-img rounded-[10px]" onclick="changeMainImg(this.src, this.parentElement)">
+        </div>
+        <div class="rounded-[14px] border-2 border-transparent p-0.5 flex-shrink-0">
+          <img src="https://picsum.photos/seed/shoe5/400/400" alt="View 5" class="thumb-img rounded-[10px]" onclick="changeMainImg(this.src, this.parentElement)">
+        </div>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="grid grid-cols-3 gap-3 mt-6">
+        <div class="glass rounded-2xl p-3 text-center">
+          <i class="fa-solid fa-shield-halved text-indigo-400 text-lg mb-1.5 block"></i>
+          <div class="text-xs text-slate-400 leading-snug">100% Authentic<br>Guarantee</div>
+        </div>
+        <div class="glass rounded-2xl p-3 text-center">
+          <i class="fa-solid fa-truck-fast text-indigo-400 text-lg mb-1.5 block"></i>
+          <div class="text-xs text-slate-400 leading-snug">Free Delivery<br>West Malaysia</div>
+        </div>
+        <div class="glass rounded-2xl p-3 text-center">
+          <i class="fa-solid fa-rotate-left text-indigo-400 text-lg mb-1.5 block"></i>
+          <div class="text-xs text-slate-400 leading-snug">7-Day Easy<br>Returns</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Product Info -->
+    <div class="animate-fiu" style="animation-delay:0.1s">
+
+      <!-- Brand + title -->
+      <div class="flex items-center gap-2 mb-3">
+        <span class="badge badge-indigo"><i class="fa-solid fa-gem text-xs"></i> NovaSole Originals</span>
+        <span class="badge badge-green">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot inline-block"></span> In Stock
+        </span>
+      </div>
+
+      <h1 class="font-space font-bold text-3xl md:text-4xl text-white mb-2 leading-tight">
+        NovaSole Phantom X1<br>
+        <span class="text-indigo-400">Ultraboost Edition</span>
+      </h1>
+
+      <!-- Rating -->
+      <div class="flex items-center gap-3 mb-4">
+        <div class="flex items-center gap-0.5">
+          <i class="fa-solid fa-star star"></i>
+          <i class="fa-solid fa-star star"></i>
+          <i class="fa-solid fa-star star"></i>
+          <i class="fa-solid fa-star star"></i>
+          <i class="fa-solid fa-star-half-stroke star"></i>
+        </div>
+        <span class="text-white font-semibold text-sm">4.8</span>
+        <button class="text-slate-500 text-sm hover:text-indigo-400 transition-colors underline underline-offset-2" onclick="switchTab('reviews')">
+          247 reviews
+        </button>
+        <span class="text-slate-600">|</span>
+        <span class="text-slate-500 text-sm"><i class="fa-solid fa-shopping-bag mr-1"></i>1,204 sold</span>
+      </div>
+
+      <!-- Price -->
+      <div class="glass-card rounded-2xl p-5 mb-5">
+        <div class="flex items-baseline gap-3 flex-wrap">
+          <span class="font-space font-bold text-4xl text-white">RM 1,299</span>
+          <span class="text-slate-500 text-lg line-through">RM 1,699</span>
+          <span class="badge badge-red text-sm">–24% OFF</span>
+        </div>
+        <p class="text-slate-500 text-xs mt-1">Price includes SST. Free shipping on orders above RM 200.</p>
+        <!-- Countdown -->
+        <div class="countdown-box mt-4">
+          <div class="flex items-center gap-2 text-red-400 text-sm font-semibold">
+            <i class="fa-solid fa-clock"></i>
+            <span>Sale ends in:</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="count-unit" id="cdH">08</span>
+            <span class="text-red-400 font-bold">:</span>
+            <span class="count-unit" id="cdM">43</span>
+            <span class="text-red-400 font-bold">:</span>
+            <span class="count-unit" id="cdS">22</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color selector -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-semibold text-slate-300">Colour: <span id="selectedColor" class="text-white">Void Black</span></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="color-btn active" style="background:#1a1a2e;" data-color="Void Black" onclick="selectColor(this)" title="Void Black"></button>
+          <button class="color-btn" style="background:#6366f1;" data-color="Indigo Storm" onclick="selectColor(this)" title="Indigo Storm"></button>
+          <button class="color-btn" style="background:#e2e8f0;" data-color="Arctic White" onclick="selectColor(this)" title="Arctic White"></button>
+          <button class="color-btn" style="background:linear-gradient(135deg,#f97316,#ef4444);" data-color="Ember Orange" onclick="selectColor(this)" title="Ember Orange"></button>
+          <button class="color-btn" style="background:linear-gradient(135deg,#10b981,#06b6d4);" data-color="Aqua Mint" onclick="selectColor(this)" title="Aqua Mint"></button>
+        </div>
+      </div>
+
+      <!-- Size selector -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-semibold text-slate-300">Size (UK): <span id="selectedSize" class="text-white">—</span></span>
+          <button class="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
+            <i class="fa-solid fa-ruler mr-1"></i>Size Guide
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="size-btn unavailable" onclick="selectSize(this, true)">6</button>
+          <button class="size-btn" onclick="selectSize(this)">7</button>
+          <button class="size-btn" onclick="selectSize(this)">7.5</button>
+          <button class="size-btn" onclick="selectSize(this)">8</button>
+          <button class="size-btn" onclick="selectSize(this)">8.5</button>
+          <button class="size-btn" onclick="selectSize(this)">9</button>
+          <button class="size-btn unavailable" onclick="selectSize(this, true)">9.5</button>
+          <button class="size-btn" onclick="selectSize(this)">10</button>
+          <button class="size-btn" onclick="selectSize(this)">10.5</button>
+          <button class="size-btn unavailable" onclick="selectSize(this, true)">11</button>
+          <button class="size-btn" onclick="selectSize(this)">12</button>
+        </div>
+        <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-circle-xmark mr-1 text-slate-700"></i>Crossed out = sold out</p>
+      </div>
+
+      <!-- Stock bar -->
+      <div class="mb-5">
+        <div class="flex justify-between text-xs text-slate-500 mb-1.5">
+          <span><i class="fa-solid fa-fire mr-1 text-orange-500"></i>Only <strong class="text-orange-400">7 pairs</strong> left in your size!</span>
+          <span>73% sold</span>
+        </div>
+        <div class="stock-bar">
+          <div class="stock-fill" style="width:73%"></div>
+        </div>
+      </div>
+
+      <!-- Quantity + CTA -->
+      <div class="flex gap-3 mb-4">
+        <div class="flex items-center gap-2 glass rounded-2xl px-3 py-2">
+          <button class="qty-btn" onclick="changeQty(-1)"><i class="fa-solid fa-minus text-xs"></i></button>
+          <span id="qtyDisplay" class="text-white font-semibold text-base min-w-[28px] text-center">1</span>
+          <button class="qty-btn" onclick="changeQty(1)"><i class="fa-solid fa-plus text-xs"></i></button>
+        </div>
+        <button class="btn-cart flex-1 h-14 flex items-center justify-center gap-3" onclick="addToCart()">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Add to Cart</span>
+        </button>
+        <button class="btn-wishlist h-14" id="wishlistBtn" onclick="toggleWishlist()">
+          <i class="fa-regular fa-heart" id="wishlistIcon"></i>
+        </button>
+      </div>
+
+      <!-- Buy now -->
+      <button class="w-full h-12 rounded-2xl border border-indigo-500/40 text-indigo-300 font-semibold text-sm hover:bg-indigo-500/10 transition-all mb-5 flex items-center justify-center gap-2" onclick="showToast('Redirecting to checkout...', 'fa-credit-card')">
+        <i class="fa-solid fa-bolt"></i> Buy Now — Instant Checkout
+      </button>
+
+      <!-- Delivery info -->
+      <div class="glass rounded-2xl p-4 mb-5">
+        <div class="flex items-start gap-3 mb-3">
+          <i class="fa-solid fa-location-dot text-indigo-400 mt-0.5 w-4"></i>
+          <div>
+            <p class="text-sm font-medium text-slate-200">Deliver to Kuala Lumpur, 50450</p>
+            <p class="text-xs text-slate-500 mt-0.5">Estimated arrival: <strong class="text-green-400">12–14 May 2026</strong> (3–5 working days)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-truck text-indigo-400 w-4"></i>
+          <div>
+            <p class="text-sm font-medium text-slate-200">Free Standard Delivery</p>
+            <p class="text-xs text-slate-500">Express delivery (1–2 days) for RM 15 extra</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social proof -->
+      <div class="flex items-center gap-3 text-sm text-slate-500">
+        <div class="flex -space-x-2">
+          <img src="https://picsum.photos/seed/avatar1/32/32" class="w-7 h-7 rounded-full border-2 border-slate-900">
+          <img src="https://picsum.photos/seed/avatar2/32/32" class="w-7 h-7 rounded-full border-2 border-slate-900">
+          <img src="https://picsum.photos/seed/avatar3/32/32" class="w-7 h-7 rounded-full border-2 border-slate-900">
+        </div>
+        <span><strong class="text-slate-300">38 people</strong> are viewing this right now</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs: Description / Specs / Reviews -->
+  <div class="mt-16 animate-fiu" style="animation-delay:0.2s">
+    <div class="glass rounded-3xl overflow-hidden">
+      <!-- Tab headers -->
+      <div class="flex border-b border-white/06 overflow-x-auto" id="tabHeaders">
+        <button class="tab-btn active" onclick="switchTab('description')" data-tab="description">
+          <i class="fa-solid fa-align-left mr-2"></i>Description
+        </button>
+        <button class="tab-btn" onclick="switchTab('specs')" data-tab="specs">
+          <i class="fa-solid fa-list-check mr-2"></i>Specifications
+        </button>
+        <button class="tab-btn" onclick="switchTab('reviews')" data-tab="reviews">
+          <i class="fa-solid fa-star mr-2"></i>Reviews <span class="ml-1 text-indigo-400">(247)</span>
+        </button>
+      </div>
+
+      <!-- Tab panels -->
+      <div class="p-6 md:p-8">
+
+        <!-- Description -->
+        <div class="tab-panel active" id="panel-description">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3 class="font-space font-bold text-xl text-white mb-4">Engineered for the Bold</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                The NovaSole Phantom X1 Ultraboost Edition is not just a sneaker — it's a declaration. Designed for those who refuse to blend in, the Phantom X1 merges aerospace-grade materials with street-ready aesthetics, making it the most sought-after limited drop of 2026.
+              </p>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                At its core, the Phantom X1 features our proprietary <strong class="text-indigo-300">AirVoid Sole Technology™</strong> — an air-cushioned midsole that delivers 40% more impact absorption than conventional foam. The upper is crafted from a seamless, single-piece knit engineered from recycled ocean plastics, ensuring you look good while doing good.
+              </p>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Each pair is individually numbered and ships with a Certificate of Authenticity. Only 500 pairs were produced worldwide — once it's gone, it's gone.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-space font-bold text-lg text-white mb-4">Key Features</h3>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-3 text-sm text-slate-400">
+                  <i class="fa-solid fa-check-circle text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                  <span><strong class="text-slate-200">AirVoid Sole Technology™</strong> — 40% better cushioning for all-day comfort</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-400">
+                  <i class="fa-solid fa-check-circle text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                  <span><strong class="text-slate-200">OceanKnit Upper</strong> — made from 100% recycled ocean-recovered plastics</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-400">
+                  <i class="fa-solid fa-check-circle text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                  <span><strong class="text-slate-200">Carbon Fibre Heel Cage</strong> — ultimate lateral support and structure</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-400">
+                  <i class="fa-solid fa-check-circle text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                  <span><strong class="text-slate-200">StealthGrip Outsole</strong> — non-marking rubber for indoor and outdoor versatility</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-400">
+                  <i class="fa-solid fa-check-circle text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                  <span><strong class="text-slate-200">Numbered Certificate</strong> — individually serialised, only 500 pairs worldwide</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-400">
+                  <i class="fa-solid fa-check-circle text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                  <span><strong class="text-slate-200">Anti-Odour Lining</strong> — silver-ion infused lining for freshness all day long</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specs -->
+        <div class="tab-panel" id="panel-specs">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 class="font-space font-bold text-lg text-white mb-4">Technical Specifications</h3>
+              <div>
+                <div class="spec-row"><span class="text-slate-500">Brand</span><span class="text-slate-200 font-medium">NovaSole</span></div>
+                <div class="spec-row"><span class="text-slate-500">Model</span><span class="text-slate-200 font-medium">Phantom X1 Ultraboost</span></div>
+                <div class="spec-row"><span class="text-slate-500">SKU</span><span class="text-slate-200 font-medium">NS-PX1-UB-2026</span></div>
+                <div class="spec-row"><span class="text-slate-500">Upper Material</span><span class="text-slate-200 font-medium">OceanKnit™ Mesh</span></div>
+                <div class="spec-row"><span class="text-slate-500">Midsole</span><span class="text-slate-200 font-medium">AirVoid EVA Foam</span></div>
+                <div class="spec-row"><span class="text-slate-500">Outsole</span><span class="text-slate-200 font-medium">StealthGrip Rubber</span></div>
+                <div class="spec-row"><span class="text-slate-500">Closure</span><span class="text-slate-200 font-medium">Round Flat Lace</span></div>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-space font-bold text-lg text-white mb-4">Product Details</h3>
+              <div>
+                <div class="spec-row"><span class="text-slate-500">Weight (UK9)</span><span class="text-slate-200 font-medium">285g per pair</span></div>
+                <div class="spec-row"><span class="text-slate-500">Sizing</span><span class="text-slate-200 font-medium">UK 6–12 (true to size)</span></div>
+                <div class="spec-row"><span class="text-slate-500">Width</span><span class="text-slate-200 font-medium">Standard (D)</span></div>
+                <div class="spec-row"><span class="text-slate-500">Drop</span><span class="text-slate-200 font-medium">10mm heel-to-toe</span></div>
+                <div class="spec-row"><span class="text-slate-500">Edition Size</span><span class="text-slate-200 font-medium">500 pairs globally</span></div>
+                <div class="spec-row"><span class="text-slate-500">Country of Origin</span><span class="text-slate-200 font-medium">Vietnam</span></div>
+                <div class="spec-row"><span class="text-slate-500">Warranty</span><span class="text-slate-200 font-medium">6 months manufacturing defects</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 glass rounded-2xl p-4 flex items-center gap-3">
+            <i class="fa-solid fa-leaf text-green-400 text-lg"></i>
+            <div>
+              <p class="text-sm font-semibold text-green-300">Sustainability Certified</p>
+              <p class="text-xs text-slate-500">This product uses materials sourced from ocean-recovered plastics. Each pair diverts approximately 12 plastic bottles from the ocean.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="tab-panel" id="panel-reviews">
+          <!-- Rating summary -->
+          <div class="flex flex-col md:flex-row gap-8 mb-8">
+            <div class="text-center md:w-40 flex-shrink-0">
+              <div class="font-space font-bold text-6xl text-white">4.8</div>
+              <div class="flex justify-center gap-0.5 my-2">
+                <i class="fa-solid fa-star star"></i>
+                <i class="fa-solid fa-star star"></i>
+                <i class="fa-solid fa-star star"></i>
+                <i class="fa-solid fa-star star"></i>
+                <i class="fa-solid fa-star-half-stroke star"></i>
+              </div>
+              <p class="text-slate-500 text-xs">247 reviews</p>
+            </div>
+            <div class="flex-1">
+              <div class="space-y-2">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-slate-400 w-4">5</span>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <div class="flex-1 stock-bar"><div class="stock-fill" style="width:72%"></div></div>
+                  <span class="text-xs text-slate-500 w-10 text-right">72%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-slate-400 w-4">4</span>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <div class="flex-1 stock-bar"><div class="stock-fill" style="width:18%"></div></div>
+                  <span class="text-xs text-slate-500 w-10 text-right">18%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-slate-400 w-4">3</span>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <div class="flex-1 stock-bar"><div class="stock-fill" style="width:7%"></div></div>
+                  <span class="text-xs text-slate-500 w-10 text-right">7%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-slate-400 w-4">2</span>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <div class="flex-1 stock-bar"><div class="stock-fill" style="width:2%"></div></div>
+                  <span class="text-xs text-slate-500 w-10 text-right">2%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-slate-400 w-4">1</span>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <div class="flex-1 stock-bar"><div class="stock-fill" style="width:1%"></div></div>
+                  <span class="text-xs text-slate-500 w-10 text-right">1%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review cards -->
+          <div class="space-y-4 mb-6">
+            <!-- Review 1 -->
+            <div class="review-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <img src="https://picsum.photos/seed/user11/40/40" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <p class="text-sm font-semibold text-white">Ahmad Fariz R.</p>
+                    <p class="text-xs text-slate-500">Kuala Lumpur · Verified Purchase</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                </div>
+              </div>
+              <h4 class="text-sm font-semibold text-indigo-300 mb-1.5">Absolutely worth every ringgit</h4>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                I've bought plenty of premium sneakers but the Phantom X1 hits different. The cushioning is insane — wore it for 14 hours straight at a convention and my feet felt completely fine. The Void Black colourway is fire in person. Packaging alone deserves 5 stars.
+              </p>
+              <div class="flex items-center gap-4 mt-3 pt-3 border-t border-white/5">
+                <span class="text-xs text-slate-600">3 May 2026</span>
+                <button class="text-xs text-slate-500 hover:text-indigo-400 transition-colors"><i class="fa-solid fa-thumbs-up mr-1"></i>Helpful (24)</button>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <img src="https://picsum.photos/seed/user22/40/40" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <p class="text-sm font-semibold text-white">Nurul Ain M.</p>
+                    <p class="text-xs text-slate-500">Penang · Verified Purchase</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                </div>
+              </div>
+              <h4 class="text-sm font-semibold text-indigo-300 mb-1.5">Got the Indigo Storm — heads turn everywhere I go</h4>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Ordered the Indigo Storm in UK7 and it fits perfectly. True to size as they said. The colour is exactly like the photos — that deep purple-blue is stunning under sunlight. My friends all want to know where I got them. Fast delivery too, arrived in 3 days!
+              </p>
+              <div class="flex items-center gap-4 mt-3 pt-3 border-t border-white/5">
+                <span class="text-xs text-slate-600">27 Apr 2026</span>
+                <button class="text-xs text-slate-500 hover:text-indigo-400 transition-colors"><i class="fa-solid fa-thumbs-up mr-1"></i>Helpful (17)</button>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <img src="https://picsum.photos/seed/user33/40/40" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <p class="text-sm font-semibold text-white">Jason Lim W.K.</p>
+                    <p class="text-xs text-slate-500">Johor Bahru · Verified Purchase</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star star text-xs"></i>
+                  <i class="fa-solid fa-star-half-stroke star text-xs"></i>
+                </div>
+              </div>
+              <h4 class="text-sm font-semibold text-indigo-300 mb-1.5">Great sneaker, slightly narrow for wide feet</h4>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                4.5/5 from me. The build quality and aesthetics are absolutely top-notch — this is a collector's piece. Docking half a star because the toe box is slightly narrow if you have wider feet. I'd suggest sizing up half a size if you're between sizes. Other than that, flawless.
+              </p>
+              <div class="flex items-center gap-4 mt-3 pt-3 border-t border-white/5">
+                <span class="text-xs text-slate-600">19 Apr 2026</span>
+                <button class="text-xs text-slate-500 hover:text-indigo-400 transition-colors"><i class="fa-solid fa-thumbs-up mr-1"></i>Helpful (11)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Write review form -->
+          <div class="glass-card rounded-2xl p-5">
+            <h4 class="font-semibold text-white mb-4">Share Your Experience</h4>
+            <div class="flex gap-2 mb-4">
+              <span class="text-slate-500 text-sm mr-1">Your rating:</span>
+              <div class="flex gap-1" id="starRating">
+                <i class="fa-regular fa-star text-slate-500 cursor-pointer text-lg hover:text-yellow-400 transition-colors" onclick="setRating(1)" onmouseover="hoverRating(1)" onmouseout="resetRating()"></i>
+                <i class="fa-regular fa-star text-slate-500 cursor-pointer text-lg hover:text-yellow-400 transition-colors" onclick="setRating(2)" onmouseover="hoverRating(2)" onmouseout="resetRating()"></i>
+                <i class="fa-regular fa-star text-slate-500 cursor-pointer text-lg hover:text-yellow-400 transition-colors" onclick="setRating(3)" onmouseover="hoverRating(3)" onmouseout="resetRating()"></i>
+                <i class="fa-regular fa-star text-slate-500 cursor-pointer text-lg hover:text-yellow-400 transition-colors" onclick="setRating(4)" onmouseover="hoverRating(4)" onmouseout="resetRating()"></i>
+                <i class="fa-regular fa-star text-slate-500 cursor-pointer text-lg hover:text-yellow-400 transition-colors" onclick="setRating(5)" onmouseover="hoverRating(5)" onmouseout="resetRating()"></i>
+              </div>
+            </div>
+            <input type="text" placeholder="Review title..." class="w-full bg-white/5 border border-white/08 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-indigo-500 transition-colors mb-3">
+            <textarea placeholder="Tell us about your experience with the NovaSole Phantom X1..." rows="4" class="w-full bg-white/5 border border-white/08 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 outline-none focus:border-indigo-500 transition-colors resize-none mb-3"></textarea>
+            <button class="btn-cart px-6 py-3 text-sm font-semibold rounded-xl flex items-center gap-2" onclick="showToast('Review submitted! Thank you.', 'fa-check-circle')">
+              <i class="fa-solid fa-paper-plane"></i> Submit Review
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <div class="mt-16 animate-fiu" style="animation-delay:0.3s">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h2 class="font-space font-bold text-2xl md:text-3xl text-white">You Might Also Love</h2>
+        <p class="text-slate-500 text-sm mt-1">Handpicked from our limited edition collection</p>
+      </div>
+      <a href="#" class="text-indigo-400 text-sm font-medium hover:text-indigo-300 transition-colors hidden md:flex items-center gap-1">
+        View All <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Related 1 -->
+      <div class="product-card" onclick="showToast('Added NovaSole Aero V2 to cart', 'fa-bag-shopping')">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/shoe10/400/400" alt="NovaSole Aero V2" class="w-full aspect-square object-cover">
+          <div class="absolute top-3 left-3">
+            <span class="badge badge-indigo">New</span>
+          </div>
+          <button class="absolute top-3 right-3 w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-red-400 transition-colors text-sm">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-slate-500 mb-1">NovaSole</p>
+          <h3 class="font-semibold text-white text-sm mb-1 leading-tight">Aero V2 CloudRun Pro</h3>
+          <div class="flex items-center gap-1 mb-2">
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star-half-stroke star text-xs"></i>
+            <span class="text-xs text-slate-500 ml-1">(89)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-white text-base">RM 899</span>
+              <span class="text-slate-600 text-xs line-through ml-1">RM 1,199</span>
+            </div>
+            <button class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all text-xs">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related 2 -->
+      <div class="product-card" onclick="showToast('Added NovaSole Zenith XT to cart', 'fa-bag-shopping')">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/shoe20/400/400" alt="NovaSole Zenith XT" class="w-full aspect-square object-cover">
+          <div class="absolute top-3 left-3">
+            <span class="badge badge-red"><i class="fa-solid fa-fire text-xs"></i> Hot</span>
+          </div>
+          <button class="absolute top-3 right-3 w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-red-400 transition-colors text-sm">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-slate-500 mb-1">NovaSole</p>
+          <h3 class="font-semibold text-white text-sm mb-1 leading-tight">Zenith XT Tactical All-Black</h3>
+          <div class="flex items-center gap-1 mb-2">
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <span class="text-xs text-slate-500 ml-1">(134)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-white text-base">RM 1,099</span>
+              <span class="text-slate-600 text-xs line-through ml-1">RM 1,399</span>
+            </div>
+            <button class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all text-xs">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related 3 -->
+      <div class="product-card" onclick="showToast('Added NovaSole Eclipse R3 to cart', 'fa-bag-shopping')">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/shoe30/400/400" alt="NovaSole Eclipse R3" class="w-full aspect-square object-cover">
+          <div class="absolute top-3 left-3">
+            <span class="badge badge-amber">Almost Gone</span>
+          </div>
+          <button class="absolute top-3 right-3 w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-red-400 transition-colors text-sm">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-slate-500 mb-1">NovaSole</p>
+          <h3 class="font-semibold text-white text-sm mb-1 leading-tight">Eclipse R3 Carbon Series</h3>
+          <div class="flex items-center gap-1 mb-2">
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-regular fa-star star-empty text-xs"></i>
+            <span class="text-xs text-slate-500 ml-1">(62)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-white text-base">RM 1,449</span>
+              <span class="text-slate-600 text-xs line-through ml-1">RM 1,799</span>
+            </div>
+            <button class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all text-xs">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related 4 -->
+      <div class="product-card" onclick="showToast('Added NovaSole Drift OG to cart', 'fa-bag-shopping')">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/shoe40/400/400" alt="NovaSole Drift OG" class="w-full aspect-square object-cover">
+          <div class="absolute top-3 left-3">
+            <span class="badge badge-green">Back in Stock</span>
+          </div>
+          <button class="absolute top-3 right-3 w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-red-400 transition-colors text-sm">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-slate-500 mb-1">NovaSole</p>
+          <h3 class="font-semibold text-white text-sm mb-1 leading-tight">Drift OG Retro Colourway</h3>
+          <div class="flex items-center gap-1 mb-2">
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star star text-xs"></i>
+            <i class="fa-solid fa-star-half-stroke star text-xs"></i>
+            <span class="text-xs text-slate-500 ml-1">(201)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-white text-base">RM 749</span>
+              <span class="text-slate-600 text-xs line-through ml-1">RM 999</span>
+            </div>
+            <button class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all text-xs">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="mt-16 animate-fiu" style="animation-delay:0.4s">
+    <div class="glass-card rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(99,102,241,0.12) 0%, transparent 70%);"></div>
+      <div class="relative z-10">
+        <span class="badge badge-indigo mb-4 inline-flex"><i class="fa-solid fa-bell text-xs"></i> Drop Alerts</span>
+        <h2 class="font-space font-bold text-2xl md:text-3xl text-white mb-3">Never Miss a Limited Drop</h2>
+        <p class="text-slate-400 text-sm mb-6 max-w-md mx-auto">Join 28,000+ sneakerheads who get early access to NovaSole limited editions before they hit the public.</p>
+        <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" placeholder="your@email.com" class="flex-1 bg-white/05 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 outline-none focus:border-indigo-500 transition-colors">
+          <button class="btn-cart px-6 py-3 text-sm font-semibold rounded-xl whitespace-nowrap flex items-center justify-center gap-2" onclick="showToast('You\'re on the list! 🔥', 'fa-check-circle')">
+            <i class="fa-solid fa-rocket"></i> Get Early Access
+          </button>
+        </div>
+        <p class="text-xs text-slate-600 mt-3">No spam. Unsubscribe anytime. 🔒 Your data is safe with us.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="mt-16 border-t border-white/05">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+      <div>
+        <div class="font-space font-bold text-xl text-white mb-3">Nova<span class="text-indigo-400">Sole</span></div>
+        <p class="text-slate-500 text-sm leading-relaxed mb-4">Premium limited-edition sneakers for those who demand the extraordinary. Every step, a statement.</p>
+        <div class="flex items-center gap-3">
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:border-indigo-500 transition-colors text-sm"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-colors text-sm"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-colors text-sm"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-colors text-sm"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-3">Shop</h4>
+        <ul class="space-y-2 text-sm text-slate-500">
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">New Arrivals</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Limited Editions</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Collaborations</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-3">Support</h4>
+        <ul class="space-y-2 text-sm text-slate-500">
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Track My Order</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Returns & Exchanges</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Size Guide</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-3">Payment</h4>
+        <div class="flex flex-wrap gap-2">
+          <div class="glass px-3 py-1.5 rounded-lg text-xs text-slate-400"><i class="fa-brands fa-cc-visa mr-1"></i>Visa</div>
+          <div class="glass px-3 py-1.5 rounded-lg text-xs text-slate-400"><i class="fa-brands fa-cc-mastercard mr-1"></i>Mastercard</div>
+          <div class="glass px-3 py-1.5 rounded-lg text-xs text-slate-400"><i class="fa-solid fa-mobile-screen-button mr-1"></i>TNG</div>
+          <div class="glass px-3 py-1.5 rounded-lg text-xs text-slate-400"><i class="fa-solid fa-qrcode mr-1"></i>DuitNow</div>
+          <div class="glass px-3 py-1.5 rounded-lg text-xs text-slate-400"><i class="fa-solid fa-building-columns mr-1"></i>FPX</div>
+        </div>
+        <p class="text-xs text-slate-600 mt-4">SSL secured · PCI-DSS compliant</p>
+      </div>
+    </div>
+    <div class="border-t border-white/05 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <span>© 2026 NovaSole Sdn. Bhd. (1234567-X). All rights reserved.</span>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-slate-400 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-slate-400 transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-slate-400 transition-colors">Cookie Settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Zoom Overlay -->
+<div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+  <img id="zoomImg" src="" class="max-w-[90vw] max-h-[90vh] object-contain rounded-2xl shadow-2xl">
+  <button class="absolute top-6 right-6 text-white text-2xl glass w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-check-circle text-lg" id="toastIcon"></i>
+  <span id="toastMsg">Item added to cart!</span>
+</div>
+
+<!-- Floating CTA -->
+<a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20this%20product-page%20design%20for%20premium%20limited-edition%20sneakers" target="_blank" class="float-cta">
+  <i class="fa-brands fa-whatsapp text-xl"></i>
+  <span class="label">Get This Design</span>
+</a>
+
+<script>
+  // ── State ──
+  let cartCount = 0;
+  let qty = 1;
+  let loved = false;
+  let userRating = 0;
+  let cdSeconds = 8 * 3600 + 43 * 60 + 22;
+
+  // ── Countdown ──
+  function updateCountdown() {
+    if (cdSeconds <= 0) { cdSeconds = 0; return; }
+    cdSeconds--;
+    const h = Math.floor(cdSeconds / 3600);
+    const m = Math.floor((cdSeconds % 3600) / 60);
+    const s = cdSeconds % 60;
+    document.getElementById('cdH').textContent = String(h).padStart(2, '0');
+    document.getElementById('cdM').textContent = String(m).padStart(2, '0');
+    document.getElementById('cdS').textContent = String(s).padStart(2, '0');
+  }
+  setInterval(updateCountdown, 1000);
+
+  // ── Gallery ──
+  function changeMainImg(src, thumbWrapper) {
+    document.getElementById('mainImg').src = src.replace('400/400','800/800');
+    document.querySelectorAll('.thumb-active').forEach(el => {
+      el.classList.remove('thumb-active');
+    });
+    thumbWrapper.classList.add('thumb-active');
+  }
+
+  // ── Zoom ──
+  function openZoom(src) {
+    document.getElementById('zoomImg').src = src;
+    document.getElementById('zoomOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeZoom() {
+    document.getElementById('zoomOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ── Color ──
+  function selectColor(btn) {
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('selectedColor').textContent = btn.dataset.color;
+  }
+
+  // ── Size ──
+  function selectSize(btn, unavailable) {
+    if (unavailable) return;
+    document.querySelectorAll('.size-btn:not(.unavailable)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('selectedSize').textContent = 'UK ' + btn.textContent;
+  }
+
+  // ── Quantity ──
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(10, qty + delta));
+    document.getElementById('qtyDisplay').textContent = qty;
+  }
+
+  // ── Add to cart ──
+  function addToCart() {
+    const sizeEl = document.querySelector('.size-btn.active');
+    if (!sizeEl) {
+      showToast('Please select a size first!', 'fa-triangle-exclamation');
+      document.querySelectorAll('.size-btn:not(.unavailable)').forEach(b => {
+        b.style.animation = 'none';
+        setTimeout(() => b.style.animation = '', 10);
+      });
+      return;
+    }
+    cartCount += qty;
+    const badge = document.getElementById('cartBadge');
+    badge.textContent = cartCount;
+    badge.classList.add('visible');
+    const btn = document.querySelector('.btn-cart');
+    btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i>Added to Cart!';
+    btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa-solid fa-bag-shopping mr-2"></i>Add to Cart';
+      btn.style.background = '';
+    }, 2000);
+    showToast(`${qty} pair(s) added to cart!`, 'fa-bag-shopping');
+  }
+
+  // ── Wishlist ──
+  function toggleWishlist() {
+    loved = !loved;
+    const btn = document.getElementById('wishlistBtn');
+    const icon = document.getElementById('wishlistIcon');
+    if (loved) {
+      btn.classList.add('loved');
+      icon.className = 'fa-solid fa-heart';
+      showToast('Added to wishlist!', 'fa-heart');
+    } else {
+      btn.classList.remove('loved');
+      icon.className = 'fa-regular fa-heart';
+    }
+  }
+
+  // ── Toast ──
+  let toastTimer = null;
+  function showToast(msg, icon) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('toastIcon').className = `fa-solid ${icon} text-lg`;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // ── Tabs ──
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === name);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === 'panel-' + name);
+    });
+    if (name === 'reviews') {
+      document.getElementById('panel-reviews').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  // ── Star rating ──
+  let tempRating = 0;
+  function hoverRating(n) {
+    const stars = document.querySelectorAll('#starRating i');
+    stars.forEach((s, i) => {
+      s.className = i < n
+        ? 'fa-solid fa-star text-yellow-400 cursor-pointer text-lg transition-colors'
+        : 'fa-regular fa-star text-slate-500 cursor-pointer text-lg hover:text-yellow-400 transition-colors';
+    });
+  }
+  function resetRating() {
+    hoverRating(userRating);
+  }
+  function setRating(n) {
+    userRating = n;
+    hoverRating(n);
+    showToast(`Rated ${n} star${n > 1 ? 's' : ''}!`, 'fa-star');
+  }
+
+  // ── Mobile menu ──
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('hidden');
+  }
+
+  // ── Search bar ──
+  function toggleSearch() {
+    const bar = document.getElementById('searchBar');
+    bar.classList.toggle('hidden');
+    if (!bar.classList.contains('hidden')) {
+      bar.querySelector('input').focus();
+    }
+  }
+
+  // ── Animate on scroll ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.animate-fiu').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // ── Keyboard close zoom ──
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeZoom();
+  });
+</script>
+</body>
+</html>

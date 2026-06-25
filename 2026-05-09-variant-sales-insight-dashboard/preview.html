@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Variant Sales Insight Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ── layout ── */
+.app{display:flex;flex:1;min-height:100vh}
+
+/* ── sidebar ── */
+.sidebar{
+  width:220px;flex-shrink:0;
+  background:#161b22;
+  border-right:1px solid #30363d;
+  display:flex;flex-direction:column;
+  padding:0;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.sb-brand{padding:20px 18px 16px;border-bottom:1px solid #30363d;display:flex;align-items:center;gap:10px}
+.sb-brand-icon{width:30px;height:30px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.sb-brand-name{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.sb-brand-sub{font-size:10px;color:#7d8590;margin-top:1px}
+.sb-nav{padding:12px 10px;flex:1}
+.sb-section{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7d8590;padding:6px 8px;margin-top:4px}
+.sb-link{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:8px;
+  font-size:13px;font-weight:500;color:#8b949e;
+  cursor:pointer;transition:all .15s;margin-bottom:2px;
+}
+.sb-link:hover,.sb-link.active{background:#21262d;color:#e6edf3}
+.sb-link.active{color:#3b82f6}
+.sb-link i{width:16px;text-align:center;font-size:13px}
+.sb-badge{margin-left:auto;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(59,130,246,.15);color:#60a5fa}
+
+/* ── main ── */
+.main{flex:1;overflow-x:hidden;display:flex;flex-direction:column}
+.topbar{
+  padding:14px 28px;
+  border-bottom:1px solid #30363d;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#161b22;
+  position:sticky;top:0;z-index:10;
+}
+.topbar-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.period-select{
+  background:#21262d;border:1px solid #30363d;color:#e6edf3;
+  font-size:12px;padding:7px 12px;border-radius:8px;cursor:pointer;
+}
+.sync-btn{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;padding:7px 14px;
+  background:#3b82f6;color:#fff;border:none;border-radius:8px;cursor:pointer;
+  transition:background .2s;
+}
+.sync-btn:hover{background:#2563eb}
+
+/* ── content ── */
+.content{padding:24px 28px;flex:1}
+
+/* KPI grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{
+  background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px;
+  display:flex;flex-direction:column;gap:6px;
+  transition:border-color .2s;
+}
+.kpi:hover{border-color:#3b82f6}
+.kpi-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7d8590}
+.kpi-value{font-size:26px;font-weight:800;letter-spacing:-.04em}
+.kpi-delta{font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:4px}
+.pos{color:#3fb950}.neg{color:#f85149}
+
+/* rows */
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:24px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+
+/* card */
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;overflow:hidden}
+.card-head{padding:14px 18px;border-bottom:1px solid #30363d;display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:13px;font-weight:700}
+.card-action{font-size:11px;color:#7d8590;display:flex;align-items:center;gap:5px;cursor:pointer}
+.card-action:hover{color:#e6edf3}
+.card-body{padding:16px 18px}
+
+/* platform pills */
+.platform-pills{display:flex;gap:8px;margin-bottom:16px}
+.ppill{font-size:11px;font-weight:600;padding:5px 12px;border-radius:99px;cursor:pointer;border:1px solid #30363d;color:#7d8590;transition:all .15s}
+.ppill:hover{color:#e6edf3;border-color:#3b82f6}
+.ppill.on{background:rgba(59,130,246,.12);border-color:#3b82f6;color:#60a5fa}
+
+/* bar chart */
+.bar-chart{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-label{font-size:11.5px;color:#8b949e;width:130px;flex-shrink:0;truncate:ellipsis;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:8px;background:#21262d;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.bar-val{font-size:11.5px;font-weight:600;width:64px;text-align:right;flex-shrink:0}
+
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:20px}
+.donut{position:relative;width:100px;height:100px;flex-shrink:0}
+.donut svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center .pct{font-size:17px;font-weight:800;letter-spacing:-.04em}
+.donut-center .lbl{font-size:9.5px;color:#7d8590;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.legend{display:flex;flex-direction:column;gap:8px;flex:1}
+.leg-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.leg-left{display:flex;align-items:center;gap:7px;font-size:12px;color:#8b949e}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.leg-val{font-size:12px;font-weight:700}
+
+/* table */
+.data-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.data-table th{padding:8px 12px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7d8590;border-bottom:1px solid #30363d;text-align:left;white-space:nowrap}
+.data-table td{padding:10px 12px;border-bottom:1px solid #21262d;vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:#21262d}
+.sku-name{font-weight:600;color:#e6edf3}
+.sku-meta{font-size:10.5px;color:#7d8590;margin-top:1px}
+.platform-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px}
+.rev-bar{display:flex;align-items:center;gap:8px}
+.rev-track{width:60px;height:4px;background:#21262d;border-radius:99px;overflow:hidden}
+.rev-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#6366f1)}
+.status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}
+.trend-up{color:#3fb950;font-size:11px;font-weight:600}
+.trend-dn{color:#f85149;font-size:11px;font-weight:600}
+
+/* search + filter bar */
+.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:180px}
+.search-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#7d8590;font-size:12px}
+.search-input{width:100%;padding:8px 12px 8px 30px;background:#21262d;border:1px solid #30363d;border-radius:8px;color:#e6edf3;font-size:12.5px;outline:none}
+.search-input:focus{border-color:#3b82f6}
+.filter-select{padding:7px 10px;background:#21262d;border:1px solid #30363d;color:#8b949e;font-size:12px;border-radius:8px;cursor:pointer}
+
+/* insight cards */
+.insight-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.insight-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.insight-title{font-size:13px;font-weight:700;line-height:1.3}
+.insight-desc{font-size:11.5px;color:#7d8590;line-height:1.65}
+.insight-action{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;cursor:pointer;transition:color .15s}
+
+/* sticky banner */
+.banner{
+  position:sticky;bottom:0;
+  background:rgba(59,130,246,.95);backdrop-filter:blur(10px);
+  padding:12px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  font-size:13px;font-weight:600;
+}
+.banner a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);padding:7px 16px;border-radius:8px;color:#fff;transition:background .2s;font-weight:700}
+.banner a:hover{background:rgba(255,255,255,.25)}
+
+/* WA FAB */
+#wa-fab{position:fixed;bottom:68px;right:22px;width:50px;height:50px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;box-shadow:0 6px 20px rgba(37,211,102,.4);cursor:pointer;z-index:50;transition:transform .2s}
+#wa-fab:hover{transform:scale(1.1)}
+</style>
+</head>
+<body>
+
+<div class="app">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-icon"><i class="fas fa-chart-column" style="color:#fff"></i></div>
+    <div>
+      <div class="sb-brand-name">VariantIQ</div>
+      <div class="sb-brand-sub">Sales Insight</div>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section">Analytics</div>
+    <div class="sb-link active" onclick="setPage('dashboard')"><i class="fas fa-th-large"></i>Dashboard</div>
+    <div class="sb-link" onclick="setPage('breakdown')"><i class="fas fa-table-cells"></i>Variant Breakdown</div>
+    <div class="sb-link" onclick="setPage('topbottom')"><i class="fas fa-sort"></i>Top / Bottom <span class="sb-badge">Hot</span></div>
+    <div class="sb-link" onclick="setPage('compare')"><i class="fas fa-code-compare"></i>Period Compare</div>
+    <div class="sb-section">Tools</div>
+    <div class="sb-link" onclick="setPage('export')"><i class="fas fa-download"></i>CSV Export</div>
+    <div class="sb-link" onclick="setPage('settings')"><i class="fas fa-sliders"></i>Store Settings</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+<div class="topbar">
+  <div>
+    <div class="topbar-title" id="page-title">Dashboard</div>
+  </div>
+  <div class="topbar-right">
+    <select class="period-select" id="period-sel" onchange="setPeriod(this.value)">
+      <option value="7">Last 7 days</option>
+      <option value="30" selected>Last 30 days</option>
+      <option value="90">Last 90 days</option>
+    </select>
+    <button class="sync-btn" onclick="syncNow()"><i class="fas fa-rotate" id="sync-icon"></i> Sync Now</button>
+  </div>
+</div>
+
+<div class="content" id="content"><!-- populated by JS --></div>
+
+<div class="banner">
+  <span>📊 Variant Sales Insight Dashboard — see exactly what's selling and what's not.</span>
+  <a href="mailto:soonfookwg96@gmail.com?subject=Request: Variant Sales Dashboard source code">
+    <i class="fas fa-code"></i> Get This Built
+  </a>
+</div>
+</div>
+</div>
+
+<a id="wa-fab" href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%27m%20interested%20in%20the%20Variant%20Sales%20Insight%20Dashboard." target="_blank" title="Enquire on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+/* ── DATA ── */
+const variants = [
+  {name:'Zara Floral Tee',sku:'ZFT-001',color:'White',size:'S',cat:'Women',platform:'Shopee',revenue:4820,units:138,aov:34.93,trend:12.4,status:'star'},
+  {name:'Zara Floral Tee',sku:'ZFT-002',color:'White',size:'M',cat:'Women',platform:'Shopee',revenue:5210,units:159,aov:32.77,trend:8.2,status:'star'},
+  {name:'Zara Floral Tee',sku:'ZFT-003',color:'Black',size:'M',cat:'Women',platform:'Lazada',revenue:3640,units:112,aov:32.50,trend:-3.1,status:'ok'},
+  {name:'Slim Chino',sku:'SC-028',color:'Navy',size:'32',cat:'Men',platform:'Shopee',revenue:6120,units:89,aov:68.76,trend:21.3,status:'star'},
+  {name:'Slim Chino',sku:'SC-029',color:'Khaki',size:'34',cat:'Men',platform:'TikTok',revenue:2980,units:44,aov:67.73,trend:6.8,status:'ok'},
+  {name:'Slim Chino',sku:'SC-030',color:'Black',size:'30',cat:'Men',platform:'Lazada',revenue:810,units:12,aov:67.50,trend:-18.4,status:'dead'},
+  {name:'Canvas Tote',sku:'CT-011',color:'Beige',size:'One',cat:'Acc',platform:'TikTok',revenue:7340,units:312,aov:23.53,trend:44.2,status:'star'},
+  {name:'Canvas Tote',sku:'CT-012',color:'Black',size:'One',cat:'Acc',platform:'Shopee',revenue:4100,units:175,aov:23.43,trend:15.7,status:'star'},
+  {name:'Linen Shirt',sku:'LS-044',color:'Sage',size:'L',cat:'Men',platform:'Shopee',revenue:1240,units:19,aov:65.26,trend:-8.9,status:'low'},
+  {name:'Linen Shirt',sku:'LS-045',color:'White',size:'M',cat:'Men',platform:'Lazada',revenue:2890,units:44,aov:65.68,trend:3.2,status:'ok'},
+  {name:'Mini Dress',sku:'MD-007',color:'Pink',size:'XS',cat:'Women',platform:'TikTok',revenue:5640,units:188,aov:30.00,trend:29.6,status:'star'},
+  {name:'Mini Dress',sku:'MD-008',color:'Pink',size:'S',cat:'Women',platform:'TikTok',revenue:4920,units:164,aov:30.00,trend:22.1,status:'star'},
+  {name:'Sneakers',sku:'SN-090',color:'White',size:'40',cat:'Footwear',platform:'Shopee',revenue:9200,units:92,aov:100.00,trend:11.0,status:'star'},
+  {name:'Sneakers',sku:'SN-091',color:'Black',size:'42',cat:'Footwear',platform:'Shopee',revenue:7600,units:76,aov:100.00,trend:5.4,status:'ok'},
+  {name:'Bucket Hat',sku:'BH-003',color:'Brown',size:'One',cat:'Acc',platform:'TikTok',revenue:3120,units:208,aov:15.00,trend:61.3,status:'star'},
+];
+
+const totalRev = variants.reduce((a,v)=>a+v.revenue,0);
+const totalUnits = variants.reduce((a,v)=>a+v.units,0);
+const starCount = variants.filter(v=>v.status==='star').length;
+const aov = (totalRev/totalUnits).toFixed(2);
+
+/* platform split */
+const byPlatform = {};
+variants.forEach(v=>{ byPlatform[v.platform]=(byPlatform[v.platform]||0)+v.revenue; });
+
+/* category split */
+const byCat = {};
+variants.forEach(v=>{ byCat[v.cat]=(byCat[v.cat]||0)+v.revenue; });
+
+/* ── PAGES ── */
+const pages = {
+  dashboard(){
+    return `
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" style="color:#3b82f6">RM ${(totalRev/1000).toFixed(1)}K</div>
+        <div class="kpi-delta pos"><i class="fas fa-arrow-trend-up"></i>+14.2% vs last period</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Units Sold</div>
+        <div class="kpi-value">${totalUnits.toLocaleString()}</div>
+        <div class="kpi-delta pos"><i class="fas fa-arrow-trend-up"></i>+9.8% vs last period</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Active Variants</div>
+        <div class="kpi-value">${variants.length}</div>
+        <div class="kpi-delta" style="color:#7d8590"><i class="fas fa-minus"></i>${starCount} star performers</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-value">RM ${aov}</div>
+        <div class="kpi-delta pos"><i class="fas fa-arrow-trend-up"></i>+3.6% vs last period</div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <!-- Top variants bar chart -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Top Variants by Revenue</div>
+          <div class="platform-pills">
+            ${['All','Shopee','Lazada','TikTok'].map((p,i)=>`<div class="ppill${i===0?' on':''}" onclick="filterPlatformBar('${p}',this)">${p}</div>`).join('')}
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="bar-chart" id="top-bar-chart">
+            ${topBarRows('All')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform donut -->
+      <div class="card">
+        <div class="card-head"><div class="card-title">Revenue by Platform</div></div>
+        <div class="card-body">
+          <div class="donut-wrap">
+            <div class="donut">
+              <svg width="100" height="100" viewBox="0 0 100 100">
+                ${donutSlices()}
+              </svg>
+              <div class="donut-center">
+                <div class="pct" style="color:#3b82f6">RM${(totalRev/1000).toFixed(0)}K</div>
+                <div class="lbl">Total</div>
+              </div>
+            </div>
+            <div class="legend">
+              ${Object.entries(byPlatform).map(([p,r],i)=>{
+                const cols=['#f97316','#3b82f6','#a855f7'];
+                const names={Shopee:'Shopee',Lazada:'Lazada',TikTok:'TikTok'};
+                return `<div class="leg-row"><div class="leg-left"><div class="leg-dot" style="background:${cols[i]}"></div>${p}</div><div class="leg-val">RM ${(r/1000).toFixed(1)}K</div></div>`;
+              }).join('')}
+            </div>
+          </div>
+          <div style="margin-top:18px">
+            <div class="kpi-label" style="margin-bottom:8px">Category Breakdown</div>
+            ${Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,r])=>`
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+                <span style="font-size:12px;color:#8b949e;width:72px">${c}</span>
+                <div class="bar-track" style="flex:1;height:6px"><div class="bar-fill" style="width:${Math.round(r/totalRev*100)}%;background:linear-gradient(90deg,#3b82f6,#6366f1)"></div></div>
+                <span style="font-size:11.5px;font-weight:600;width:56px;text-align:right">RM ${(r/1000).toFixed(1)}K</span>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 8 table -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Top 8 Variant Performance</div>
+        <div class="card-action" onclick="setPage('breakdown')">View all <i class="fas fa-arrow-right" style="font-size:10px"></i></div>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Variant</th><th>Platform</th><th>Revenue</th><th>Units</th><th>AOV</th><th>Trend</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${variants.sort((a,b)=>b.revenue-a.revenue).slice(0,8).map(v=>`
+            <tr>
+              <td><div class="sku-name">${v.name} <span style="color:#7d8590;font-weight:400;font-size:11px">${v.color}/${v.size}</span></div><div class="sku-meta">${v.sku}</div></td>
+              <td><span class="platform-tag" style="${platformStyle(v.platform)}">${v.platform}</span></td>
+              <td>
+                <div class="rev-bar">
+                  <div class="rev-track"><div class="rev-fill" style="width:${Math.round(v.revenue/9200*100)}%"></div></div>
+                  RM ${v.revenue.toLocaleString()}
+                </div>
+              </td>
+              <td>${v.units}</td>
+              <td>RM ${v.aov.toFixed(2)}</td>
+              <td class="${v.trend>0?'trend-up':'trend-dn'}">${v.trend>0?'↑':'↓'} ${Math.abs(v.trend)}%</td>
+              <td>${statusBadge(v.status)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  },
+
+  breakdown(){
+    return `
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <input class="search-input" type="text" placeholder="Search variants…" oninput="filterTable(this.value)"/>
+      </div>
+      <select class="filter-select" onchange="filterTableCat(this.value)">
+        <option value="">All Categories</option>
+        ${[...new Set(variants.map(v=>v.cat))].map(c=>`<option value="${c}">${c}</option>`).join('')}
+      </select>
+      <select class="filter-select" onchange="filterTablePlatform(this.value)">
+        <option value="">All Platforms</option>
+        ${[...new Set(variants.map(v=>v.platform))].map(p=>`<option value="${p}">${p}</option>`).join('')}
+      </select>
+    </div>
+    <div class="card">
+      <div class="card-body" style="padding:0">
+        <table class="data-table" id="breakdown-table">
+          <thead>
+            <tr>
+              <th>SKU</th><th>Name</th><th>Colour</th><th>Size</th><th>Cat</th><th>Platform</th><th>Revenue</th><th>Units</th><th>AOV</th><th>Trend</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body">
+            ${variants.map(v=>`
+            <tr data-name="${v.name.toLowerCase()}" data-cat="${v.cat}" data-platform="${v.platform}">
+              <td style="font-size:10.5px;color:#7d8590">${v.sku}</td>
+              <td class="sku-name">${v.name}</td>
+              <td style="font-size:12px">${v.color}</td>
+              <td style="font-size:12px">${v.size}</td>
+              <td style="font-size:12px">${v.cat}</td>
+              <td><span class="platform-tag" style="${platformStyle(v.platform)}">${v.platform}</span></td>
+              <td>
+                <div class="rev-bar">
+                  <div class="rev-track"><div class="rev-fill" style="width:${Math.round(v.revenue/9200*100)}%"></div></div>
+                  RM ${v.revenue.toLocaleString()}
+                </div>
+              </td>
+              <td>${v.units}</td>
+              <td>RM ${v.aov.toFixed(2)}</td>
+              <td class="${v.trend>0?'trend-up':'trend-dn'}">${v.trend>0?'↑':'↓'} ${Math.abs(v.trend)}%</td>
+              <td>${statusBadge(v.status)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  },
+
+  topbottom(){
+    const sorted = [...variants].sort((a,b)=>b.revenue-a.revenue);
+    const top = sorted.slice(0,6);
+    const bot = sorted.slice(-5).reverse();
+    return `
+    <div class="row2">
+      <div class="card">
+        <div class="card-head" style="border-color:rgba(59,130,246,.2)"><div class="card-title" style="color:#60a5fa">⭐ Top Performers</div></div>
+        <div class="card-body" style="padding:0">
+          ${top.map((v,i)=>`
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #21262d">
+            <div style="width:24px;height:24px;border-radius:50%;background:rgba(59,130,246,.1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#60a5fa;flex-shrink:0">${i+1}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12.5px;font-weight:600;truncate">${v.name} ${v.color}/${v.size}</div>
+              <div style="font-size:10.5px;color:#7d8590">${v.sku} · ${v.platform}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:13px;font-weight:700">RM ${v.revenue.toLocaleString()}</div>
+              <div class="trend-up">${v.trend>0?'↑ '+v.trend+'%':''}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head" style="border-color:rgba(248,81,73,.2)"><div class="card-title" style="color:#f85149">⚠ Bottom Performers</div></div>
+        <div class="card-body" style="padding:0">
+          ${bot.map((v,i)=>`
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #21262d">
+            <div style="width:24px;height:24px;border-radius:50%;background:rgba(248,81,73,.1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#f85149;flex-shrink:0">${i+1}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12.5px;font-weight:600">${v.name} ${v.color}/${v.size}</div>
+              <div style="font-size:10.5px;color:#7d8590">${v.sku} · ${v.platform}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:13px;font-weight:700">RM ${v.revenue.toLocaleString()}</div>
+              <div class="trend-dn">${v.trend<0?'↓ '+Math.abs(v.trend)+'%':''}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="insight-card">
+        <div class="insight-icon" style="background:rgba(248,191,36,.1);color:#fbbf24"><i class="fas fa-box"></i></div>
+        <div class="insight-title">Reorder Signal</div>
+        <div class="insight-desc">Canvas Tote (Beige) and Sneakers (White/40) are trending +44% and +11%. Restock within 3 days to avoid stockout.</div>
+        <div class="insight-action" style="color:#fbbf24">Generate PO <i class="fas fa-arrow-right" style="font-size:10px"></i></div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon" style="background:rgba(248,81,73,.1);color:#f85149"><i class="fas fa-skull"></i></div>
+        <div class="insight-title">Dead Stock Alert</div>
+        <div class="insight-desc">Slim Chino (Black/30) has -18.4% trend and only 12 units sold. Consider clearance pricing or bundle offer.</div>
+        <div class="insight-action" style="color:#f85149">Run Promo <i class="fas fa-arrow-right" style="font-size:10px"></i></div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon" style="background:rgba(63,185,80,.1);color:#3fb950"><i class="fas fa-star"></i></div>
+        <div class="insight-title">Hero SKU</div>
+        <div class="insight-desc">Mini Dress (Pink) on TikTok is your hero with +29.6% trend. Increase ad spend to amplify momentum.</div>
+        <div class="insight-action" style="color:#3fb950">Boost Ads <i class="fas fa-arrow-right" style="font-size:10px"></i></div>
+      </div>
+    </div>`;
+  },
+
+  compare(){
+    return `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><div class="card-title">Period Comparison</div></div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:11px;color:#7d8590;margin-bottom:4px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Period A</div>
+            <input type="date" value="2026-05-01" style="background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:7px 10px;border-radius:8px;font-size:12px"/>
+            <span style="color:#7d8590;margin:0 6px">→</span>
+            <input type="date" value="2026-05-15" style="background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:7px 10px;border-radius:8px;font-size:12px"/>
+          </div>
+          <span style="color:#7d8590;font-size:18px;margin-top:12px">vs</span>
+          <div>
+            <div style="font-size:11px;color:#7d8590;margin-bottom:4px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Period B</div>
+            <input type="date" value="2026-05-16" style="background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:7px 10px;border-radius:8px;font-size:12px"/>
+            <span style="color:#7d8590;margin:0 6px">→</span>
+            <input type="date" value="2026-05-31" style="background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:7px 10px;border-radius:8px;font-size:12px"/>
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:20px">
+          <div class="kpi"><div class="kpi-label">Period A Revenue</div><div class="kpi-value" style="color:#3b82f6">RM 28.4K</div></div>
+          <div class="kpi"><div class="kpi-label">Period B Revenue</div><div class="kpi-value" style="color:#6366f1">RM 33.6K</div></div>
+          <div class="kpi"><div class="kpi-label">Change</div><div class="kpi-value pos">+RM 5.2K</div></div>
+          <div class="kpi"><div class="kpi-label">Growth</div><div class="kpi-value pos">+18.3%</div></div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Variant</th><th>Period A</th><th>Period B</th><th>Change</th></tr></thead>
+          <tbody>
+            ${variants.sort((a,b)=>b.revenue-a.revenue).slice(0,8).map(v=>`
+            <tr>
+              <td class="sku-name">${v.name} ${v.color}/${v.size}</td>
+              <td>RM ${Math.round(v.revenue*.47).toLocaleString()}</td>
+              <td>RM ${Math.round(v.revenue*.53).toLocaleString()}</td>
+              <td class="trend-up">↑ ${(Math.random()*20+5).toFixed(1)}%</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  },
+
+  export(){
+    return `
+    <div class="card">
+      <div class="card-head"><div class="card-title">Export Data</div></div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+          ${[
+            {label:'Full Variant Report',desc:'All variants, all platforms, all metrics',icon:'fa-file-csv',col:'#3b82f6'},
+            {label:'Top Performers',desc:'Top 20% by revenue with trend data',icon:'fa-star',col:'#f59e0b'},
+            {label:'Reorder List',desc:'Low stock variants sorted by velocity',icon:'fa-box',col:'#22c55e'},
+            {label:'Period Compare',desc:'Side-by-side comparison export',icon:'fa-code-compare',col:'#a855f7'},
+          ].map(e=>`
+          <div style="background:#21262d;border:1px solid #30363d;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;color:${e.col}"><i class="fas ${e.icon}"></i></div>
+            <div style="font-size:13px;font-weight:700">${e.label}</div>
+            <div style="font-size:11.5px;color:#7d8590">${e.desc}</div>
+            <button onclick="downloadCSV('${e.label}')" style="padding:8px 14px;border-radius:8px;background:${e.col}22;border:1px solid ${e.col}44;color:${e.col};font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;width:fit-content">
+              <i class="fas fa-download" style="font-size:11px"></i> Download CSV
+            </button>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  },
+
+  settings(){
+    return `
+    <div class="card">
+      <div class="card-head"><div class="card-title">Store Settings</div></div>
+      <div class="card-body">
+        ${[
+          {label:'Shopee Store API Key',val:'sk_live_••••••••••••9a2f',icon:'fa-key',col:'#f97316'},
+          {label:'Lazada App Key',val:'lazada_app_••••••••1b7c',icon:'fa-key',col:'#3b82f6'},
+          {label:'TikTok Shop Token',val:'tts_••••••••••••3x9d',icon:'fa-key',col:'#a855f7'},
+        ].map(s=>`
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #21262d;gap:20px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;color:${s.col};font-size:14px"><i class="fas ${s.icon}"></i></div>
+              <div>
+                <div style="font-size:13px;font-weight:600">${s.label}</div>
+                <div style="font-size:11.5px;color:#7d8590;margin-top:2px">${s.val}</div>
+              </div>
+            </div>
+            <button style="padding:6px 14px;border-radius:7px;background:#21262d;border:1px solid #30363d;color:#8b949e;font-size:12px;cursor:pointer">Edit</button>
+          </div>`).join('')}
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+          ${[
+            {label:'Email digest (daily 8am)',on:true},
+            {label:'Low stock alerts',on:true},
+            {label:'Trend spike notifications',on:false},
+          ].map(t=>`
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:13px;font-weight:500">${t.label}</span>
+            <div onclick="this.classList.toggle('off')" style="width:44px;height:24px;border-radius:99px;background:${t.on?'#3b82f6':'#21262d'};border:1px solid ${t.on?'#3b82f6':'#30363d'};cursor:pointer;transition:background .2s;display:flex;align-items:center;padding:2px;${!t.on?'justify-content:flex-start':'justify-content:flex-end'}">
+              <div style="width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+};
+
+/* ── helpers ── */
+function platformStyle(p){
+  return {
+    Shopee:'background:rgba(249,115,22,.12);color:#fb923c',
+    Lazada:'background:rgba(59,130,246,.12);color:#60a5fa',
+    TikTok:'background:rgba(168,85,247,.12);color:#c084fc',
+  }[p]||'';
+}
+function statusBadge(s){
+  return {
+    star:'<span style="background:rgba(248,191,36,.12);color:#fbbf24;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px">⭐ Star</span>',
+    ok:'<span style="background:rgba(63,185,80,.08);color:#3fb950;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px">✓ OK</span>',
+    low:'<span style="background:rgba(248,191,36,.08);color:#f59e0b;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px">⚠ Low</span>',
+    dead:'<span style="background:rgba(248,81,73,.08);color:#f85149;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px">✗ Dead</span>',
+  }[s]||'';
+}
+function topBarRows(plat){
+  const data = plat==='All'? variants : variants.filter(v=>v.platform===plat);
+  const sorted = [...data].sort((a,b)=>b.revenue-a.revenue).slice(0,7);
+  const max = sorted[0]?.revenue||1;
+  const cols={Shopee:'#f97316',Lazada:'#3b82f6',TikTok:'#a855f7'};
+  return sorted.map(v=>`
+    <div class="bar-row">
+      <div class="bar-label" title="${v.name} ${v.color}/${v.size}">${v.name} ${v.color}/${v.size}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v.revenue/max*100)}%;background:${cols[v.platform]||'#3b82f6'}"></div></div>
+      <div class="bar-val" style="color:${cols[v.platform]}">RM ${(v.revenue/1000).toFixed(1)}K</div>
+    </div>`).join('');
+}
+function donutSlices(){
+  const entries=Object.entries(byPlatform);
+  const cols=['#f97316','#3b82f6','#a855f7'];
+  const total=entries.reduce((a,[,v])=>a+v,0);
+  const r=38,cx=50,cy=50,circum=2*Math.PI*r;
+  let offset=0;
+  return entries.map(([,v],i)=>{
+    const pct=v/total, dash=pct*circum, gap=circum-dash;
+    const s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="10" stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}" stroke-dashoffset="${-offset*circum}" style="transition:stroke-dasharray .7s ease"/>`;
+    offset+=pct;return s;
+  }).join('');
+}
+
+/* ── interactions ── */
+let currentPage='dashboard';
+function setPage(p){
+  currentPage=p;
+  document.getElementById('page-title').textContent={
+    dashboard:'Dashboard',breakdown:'Variant Breakdown',topbottom:'Top / Bottom',
+    compare:'Period Compare',export:'CSV Export',settings:'Store Settings'
+  }[p];
+  document.querySelectorAll('.sb-link').forEach(el=>{
+    el.classList.toggle('active',el.getAttribute('onclick').includes(p));
+  });
+  document.getElementById('content').innerHTML=pages[p]?pages[p]():'';
+}
+
+function filterPlatformBar(plat,el){
+  document.querySelectorAll('.ppill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  const chart=document.getElementById('top-bar-chart');
+  if(chart) chart.innerHTML=topBarRows(plat);
+}
+
+function filterTable(q){
+  document.querySelectorAll('#breakdown-body tr').forEach(r=>{
+    r.style.display=r.dataset.name.includes(q.toLowerCase())?'':'none';
+  });
+}
+function filterTableCat(c){
+  document.querySelectorAll('#breakdown-body tr').forEach(r=>{
+    r.style.display=(!c||r.dataset.cat===c)?'':'none';
+  });
+}
+function filterTablePlatform(p){
+  document.querySelectorAll('#breakdown-body tr').forEach(r=>{
+    r.style.display=(!p||r.dataset.platform===p)?'':'none';
+  });
+}
+
+function setPeriod(v){/* re-render would update numbers */}
+
+function syncNow(){
+  const icon=document.getElementById('sync-icon');
+  icon.classList.add('fa-spin');
+  setTimeout(()=>icon.classList.remove('fa-spin'),1500);
+}
+
+function downloadCSV(label){
+  const rows=[['SKU','Name','Colour','Size','Category','Platform','Revenue (RM)','Units','AOV (RM)','Trend%','Status'],...variants.map(v=>[v.sku,v.name,v.color,v.size,v.cat,v.platform,v.revenue,v.units,v.aov.toFixed(2),v.trend,v.status])];
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=label.replace(/ /g,'_')+'.csv';a.click();
+}
+
+/* boot */
+setPage('dashboard');
+</script>
+</body>
+</html>

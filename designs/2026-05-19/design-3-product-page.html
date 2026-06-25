@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notchwork — Open Source Modular Laptop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-rust: #C24E2C;
+            --color-rust-dark: #9A3E22;
+            --color-bg: #F4F1EA;
+            --color-card: #FFFFFF;
+            --color-ink: #0A0A0A;
+            --color-ink-soft: #2A2A2A;
+            --color-line: #0A0A0A;
+            --color-instock-bg: #C24E2C;
+            --color-instock-text: #FFFFFF;
+            --color-backorder-bg: #F4F1EA;
+            --color-backorder-text: #0A0A0A;
+            --color-mute: #8A857C;
+            --border-thick: 3px solid #0A0A0A;
+            --grid: 8px;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--color-bg);
+            color: var(--color-ink);
+            font-family: var(--font-display);
+            font-weight: 400;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 96px;
+        }
+
+        .page-wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .top-nav {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--color-ink);
+            background: var(--color-bg);
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.02em;
+            color: var(--color-ink);
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-list li {
+            display: inline-block;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: var(--color-ink);
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 3px solid transparent;
+            border-radius: 0;
+            transition: background 120ms ease, border-color 120ms ease;
+        }
+
+        .nav-list a:hover {
+            border-bottom: 3px solid var(--color-rust);
+        }
+
+        .nav-list a.active {
+            background: var(--color-rust);
+            color: var(--color-card);
+            border: 3px solid var(--color-rust);
+        }
+
+        .nav-list a.nav-buy {
+            background: var(--color-ink);
+            color: var(--color-card);
+            padding: 8px 16px;
+            border: 3px solid var(--color-ink);
+        }
+
+        .nav-list a.nav-buy:hover {
+            background: var(--color-rust);
+            border: 3px solid var(--color-rust);
+        }
+
+        .hero {
+            padding: 96px 0 64px 0;
+            border-bottom: 3px solid var(--color-ink);
+            background: var(--color-bg);
+        }
+
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--color-rust);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 72px;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            color: var(--color-ink);
+            max-width: 880px;
+            margin: 0 0 32px 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--color-ink-soft);
+            max-width: 640px;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .btn-primary {
+            background: var(--color-rust);
+            color: var(--color-card);
+            border: 3px solid var(--color-ink);
+            padding: 16px 28px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 0;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 120ms ease, background 120ms ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-rust-dark);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--color-rust);
+            outline-offset: 2px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--color-ink);
+            border: 3px solid var(--color-ink);
+            padding: 16px 28px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 0;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+        }
+
+        .btn-ghost:hover {
+            background: var(--color-ink);
+            color: var(--color-card);
+        }
+
+        .btn-ghost:active {
+            transform: scale(0.97);
+        }
+
+        .btn-ghost:focus-visible {
+            outline: 2px solid var(--color-rust);
+            outline-offset: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border-bottom: 3px solid var(--color-ink);
+        }
+
+        .product-grid > div {
+            padding: 48px 32px;
+        }
+
+        .product-grid > div:first-child {
+            border-right: 3px solid var(--color-ink);
+        }
+
+        .product-image {
+            background: var(--color-ink);
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image i {
+            font-size: 120px;
+            color: var(--color-rust);
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 1.0;
+            margin-bottom: 16px;
+        }
+
+        .spec-list {
+            margin: 0;
+            padding: 0;
+        }
+
+        .spec-list div {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 3px solid var(--color-ink);
+        }
+
+        .spec-list dt {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            color: var(--color-mute);
+        }
+
+        .spec-list dd {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--color-ink);
+            margin: 0;
+        }
+
+        .spec-section {
+            padding: 64px 0;
+            border-bottom: 3px solid var(--color-ink);
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 64px 0;
+        }
+
+        .component-card {
+            background: var(--color-card);
+            border: 3px solid var(--color-ink);
+            padding: 0;
+            border-radius: 0;
+            transition: transform 150ms ease;
+        }
+
+        .component-card:hover {
+            transform: translate(-4px, -4px);
+        }
+
+        .card-thumbnail {
+            height: 200px;
+            background: var(--color-bg);
+            border-bottom: 3px solid var(--color-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-thumbnail i {
+            font-size: 64px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 24px;
+            margin: 0 0 4px 0;
+        }
+
+        .card-sku {
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--color-mute);
+            margin-top: 4px;
+        }
+
+        .card-price {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 20px;
+            margin-top: 16px;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 3px solid var(--color-ink);
+        }
+
+        .spec-table thead {
+            background: var(--color-ink);
+            color: var(--color-card);
+        }
+
+        .spec-table th {
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-align: left;
+            border-right: 3px solid var(--color-card);
+        }
+
+        .spec-table th:last-child {
+            border-right: none;
+        }
+
+        .spec-table td {
+            padding: 16px;
+            border-bottom: 3px solid var(--color-ink);
+            border-right: 3px solid var(--color-ink);
+            font-size: 14px;
+        }
+
+        .spec-table td:last-child {
+            border-right: none;
+        }
+
+        .spec-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .component-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--color-rust);
+            border: 3px solid var(--color-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+
+        .component-avatar i {
+            font-size: 18px;
+            color: var(--color-card);
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 3px solid var(--color-ink);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-radius: 0;
+        }
+
+        .status-pill.instock {
+            background: var(--color-instock-bg);
+            color: var(--color-instock-text);
+        }
+
+        .status-pill.backorder {
+            background: var(--color-backorder-bg);
+            color: var(--color-backorder-text);
+        }
+
+        .compare-section {
+            padding: 64px 0;
+            border-top: 3px solid var(--color-ink);
+        }
+
+        .chart {
+            max-width: 880px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 200px 1fr 80px;
+            gap: 16px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 3px solid var(--color-ink);
+        }
+
+        .chart-label {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .chart-bar-container {
+            height: 32px;
+            background: var(--color-bg);
+            border: 3px solid var(--color-ink);
+            position: relative;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            background: var(--color-rust);
+        }
+
+        .chart-value {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .sticky-cart {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--color-ink);
+            color: var(--color-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            border-top: 3px solid var(--color-rust);
+            z-index: 100;
+        }
+
+        .cart-config {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--color-card);
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .cart-price {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--color-card);
+        }
+
+        .qty-selector {
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            color: var(--color-card);
+            border: 3px solid var(--color-card);
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 0;
+            transition: transform 120ms ease;
+        }
+
+        .qty-btn:active {
+            transform: scale(0.97);
+        }
+
+        .qty-btn:focus-visible {
+            outline: 2px solid var(--color-rust);
+            outline-offset: 2px;
+        }
+
+        .qty-value {
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            color: var(--color-card);
+            border-top: 3px solid var(--color-card);
+            border-bottom: 3px solid var(--color-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        #addToCart {
+            background: var(--color-rust);
+            color: var(--color-card);
+            border: 3px solid var(--color-card);
+            padding: 12px 28px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 0;
+            transition: transform 120ms ease, background 120ms ease;
+        }
+
+        #addToCart:hover {
+            background: var(--color-rust-dark);
+        }
+
+        #addToCart:active {
+            transform: scale(0.97);
+        }
+
+        #addToCart:focus-visible {
+            outline: 2px solid var(--color-rust);
+            outline-offset: 2px;
+        }
+
+        #cartModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.85);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 150ms ease;
+        }
+
+        #cartModal.show {
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: var(--color-bg);
+            border: 3px solid var(--color-ink);
+            padding: 32px;
+            width: 480px;
+            max-width: 90vw;
+            position: relative;
+            border-radius: 0;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-ink);
+        }
+
+        .modal-close:focus-visible {
+            outline: 2px solid var(--color-rust);
+            outline-offset: 2px;
+        }
+
+        .modal-heading {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 32px;
+            margin: 0 0 16px 0;
+        }
+
+        .modal-line-item {
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px 24px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 0;
+            transition: transform 120ms ease, background 120ms ease;
+        }
+
+        .modal-buttons button:active {
+            transform: scale(0.97);
+        }
+
+        .modal-buttons button:focus-visible {
+            outline: 2px solid var(--color-rust);
+            outline-offset: 2px;
+        }
+
+        .modal-btn-ghost {
+            background: transparent;
+            color: var(--color-ink);
+            border: 3px solid var(--color-ink);
+        }
+
+        .modal-btn-ghost:hover {
+            background: var(--color-ink);
+            color: var(--color-card);
+        }
+
+        .modal-btn-primary {
+            background: var(--color-rust);
+            color: var(--color-card);
+            border: 3px solid var(--color-ink);
+        }
+
+        .modal-btn-primary:hover {
+            background: var(--color-rust-dark);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--color-rust);
+            outline-offset: 2px;
+        }
+
+        [data-page] {
+            display: none;
+        }
+
+        [data-page].active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 48px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-grid > div:first-child {
+                border-right: none;
+                border-bottom: 3px solid var(--color-ink);
+            }
+
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-row {
+                grid-template-columns: 120px 1fr 60px;
+                gap: 8px;
+            }
+
+            .sticky-cart {
+                flex-direction: column;
+                height: auto;
+                padding: 16px;
+                gap: 16px;
+            }
+
+            .nav-list {
+                gap: 16px;
+            }
+
+            .cta-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">NOTCHWORK//</div>
+        <ul class="nav-list">
+            <li><a href="#" class="active" data-tab="hardware"><i class="fa-solid fa-microchip"></i> Hardware</a></li>
+            <li><a href="#" data-tab="specs"><i class="fa-solid fa-table-list"></i> Specs</a></li>
+            <li><a href="#" data-tab="docs"><i class="fa-solid fa-book-open"></i> Docs</a></li>
+            <li><a href="#" data-tab="community"><i class="fa-solid fa-users"></i> Community</a></li>
+            <li><a href="#" class="nav-buy"><i class="fa-solid fa-cart-shopping"></i> Buy</a></li>
+        </ul>
+    </nav>
+
+    <section data-page="hardware" class="active">
+        <div class="hero">
+            <div class="page-wrap">
+                <p class="eyebrow">R3 / MAINBOARD REVISION</p>
+                <h1>Every part documented. Every screw labeled.</h1>
+                <p>Open-source modular laptop built for repair, not replacement. Swap the board. Replace the hinge. Upgrade the display. Every component is documented, sourced, and shipping from Shah Alam.</p>
+                <div class="cta-row">
+                    <a href="#" class="btn-primary">BUY R3 — RM 4,890</a>
+                    <a href="#" class="btn-ghost">VIEW SCHEMATICS →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div>
+                <div class="product-image">
+                    <i class="fa-solid fa-laptop"></i>
+                </div>
+            </div>
+            <div>
+                <h2>Mainboard R3</h2>
+                <dl class="spec-list">
+                    <div>
+                        <dt>CHIPSET</dt>
+                        <dd>AMD Ryzen 7 7840U</dd>
+                    </div>
+                    <div>
+                        <dt>MEMORY</dt>
+                        <dd>64GB DDR5-5600</dd>
+                    </div>
+                    <div>
+                        <dt>STORAGE</dt>
+                        <dd>2× M.2 2280 NVMe</dd>
+                    </div>
+                    <div>
+                        <dt>TDP</dt>
+                        <dd>28W configurable</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="spec-section">
+            <div class="page-wrap">
+                <h2>Replaceable components.</h2>
+                <div class="components-grid">
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-microchip" style="color: #C24E2C;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Mainboard R3</h3>
+                            <p class="card-sku">SKU: NW-MB-R3-0024</p>
+                            <p class="card-price">RM 2,290</p>
+                        </div>
+                    </div>
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-screwdriver-wrench" style="color: #0A0A0A;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Hinge Kit Brass</h3>
+                            <p class="card-sku">SKU: NW-HG-BR-0118</p>
+                            <p class="card-price">RM 189</p>
+                        </div>
+                    </div>
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-display" style="color: #0A0A0A;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Display Module 14"</h3>
+                            <p class="card-sku">SKU: NW-DSP-14-0042</p>
+                            <p class="card-price">RM 1,420</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spec-section">
+            <div class="page-wrap">
+                <h2>Bill of materials.</h2>
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>COMPONENT</th>
+                            <th>SKU</th>
+                            <th>VENDOR</th>
+                            <th>LEAD TIME</th>
+                            <th>PRICE (RM)</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </span>
+                                Mainboard R3
+                            </td>
+                            <td>NW-MB-R3-0024</td>
+                            <td>Tan Boon Heng Electronics, Penang</td>
+                            <td>7 days</td>
+                            <td>2,290.00</td>
+                            <td><span class="status-pill instock">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                                </span>
+                                Hinge Kit Brass
+                            </td>
+                            <td>NW-HG-BR-0118</td>
+                            <td>Lim Wei Jian Hardware, Klang</td>
+                            <td>3 days</td>
+                            <td>189.00</td>
+                            <td><span class="status-pill instock">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-display"></i>
+                                </span>
+                                Display Module 14"
+                            </td>
+                            <td>NW-DSP-14-0042</td>
+                            <td>Siti Nurhaliza Precision, Shah Alam</td>
+                            <td>21 days</td>
+                            <td>1,420.00</td>
+                            <td><span class="status-pill backorder">Backorder</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-keyboard"></i>
+                                </span>
+                                Keyboard Layer ISO
+                            </td>
+                            <td>NW-KB-ISO-0211</td>
+                            <td>Rajesh Kumar Components, Subang</td>
+                            <td>5 days</td>
+                            <td>340.00</td>
+                            <td><span class="status-pill instock">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-battery-full"></i>
+                                </span>
+                                Battery Pack 72Wh
+                            </td>
+                            <td>NW-BAT-72-0089</td>
+                            <td>Chong Mei Ling Cells, Johor Bahru</td>
+                            <td>14 days</td>
+                            <td>510.00</td>
+                            <td><span class="status-pill backorder">Backorder</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </span>
+                                Speaker Module Pair
+                            </td>
+                            <td>NW-SPK-2-0156</td>
+                            <td>Ahmad Faizal Audio, Petaling Jaya</td>
+                            <td>4 days</td>
+                            <td>95.00</td>
+                            <td><span class="status-pill instock">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-fan"></i>
+                                </span>
+                                Cooling Assembly
+                            </td>
+                            <td>NW-FAN-R3-0073</td>
+                            <td>Wong Kah Lok Thermal, Ipoh</td>
+                            <td>9 days</td>
+                            <td>220.00</td>
+                            <td><span class="status-pill instock">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="component-avatar">
+                                    <i class="fa-solid fa-plug"></i>
+                                </span>
+                                USB-C Daughterboard
+                            </td>
+                            <td>NW-IO-USBC-0048</td>
+                            <td>Nurul Aina Connectors, Cyberjaya</td>
+                            <td>6 days</td>
+                            <td>78.00</td>
+                            <td><span class="status-pill instock">In Stock</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="compare-section">
+            <div class="page-wrap">
+                <h2>Weight, compared.</h2>
+                <p style="font-size: 14px; color: var(--color-mute); margin-bottom: 32px;">Grams. Lower is better. Battery, hinges, fasteners included.</p>
+                <div class="chart">
+                    <div class="chart-row">
+                        <div class="chart-label">Notchwork R3</div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar-fill" style="width: 62%;"></div>
+                        </div>
+                        <div class="chart-value">1,240g</div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Framework 13</div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="chart-value">1,300g</div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">MacBook Air 13</div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar-fill" style="width: 60%;"></div>
+                        </div>
+                        <div class="chart-value">1,240g</div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">ThinkPad X1 Carbon</div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar-fill" style="width: 55%;"></div>
+                        </div>
+                        <div class="chart-value">1,090g</div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Dell XPS 13</div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar-fill" style="width: 63%;"></div>
+                        </div>
+                        <div class="chart-value">1,260g</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section data-page="specs">
+        <div class="spec-section">
+            <div class="page-wrap">
+                <h2 style="padding-top: 64px;">Technical specifications.</h2>
+                <p style="font-size: 18px; line-height: 1.6; max-width: 720px; margin-bottom: 48px;">Complete hardware breakdown for the Notchwork R3 mainboard. Every metric verified by independent test labs and available in the public repository.</p>
+                
+                <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 32px; margin-top: 48px; margin-bottom: 24px;">Processor & Graphics</h3>
+                <dl class="spec-list">
+                    <div>
+                        <dt>CPU</dt>
+                        <dd>AMD Ryzen 7 7840U (Zen 4, 8C/16T)</dd>
+                    </div>
+                    <div>
+                        <dt>BASE CLOCK</dt>
+                        <dd>3.3 GHz</dd>
+                    </div>
+                    <div>
+                        <dt>BOOST CLOCK</dt>
+                        <dd>5.1 GHz</dd>
+                    </div>
+                    <div>
+                        <dt>GPU</dt>
+                        <dd>AMD Radeon 780M (12 CU, RDNA 3)</dd>
+                    </div>
+                    <div>
+                        <dt>TDP RANGE</dt>
+                        <dd>15W – 28W (BIOS configurable)</dd>
+                    </div>
+                </dl>
+
+                <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 32px; margin-top: 48px; margin-bottom: 24px;">Memory & Storage</h3>
+                <dl class="spec-list">
+                    <div>
+                        <dt>RAM TYPE</dt>
+                        <dd>DDR5-5600 SODIMM</dd>
+                    </div>
+                    <div>
+                        <dt>RAM SLOTS</dt>
+                        <dd>2× SODIMM (user-replaceable)</dd>
+                    </div>
+                    <div>
+                        <dt>MAX CAPACITY</dt>
+                        <dd>96GB (2× 48GB)</dd>
+                    </div>
+                    <div>
+                        <dt>STORAGE</dt>
+                        <dd>2× M.2 2280 NVMe Gen 4</dd>
+                    </div>
+                    <div>
+                        <dt>TESTED DRIVES</dt>
+                        <dd>Samsung 990 PRO, WD SN850X, SK hynix P41</dd>
+                    </div>
+                </dl>
+
+                <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 32px; margin-top: 48px; margin-bottom: 24px;">I/O & Connectivity</h3>
+                <dl class="spec-list">
+                    <div>
+                        <dt>USB-C PORTS</dt>
+                        <dd>2× USB4 (40 Gbps, PD 3.1, DP 2.0)</dd>
+                    </div>
+                    <div>
+                        <dt>USB-A PORTS</dt>
+                        <dd>2× USB 3.2 Gen 2 (10 Gbps)</dd>
+                    </div>
+                    <div>
+                        <dt>DISPLAY OUT</dt>
+                        <dd>HDMI 2.1, USB-C DisplayPort Alt Mode</dd>
+                    </div>
+                    <div>
+                        <dt>AUDIO</dt>
+                        <dd>3.5mm combo jack, quad DAC</dd>
+                    </div>
+                    <div>
+                        <dt>WIRELESS</dt>
+                        <dd>Wi-Fi 6E (Intel AX210), Bluetooth 5.3</dd>
+                    </div>
+                    <div>
+                        <dt>ETHERNET</dt>
+                        <dd>2.5GbE RJ45 (Realtek RTL8125B)</dd>
+                    </div>
+                </dl>
+
+                <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 32px; margin-top: 48px; margin-bottom: 24px;">Power & Battery</h3>
+                <dl class="spec-list">
+                    <div>
+                        <dt>BATTERY</dt>
+                        <dd>72Wh Li-polymer (user-replaceable)</dd>
+                    </div>
+                    <div>
+                        <dt>CHARGER</dt>
+                        <dd>90W USB-C PD 3.1 GaN adapter</dd>
+                    </div>
+                    <div>
+                        <dt>RUNTIME (TYPICAL)</dt>
+                        <dd>8–12 hours (web, docs, code)</dd>
+                    </div>
+                    <div>
+                        <dt>RUNTIME (LOAD)</dt>
+                        <dd>3–5 hours (compile, render, benchmark)</dd>
+                    </div>
+                </dl>
+
+                <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 32px; margin-top: 48px; margin-bottom: 24px;">Physical Specifications</h3>
+                <dl class="spec-list">
+                    <div>
+                        <dt>DIMENSIONS</dt>
+                        <dd>316 × 221 × 18.5 mm</dd>
+                    </div>
+                    <div>
+                        <dt>WEIGHT</dt>
+                        <dd>1,240g (with battery)</dd>
+                    </div>
+                    <div>
+                        <dt>MATERIAL</dt>
+                        <dd>CNC aluminum chassis, brass hinges</dd>
+                    </div>
+                    <div>
+                        <dt>COLOR</dt>
+                        <dd>Anodized matte black</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <section data-page="docs">
+        <div class="spec-section">
+            <div class="page-wrap">
+                <h2 style="padding-top: 64px;">Documentation.</h2>
+                <p style="font-size: 18px; line-height: 1.6; max-width: 720px; margin-bottom: 48px;">All schematics, board layouts, firmware source, and repair guides published under Creative Commons BY-SA 4.0. Clone the repository and build your own.</p>
+
+                <div class="components-grid">
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-file-lines" style="color: #C24E2C;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Assembly Guide</h3>
+                            <p class="card-sku">PDF, 48 pages</p>
+                            <p style="margin-top: 12px; font-size: 14px; line-height: 1.5;">Step-by-step photos for full disassembly, mainboard swap, and hinge replacement.</p>
+                        </div>
+                    </div>
+
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-code" style="color: #0A0A0A;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Firmware Repository</h3>
+                            <p class="card-sku">GitHub, MIT License</p>
+                            <p style="margin-top: 12px; font-size: 14px; line-height: 1.5;">Embedded controller code, ACPI tables, and flashing utilities for Linux and Windows.</p>
+                        </div>
+                    </div>
+
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-diagram-project" style="color: #0A0A0A;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">KiCad Schematics</h3>
+                            <p class="card-sku">KiCad 7.0 project</p>
+                            <p style="margin-top: 12px; font-size: 14px; line-height: 1.5;">Full mainboard schematic, power delivery, and USB-C daughterboard layout files.</p>
+                        </div>
+                    </div>
+
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-screwdriver" style="color: #0A0A0A;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Repair Videos</h3>
+                            <p class="card-sku">YouTube playlist, 12 videos</p>
+                            <p style="margin-top: 12px; font-size: 14px; line-height: 1.5;">Common repairs: keyboard swap, battery replacement, fan cleaning, thermal paste.</p>
+                        </div>
+                    </div>
+
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-book" style="color: #0A0A0A;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">BOM Sourcing</h3>
+                            <p class="card-sku">CSV, updated weekly</p>
+                            <p style="margin-top: 12px; font-size: 14px; line-height: 1.5;">Part numbers, vendor links, and alternative suppliers for every component.</p>
+                        </div>
+                    </div>
+
+                    <div class="component-card">
+                        <div class="card-thumbnail">
+                            <i class="fa-solid fa-message" style="color: #0A0A0A;"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Community Forum</h3>
+                            <p class="card-sku">Discourse, 2,400+ members</p>
+                            <p style="margin-top: 12px; font-size: 14px; line-height: 1.5;">Ask questions, share mods, post repair logs, and collaborate on firmware.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section data-page="community">
+        <div class="spec-section">
+            <div class="page-wrap">
+                <h2 style="padding-top: 64px;">Community.</h2>
+                <p style="font-size: 18px; line-height: 1.6; max-width: 720px; margin-bottom: 48px;">Built by engineers in Penang, Klang, Shah Alam, and Johor Bahru. Join the forum, contribute to the repository, or start a local repair meetup.</p>
+
+                <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 32px; margin-top: 48px; margin-bottom: 24px;">Recent Projects</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 64px;">
+                    <div style="border: 3px solid var(--color-ink); padding: 24px; background: var(--color-card);">
+                        <div style="display: flex; gap: 16px; align-items: flex-start;">
+                            <div style="width: 80px; height: 80px; background: var(--color-rust); border: 3px solid var(--color-ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fa-solid fa-flask" style="font-size: 32px; color: var(--color-card);"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="font-family: var(--font-display); font-weight: 700; font-size: 20px; margin: 0 0 8px 0;">Water-cooled R3 build by @azman_tech</h4>
+                                <p style="font-size: 14px; color: var(--color-mute); margin: 0 0 12px 0;">Posted 3 days ago in Hardware Mods</p>
+                                <p style="font-size: 14px; line-height: 1.6; margin: 0;">Custom copper cold plate replacing stock heatsink. Sustained 45W TDP, temps under 65°C during Blender renders. Full build log and STL files in thread.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="border: 3px solid var(--color-ink); padding: 24px; background: var(--color-card);">
+                        <div style="display: flex; gap: 16px; align-items: flex-start;">
+                            <div style="width: 80px; height: 80px; background: var(--color-ink); border: 3px solid var(--color-ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fa-solid fa-microchip" style="font-size: 32px; color: var(--color-card);"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="font-family: var(--font-display); font-weight: 700; font-size: 20px; margin: 0 0 8px 0;">RISC-V daughterboard proof-of-concept</h4>
+                                <p style="font-size: 14px; color: var(--color-mute); margin: 0 0 12px 0;">Posted 1 week ago in Firmware & Mods</p>
+                                <p style="font-size: 14px; line-height: 1.6; margin: 0;">Experimental SiFive U74 board replacing AMD mainboard. Boots Linux 6.8, runs Firefox and VS Code. Schematic and BOM published under CC-BY-SA.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="border: 3px solid var(--color-ink); padding: 24px; background: var(--color-card);">
+                        <div style="display: flex; gap: 16px; align-items: flex-start;">
+                            <div style="width: 80px; height: 80px; background: var(--color-bg); border: 3px solid var(--color-ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fa-solid fa-wrench" style="font-size: 32px; color: var(--color-ink);"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="font-family: var(--font-display); font-weight: 700; font-size: 20px; margin: 0 0 8px 0;">Repair meetup in Subang — 24 laptops fixed</h4>
+                                <p style="font-size: 14px; color: var(--color-mute); margin: 0 0 12px 0;">Posted 2 weeks ago in Events</p>
+                                <p style="font-size: 14px; line-height: 1.6; margin: 0;">Community repair session at Impact Hub. Replaced 11 batteries, 8 keyboards, 3 displays, 2 hinges. Next meetup scheduled for June 15th, RSVP in thread.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 32px; margin-top: 48px; margin-bottom: 24px;">Get Involved</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                    <a href="#" class="btn-primary" style="text-align: center;">JOIN FORUM →</a>
+                    <a href="#" class="btn-ghost" style="text-align: center;">GITHUB REPOSITORY →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sticky-cart">
+        <div class="cart-config">Mainboard R3 · 64GB · 2TB</div>
+        <div class="cart-actions">
+            <div class="cart-price">RM 4,890.00</div>
+            <div class="qty-selector">
+                <button class="qty-btn" id="qtyMinus">−</button>
+                <div class="qty-value"><span id="qtyValue">1</span></div>
+                <button class="qty-btn" id="qtyPlus">+</button>
+            </div>
+            <button id="addToCart">ADD TO CART</button>
+        </div>
+    </div>
+
+    <div id="cartModal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">×</button>
+            <h3 class="modal-heading">Added to cart.</h3>
+            <p class="modal-line-item"><span id="modalQty">1</span> × Mainboard R3 — RM <span id="modalTotal">4,890.00</span></p>
+            <div class="modal-buttons">
+                <button class="modal-btn-ghost" id="keepShopping">KEEP SHOPPING</button>
+                <button class="modal-btn-primary">CHECKOUT →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const tabLinks = document.querySelectorAll('[data-tab]');
+        const pages = document.querySelectorAll('[data-page]');
+
+        tabLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetTab = link.getAttribute('data-tab');
+                
+                tabLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                pages.forEach(page => {
+                    if (page.getAttribute('data-page') === targetTab) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Quantity controls
+        let quantity = 1;
+        const qtyValue = document.getElementById('qtyValue');
+        const qtyMinus = document.getElementById('qtyMinus');
+        const qtyPlus = document.getElementById('qtyPlus');
+
+        qtyMinus.addEventListener('click', () => {
+            if (quantity > 1) {
+                quantity--;
+                qtyValue.textContent = quantity;
+            }
+        });
+
+        qtyPlus.addEventListener('click', () => {
+            if (quantity < 9) {
+                quantity++;
+                qtyValue.textContent = quantity;
+            }
+        });
+
+        // Add to cart
+        const addToCartBtn = document.getElementById('addToCart');
+        const cartModal = document.getElementById('cartModal');
+        const modalClose = document.getElementById('modalClose');
+        const keepShopping = document.getElementById('keepShopping');
+        const modalQty = document.getElementById('modalQty');
+        const modalTotal = document.getElementById('modalTotal');
+
+        addToCartBtn.addEventListener('click', () => {
+            // Button animation
+            addToCartBtn.style.transform = 'scale(0.97)';
+            setTimeout(() => {
+                addToCartBtn.style.transform = 'scale(1)';
+            }, 120);
+
+            // Update modal
+            modalQty.textContent = quantity;
+            const total = (4890 * quantity).toFixed(2);
+            modalTotal.textContent = total;
+
+            // Show modal
+            cartModal.style.display = 'flex';
+            setTimeout(() => {
+                cartModal.classList.add('show');
+            }, 10);
+        });
+
+        modalClose.addEventListener('click', () => {
+            cartModal.classList.remove('show');
+            setTimeout(() => {
+                cartModal.style.display = 'none';
+            }, 150);
+        });
+
+        keepShopping.addEventListener('click', () => {
+            cartModal.classList.remove('show');
+            setTimeout(() => {
+                cartModal.style.display = 'none';
+            }, 150);
+        });
+
+        // Close modal on background click
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('show');
+                setTimeout(() => {
+                    cartModal.style.display = 'none';
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>

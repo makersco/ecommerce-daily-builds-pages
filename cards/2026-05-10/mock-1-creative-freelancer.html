@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mika Toh — Digital Business Card | Rawform Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #FF3B00;
+    --accent:  #F5F0E8;
+    --dark:    #0A0A0A;
+  }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--accent);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── Marquee ── */
+  .marquee-track { display: flex; width: max-content; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 22s linear infinite; }
+
+  /* ── 3-D card ── */
+  .card-scene {
+    perspective: 1400px;
+    cursor: pointer;
+    width: min(460px, 92vw);
+    height: min(265px, 53vw);
+  }
+  .card-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.35, 0.1, 0.25, 1);
+  }
+  .card-scene.flipped .card-inner { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 3.5px solid var(--dark);
+  }
+  .card-back-face { transform: rotateY(180deg); }
+
+  /* ── Brutalist helpers ── */
+  .b-border  { border: 3px solid var(--dark); }
+  .b-shadow  { box-shadow: 5px 5px 0 var(--dark); }
+  .b-shadow-r{ box-shadow: 6px 6px 0 var(--primary); }
+  .b-shadow-sm{ box-shadow: 3px 3px 0 var(--dark); }
+
+  .btn-brutal {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 3px solid var(--dark);
+    box-shadow: 4px 4px 0 var(--dark);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0.7rem 1.4rem;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    text-decoration: none;
+  }
+  .btn-brutal:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--dark); }
+  .btn-brutal:active { transform: translate(2px, 2px);  box-shadow: 2px 2px 0 var(--dark); }
+
+  /* ── Pulse flip hint ── */
+  @keyframes hint-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .flip-hint { animation: hint-pulse 2.2s ease-in-out infinite; }
+
+  /* ── Feature card hover ── */
+  .feat-card { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+  .feat-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--primary) !important; }
+
+  /* ── Diagonal stripe bg ── */
+  .stripe-bg {
+    background: repeating-linear-gradient(
+      -48deg,
+      var(--primary) 0, var(--primary) 12px,
+      #d93200 12px, #d93200 24px
+    );
+  }
+
+  /* ── Scroll reveal ── */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+  .reveal { animation: fadeUp 0.55s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     STICKY BANNER
+══════════════════════════════════════════════ -->
+<div style="position:sticky;top:0;z-index:600;background:var(--dark);border-bottom:3px solid var(--primary);overflow:hidden;height:36px;">
+  <div class="marquee-track" style="height:100%;align-items:center;display:flex;">
+    <span style="font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;color:var(--accent);padding:0 3rem;">
+      ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com
+    </span>
+    <span style="font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;color:var(--primary);padding:0 3rem;">
+      ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com
+    </span>
+    <span style="font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;color:var(--accent);padding:0 3rem;">
+      ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com
+    </span>
+    <span style="font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;color:var(--primary);padding:0 3rem;">
+      ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com
+    </span>
+    <span style="font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;color:var(--accent);padding:0 3rem;">
+      ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com
+    </span>
+    <span style="font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;color:var(--primary);padding:0 3rem;">
+      ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com
+    </span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section style="background:var(--accent);padding:5rem 1.5rem 3.5rem;">
+  <div style="max-width:860px;margin:0 auto;text-align:center;">
+    <div class="b-border b-shadow reveal" style="display:inline-block;margin-bottom:1.4rem;padding:0.4rem 1.1rem;background:var(--primary);">
+      <span style="font-family:'Space Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);">🎨 Creative Freelancer Edition</span>
+    </div>
+    <h1 class="reveal delay-1" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,10vw,7rem);font-weight:800;line-height:0.92;letter-spacing:-0.04em;text-transform:uppercase;color:var(--dark);margin-bottom:1.2rem;">
+      Digital<br>Business Card
+    </h1>
+    <div class="reveal delay-2" style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.4rem;">
+      <div style="height:3px;width:4rem;background:var(--primary);"></div>
+      <span style="font-family:'Space Mono',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--dark);">Visual Designer &amp; Art Director</span>
+      <div style="height:3px;width:4rem;background:var(--primary);"></div>
+    </div>
+    <p class="reveal delay-3" style="font-size:1rem;color:#666;max-width:480px;margin:0 auto;line-height:1.7;">
+      Click the card to flip it. Save it. Share it. This is how creative professionals make lasting first impressions.
+    </p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     THE CARD
+══════════════════════════════════════════════ -->
+<section style="padding:1.5rem 1.5rem 4rem;background:var(--accent);">
+  <div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;align-items:center;">
+
+    <p class="flip-hint" style="font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--primary);margin-bottom:1.1rem;">
+      ↕ Click card to flip
+    </p>
+
+    <!-- Card -->
+    <div class="card-scene b-shadow-r" id="card" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+
+        <!-- FRONT -->
+        <div class="card-face" style="background:var(--primary);overflow:hidden;">
+          <!-- decorative circles -->
+          <div style="position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(10,10,10,0.12);pointer-events:none;"></div>
+          <div style="position:absolute;bottom:-50px;left:-50px;width:150px;height:150px;border-radius:50%;border:20px solid rgba(10,10,10,0.08);pointer-events:none;"></div>
+          <!-- grid dots -->
+          <div style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(10,10,10,0.1) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;"></div>
+
+          <div style="position:relative;z-index:2;padding:clamp(1.1rem,4vw,1.6rem);display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+            <!-- Top row -->
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div class="b-border" style="width:2.8rem;height:2.8rem;display:flex;align-items:center;justify-content:center;background:var(--dark);border-color:rgba(245,240,232,0.5);flex-shrink:0;">
+                  <span style="font-family:'Space Mono',monospace;font-weight:700;font-size:0.78rem;color:var(--primary);">MT</span>
+                </div>
+                <div>
+                  <div style="font-family:'Space Mono',monospace;font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.85);">Rawform Studio</div>
+                  <div style="font-family:'Space Mono',monospace;font-size:0.55rem;font-weight:400;color:rgba(245,240,232,0.55);margin-top:1px;">Bold ideas. Unfiltered.</div>
+                </div>
+              </div>
+              <span style="font-size:1.5rem;line-height:1;">🎨</span>
+            </div>
+
+            <!-- Name block -->
+            <div>
+              <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,7vw,3rem);line-height:0.9;letter-spacing:-0.04em;text-transform:uppercase;color:var(--accent);">Mika Toh</h2>
+              <p style="font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.72);margin-top:0.5rem;">Visual Designer &amp; Art Director</p>
+            </div>
+          </div>
+
+          <!-- bottom bar -->
+          <div style="position:absolute;bottom:0;left:0;right:0;height:7px;background:var(--dark);"></div>
+        </div>
+
+        <!-- BACK -->
+        <div class="card-face card-back-face" style="background:var(--accent);overflow:hidden;">
+          <!-- top bar -->
+          <div style="position:absolute;top:0;left:0;right:0;height:6px;background:var(--primary);z-index:10;"></div>
+
+          <div style="display:flex;height:100%;padding-top:6px;">
+            <!-- Left: contact -->
+            <div style="flex:1;padding:clamp(0.8rem,3vw,1.2rem);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
+              <div>
+                <p style="font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--primary);margin-bottom:0.7rem;">Contact</p>
+                <div style="display:flex;flex-direction:column;gap:0.45rem;">
+                  <div style="display:flex;align-items:center;gap:0.55rem;">
+                    <i class="fa-solid fa-phone" style="color:var(--primary);font-size:0.6rem;width:12px;flex-shrink:0;"></i>
+                    <span style="font-family:'Space Mono',monospace;font-size:0.62rem;font-weight:700;color:var(--dark);">+60 12-847 3901</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.55rem;">
+                    <i class="fa-solid fa-envelope" style="color:var(--primary);font-size:0.6rem;width:12px;flex-shrink:0;"></i>
+                    <span style="font-family:'Space Mono',monospace;font-size:0.56rem;font-weight:700;color:var(--dark);">mika@rawformstudio.com</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.55rem;">
+                    <i class="fa-solid fa-globe" style="color:var(--primary);font-size:0.6rem;width:12px;flex-shrink:0;"></i>
+                    <span style="font-family:'Space Mono',monospace;font-size:0.62rem;font-weight:700;color:var(--dark);">rawformstudio.com</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social + tagline -->
+              <div>
+                <div style="display:flex;gap:0.4rem;margin-bottom:0.5rem;">
+                  <div class="b-border" style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--dark);border-width:2px;flex-shrink:0;">
+                    <i class="fa-brands fa-instagram" style="color:var(--accent);font-size:0.65rem;"></i>
+                  </div>
+                  <div class="b-border" style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--dark);border-width:2px;flex-shrink:0;">
+                    <i class="fa-brands fa-behance" style="color:var(--accent);font-size:0.65rem;"></i>
+                  </div>
+                  <div class="b-border" style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--dark);border-width:2px;flex-shrink:0;">
+                    <i class="fa-brands fa-linkedin-in" style="color:var(--accent);font-size:0.65rem;"></i>
+                  </div>
+                  <div class="b-border" style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--primary);border-width:2px;flex-shrink:0;">
+                    <i class="fa-brands fa-dribbble" style="color:var(--accent);font-size:0.65rem;"></i>
+                  </div>
+                </div>
+                <p style="font-family:'Space Mono',monospace;font-size:0.52rem;font-style:italic;color:var(--dark);opacity:0.5;">"Bold ideas. Unfiltered."</p>
+              </div>
+            </div>
+
+            <!-- Right: mini QR -->
+            <div style="width:min(108px,26vw);background:var(--dark);border-left:3px solid var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0.6rem;flex-shrink:0;">
+              <svg width="74" height="74" viewBox="0 0 74 74" xmlns="http://www.w3.org/2000/svg">
+                <rect width="74" height="74" fill="#F5F0E8"/>
+                <!-- TL finder -->
+                <rect x="4" y="4" width="22" height="22" fill="#0A0A0A"/>
+                <rect x="7" y="7" width="16" height="16" fill="#F5F0E8"/>
+                <rect x="10" y="10" width="10" height="10" fill="#0A0A0A"/>
+                <!-- TR finder -->
+                <rect x="48" y="4" width="22" height="22" fill="#0A0A0A"/>
+                <rect x="51" y="7" width="16" height="16" fill="#F5F0E8"/>
+                <rect x="54" y="10" width="10" height="10" fill="#0A0A0A"/>
+                <!-- BL finder -->
+                <rect x="4" y="48" width="22" height="22" fill="#0A0A0A"/>
+                <rect x="7" y="51" width="16" height="16" fill="#F5F0E8"/>
+                <rect x="10" y="54" width="10" height="10" fill="#0A0A0A"/>
+                <!-- data top -->
+                <rect x="30" y="4" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="37" y="4" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="44" y="4" width="4" height="4" fill="#FF3B00"/>
+                <rect x="30" y="11" width="4" height="4" fill="#FF3B00"/>
+                <rect x="37" y="11" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="44" y="11" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="30" y="18" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="44" y="18" width="4" height="4" fill="#FF3B00"/>
+                <!-- timing H -->
+                <rect x="30" y="26" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="37" y="26" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="44" y="26" width="4" height="4" fill="#0A0A0A"/>
+                <!-- timing V -->
+                <rect x="26" y="30" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="26" y="37" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="26" y="44" width="4" height="4" fill="#0A0A0A"/>
+                <!-- data middle -->
+                <rect x="30" y="30" width="4" height="4" fill="#FF3B00"/>
+                <rect x="37" y="30" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="44" y="30" width="4" height="4" fill="#FF3B00"/>
+                <rect x="51" y="30" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="58" y="30" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="65" y="30" width="4" height="4" fill="#FF3B00"/>
+                <rect x="30" y="37" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="44" y="37" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="51" y="37" width="4" height="4" fill="#FF3B00"/>
+                <rect x="65" y="37" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="30" y="44" width="4" height="4" fill="#FF3B00"/>
+                <rect x="37" y="44" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="58" y="44" width="4" height="4" fill="#FF3B00"/>
+                <rect x="65" y="44" width="4" height="4" fill="#0A0A0A"/>
+                <!-- data right -->
+                <rect x="51" y="4" width="4" height="4" fill="#FF3B00"/>
+                <rect x="58" y="4" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="65" y="4" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="51" y="18" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="58" y="18" width="4" height="4" fill="#FF3B00"/>
+                <rect x="65" y="18" width="4" height="4" fill="#0A0A0A"/>
+                <!-- data bottom -->
+                <rect x="30" y="51" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="37" y="51" width="4" height="4" fill="#FF3B00"/>
+                <rect x="44" y="51" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="51" y="51" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="58" y="51" width="4" height="4" fill="#FF3B00"/>
+                <rect x="65" y="51" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="30" y="58" width="4" height="4" fill="#FF3B00"/>
+                <rect x="44" y="58" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="51" y="58" width="4" height="4" fill="#FF3B00"/>
+                <rect x="65" y="58" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="30" y="65" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="37" y="65" width="4" height="4" fill="#0A0A0A"/>
+                <rect x="58" y="65" width="4" height="4" fill="#FF3B00"/>
+                <rect x="65" y="65" width="4" height="4" fill="#0A0A0A"/>
+              </svg>
+              <p style="font-family:'Space Mono',monospace;font-size:0.45rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-top:5px;text-align:center;">SCAN ME</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER CTA
+══════════════════════════════════════════════ -->
+<section class="stripe-bg" style="padding:5.5rem 1.5rem;border-top:4px solid var(--dark);border-bottom:4px solid var(--dark);">
+  <div style="max-width:860px;margin:0 auto;text-align:center;">
+    <div class="b-border b-shadow" style="display:inline-block;background:var(--dark);padding:2.5rem 3rem;">
+      <p style="font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);opacity:0.5;margin-bottom:0.8rem;">Made by Makers Co</p>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.8rem);line-height:0.95;letter-spacing:-0.04em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem;">Want one for<br>your business?</h2>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

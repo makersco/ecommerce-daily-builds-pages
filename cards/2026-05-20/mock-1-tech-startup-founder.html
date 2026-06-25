@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iskandar Zulkarnain - Tepi Labs</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #0A0603;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(201,169,98,.10) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .card-wrap {
+            width: 340px;
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+            margin: 0 auto;
+        }
+        
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front,
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        
+        .card-front {
+            background: linear-gradient(145deg, #1C1507 0%, #0D0902 100%);
+            border: 1px solid rgba(201,169,98,.30);
+            box-shadow: 0 24px 60px rgba(0,0,0,.8), 0 0 0 1px rgba(201,169,98,.08) inset;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 56px;
+            height: 56px;
+            border-top: 1px solid rgba(201,169,98,.4);
+            border-right: 1px solid rgba(201,169,98,.4);
+        }
+        
+        .card-front::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(212,165,116,.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .card-back {
+            background: linear-gradient(145deg, #110E07 0%, #0A0702 100%);
+            border: 1px solid rgba(201,169,98,.30);
+            box-shadow: 0 24px 60px rgba(0,0,0,.8), 0 0 0 1px rgba(201,169,98,.08) inset;
+            transform: rotateY(180deg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .name-block {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .name {
+            font-size: 22px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #d4a574 0%, #fff8dc 50%, #d4a574 100%);
+            background-size: 200% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .gold-rule {
+            width: 24px;
+            height: 1px;
+            background: #d4a574;
+            margin: 6px 0 10px 0;
+        }
+        
+        .title {
+            font-size: 11px;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(212,165,116,.85);
+            margin-bottom: 2px;
+            letter-spacing: 0.01em;
+        }
+        
+        .company {
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: #d4a574;
+        }
+        
+        .initial-mark {
+            position: absolute;
+            bottom: 24px;
+            right: 28px;
+            font-size: 72px;
+            font-weight: 300;
+            color: rgba(212,165,116,.06);
+            line-height: 1;
+            user-select: none;
+        }
+        
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .contact-row:last-of-type {
+            margin-bottom: 0;
+        }
+        
+        .gold-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #d4a574;
+            flex-shrink: 0;
+        }
+        
+        .contact-text {
+            font-size: 10px;
+            color: rgba(212,165,116,.9);
+            line-height: 1.4;
+        }
+        
+        .back-tagline {
+            font-size: 9px;
+            font-style: italic;
+            font-weight: 300;
+            color: rgba(212,165,116,.6);
+            line-height: 1.5;
+            margin-top: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(201,169,98,.15);
+        }
+        
+        .flip-hint {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(212,165,116,.4);
+            margin-top: 12px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card-wrap" id="cardWrap">
+            <div class="card-inner" id="cardInner">
+                <div class="card-front">
+                    <div class="name-block">
+                        <div class="name">Iskandar Zulkarnain</div>
+                        <div class="gold-rule"></div>
+                        <div class="title">Founder & CEO</div>
+                        <div class="company">Tepi Labs</div>
+                    </div>
+                    <div class="initial-mark">I</div>
+                </div>
+                <div class="card-back">
+                    <div>
+                        <div class="contact-row">
+                            <div class="gold-dot"></div>
+                            <div class="contact-text">+60 12-3947 8821</div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="gold-dot"></div>
+                            <div class="contact-text">iskandar@tepi.com.my</div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="gold-dot"></div>
+                            <div class="contact-text">Kuala Lumpur, Malaysia</div>
+                        </div>
+                    </div>
+                    <div class="back-tagline">
+                        Building infrastructure for Southeast Asia's next decade of AI startups.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flip-hint">TAP TO FLIP</div>
+    </div>
+
+<script>
+const cardWrap = document.getElementById('cardWrap');
+const cardInner = document.getElementById('cardInner');
+
+cardWrap.addEventListener('click', function() {
+    cardInner.classList.toggle('flipped');
+});
+</script>
+</body>
+</html>

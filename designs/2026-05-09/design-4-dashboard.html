@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stockwire — Merchant Analytics Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+  * { font-family: 'Space Grotesk', sans-serif; }
+  .mono { font-family: 'Space Mono', monospace; }
+  :root { --orange: #f97316; --black: #0a0a0a; --white: #fafafa; }
+  body { background: #f5f0eb; }
+  .brutal-border { border: 3px solid #0a0a0a; box-shadow: 4px 4px 0 #0a0a0a; }
+  .brutal-border-lg { border: 3px solid #0a0a0a; box-shadow: 6px 6px 0 #0a0a0a; }
+  .brutal-btn { border: 3px solid #0a0a0a; box-shadow: 4px 4px 0 #0a0a0a; transition: all 0.1s ease; cursor: pointer; }
+  .brutal-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #0a0a0a; }
+  .brutal-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0 #0a0a0a; }
+  .kpi-card { border: 3px solid #0a0a0a; box-shadow: 6px 6px 0 #0a0a0a; transition: all 0.15s ease; }
+  .kpi-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #0a0a0a; }
+  .sidebar-item { border-left: 4px solid transparent; transition: all 0.15s ease; }
+  .sidebar-item:hover { border-left-color: #f97316; background: rgba(249,115,22,0.08); }
+  .sidebar-item.active { border-left-color: #f97316; background: rgba(249,115,22,0.15); color: #f97316; font-weight: 700; }
+  .top-banner { background: #0a0a0a; color: #f97316; height: 36px; }
+  .stock-bar { height: 8px; background: #e5e7eb; border-radius: 0; border: 2px solid #0a0a0a; overflow: hidden; }
+  .stock-fill { height: 100%; transition: width 0.5s ease; }
+  .pulse-dot { animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+  .slide-in { animation: slideIn 0.3s ease; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: slideIn 0.25s ease; }
+  .badge { font-family: 'Space Mono', monospace; font-size: 10px; padding: 2px 6px; border: 2px solid #0a0a0a; font-weight: 700; }
+  ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #f5f0eb; } ::-webkit-scrollbar-thumb { background: #0a0a0a; }
+  .chart-wrap { position:relative; height: 260px; }
+  @media(max-width:768px) { .sidebar-full { display:none; } .sidebar-mobile { display:flex; } .main-pad { padding-left: 1rem; } }
+  @media(min-width:769px) { .sidebar-full { display:flex; } .sidebar-mobile { display:none; } }
+  .trend-up { color: #16a34a; } .trend-down { color: #dc2626; }
+  .order-row:hover { background: rgba(249,115,22,0.06); }
+  .floating-btn { position: fixed; bottom: 28px; right: 24px; z-index: 9999; animation: bounce 2.5s infinite; }
+  @keyframes bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+  .notif-dot { width:8px; height:8px; background:#f97316; border-radius:50%; border:2px solid white; position:absolute; top:2px; right:2px; }
+  .shimmer { background: linear-gradient(90deg, #f5f0eb 25%, #ede8e3 50%, #f5f0eb 75%); background-size: 200% 100%; }
+  .channel-tag { font-size: 10px; font-family: 'Space Mono', monospace; padding: 1px 5px; border: 2px solid currentColor; font-weight: 700; letter-spacing: 0.05em; }
+  input:focus, select:focus { outline: 3px solid #f97316; outline-offset: 0; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- Sticky Top Banner -->
+<div class="top-banner sticky top-0 z-50 flex items-center justify-center text-xs font-bold tracking-wide mono">
+  🎨 Design by Makers Co &nbsp;·&nbsp; soonfookwg96@gmail.com &nbsp;·&nbsp; WhatsApp +60172996254
+</div>
+
+<!-- Floating CTA -->
+<a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20this%20dashboard%20design%20for%20multi-channel%20merchant%20analytics%20and%20inventory%20platform" target="_blank" class="floating-btn">
+  <button class="brutal-btn bg-[#f97316] text-white font-bold px-5 py-3 text-sm flex items-center gap-2">
+    <i class="fa-brands fa-whatsapp text-lg"></i> Get This Design
+  </button>
+</a>
+
+<!-- Mobile Top Bar -->
+<div class="sidebar-mobile bg-[#0a0a0a] text-white px-4 py-3 items-center justify-between sticky top-9 z-40">
+  <div class="flex items-center gap-2">
+    <div class="w-7 h-7 bg-[#f97316] flex items-center justify-center font-black text-black text-sm border-2 border-white">SW</div>
+    <span class="font-black text-[#f97316] tracking-tight">STOCKWIRE</span>
+  </div>
+  <button onclick="toggleMobileSidebar()" class="text-white text-xl"><i class="fa fa-bars"></i></button>
+</div>
+
+<!-- Mobile Sidebar Overlay -->
+<div id="mobileSidebar" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/60" onclick="toggleMobileSidebar()"></div>
+  <div class="absolute left-0 top-0 bottom-0 w-72 bg-[#0a0a0a] text-white p-0 overflow-y-auto">
+    <div id="sidebarContentMobile"></div>
+  </div>
+</div>
+
+<div class="flex" style="min-height: calc(100vh - 36px);">
+
+  <!-- Sidebar Desktop -->
+  <aside class="sidebar-full flex-col w-64 bg-[#0a0a0a] text-white sticky top-9 h-[calc(100vh-36px)] overflow-y-auto shrink-0">
+    <!-- Logo -->
+    <div class="p-5 border-b-3 border-[#f97316]" style="border-bottom: 3px solid #f97316;">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-[#f97316] flex items-center justify-center font-black text-black text-base border-2 border-[#f97316]">SW</div>
+        <div>
+          <div class="font-black text-[#f97316] text-lg tracking-tight leading-none">STOCKWIRE</div>
+          <div class="text-[10px] text-gray-400 mono mt-0.5">Your business, unfiltered.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Store Switcher -->
+    <div class="px-4 py-3 border-b border-gray-800">
+      <div class="text-[10px] text-gray-500 mono uppercase tracking-widest mb-2">Active Store</div>
+      <select onchange="switchStore(this.value)" class="w-full bg-gray-900 text-white text-sm border-2 border-gray-600 px-2 py-1.5 focus:border-[#f97316] outline-none">
+        <option>Baju Raya Sdn Bhd</option>
+        <option>TechGear Malaysia</option>
+        <option>Kopi Jiran Roasters</option>
+        <option>FreshFarm Direct</option>
+      </select>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 py-4 px-2 space-y-0.5">
+      <div class="text-[10px] text-gray-500 mono uppercase tracking-widest px-3 mb-2">Main</div>
+      <a href="#" onclick="setNav(this,'dashboard')" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-none text-sm">
+        <i class="fa fa-chart-line w-4 text-center"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" onclick="setNav(this,'orders')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-bag-shopping w-4 text-center"></i> <span>Orders</span>
+        <span class="ml-auto bg-[#f97316] text-black text-[10px] mono font-bold px-1.5 py-0.5">14</span>
+      </a>
+      <a href="#" onclick="setNav(this,'products')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-box w-4 text-center"></i> <span>Products</span>
+      </a>
+      <a href="#" onclick="setNav(this,'inventory')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-warehouse w-4 text-center"></i> <span>Inventory</span>
+        <span class="ml-auto bg-red-500 text-white text-[10px] mono font-bold px-1.5 py-0.5">!</span>
+      </a>
+      <a href="#" onclick="setNav(this,'channels')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-store w-4 text-center"></i> <span>Channels</span>
+      </a>
+      <a href="#" onclick="setNav(this,'customers')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-users w-4 text-center"></i> <span>Customers</span>
+      </a>
+      <div class="text-[10px] text-gray-500 mono uppercase tracking-widest px-3 mt-4 mb-2">Analytics</div>
+      <a href="#" onclick="setNav(this,'reports')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-chart-bar w-4 text-center"></i> <span>Reports</span>
+      </a>
+      <a href="#" onclick="setNav(this,'marketing')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-bullhorn w-4 text-center"></i> <span>Marketing</span>
+      </a>
+      <a href="#" onclick="setNav(this,'returns')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-rotate-left w-4 text-center"></i> <span>Returns</span>
+      </a>
+      <div class="text-[10px] text-gray-500 mono uppercase tracking-widest px-3 mt-4 mb-2">Settings</div>
+      <a href="#" onclick="setNav(this,'settings')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-gear w-4 text-center"></i> <span>Settings</span>
+      </a>
+      <a href="#" onclick="setNav(this,'integrations')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-none text-sm text-gray-300">
+        <i class="fa fa-plug w-4 text-center"></i> <span>Integrations</span>
+      </a>
+    </nav>
+
+    <!-- User -->
+    <div class="p-4 border-t border-gray-800 flex items-center gap-3">
+      <img src="https://picsum.photos/seed/avatar1/40/40" class="w-8 h-8 border-2 border-[#f97316] object-cover">
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-bold truncate">Ahmad Razif</div>
+        <div class="text-[10px] text-gray-400 mono truncate">Admin · Pro Plan</div>
+      </div>
+      <button class="text-gray-400 hover:text-[#f97316] transition-colors"><i class="fa fa-arrow-right-from-bracket text-xs"></i></button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-x-hidden">
+
+    <!-- Top Header -->
+    <header class="bg-white border-b-3 border-[#0a0a0a] px-6 py-4 flex items-center justify-between sticky top-9 z-30" style="border-bottom: 3px solid #0a0a0a;">
+      <div>
+        <h1 class="text-xl font-black tracking-tight text-[#0a0a0a]">Dashboard <span class="text-[#f97316]">Overview</span></h1>
+        <div class="text-xs text-gray-500 mono flex items-center gap-1.5 mt-0.5">
+          <span class="pulse-dot inline-block w-2 h-2 bg-green-500 rounded-full"></span>
+          Live · Last updated <span id="lastUpdated">just now</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Date Range -->
+        <select id="dateRange" onchange="changeDateRange(this.value)" class="text-sm border-2 border-[#0a0a0a] px-3 py-1.5 bg-white font-bold outline-none" style="box-shadow: 3px 3px 0 #0a0a0a;">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="365">This Year</option>
+        </select>
+        <!-- Notifications -->
+        <button class="relative brutal-btn bg-white p-2 px-3 text-sm" onclick="toggleNotifications()">
+          <i class="fa fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <!-- Export -->
+        <button onclick="handleExport()" class="brutal-btn bg-[#f97316] text-white font-bold px-4 py-2 text-sm flex items-center gap-2">
+          <i class="fa fa-download text-xs"></i> Export
+        </button>
+      </div>
+    </header>
+
+    <!-- Notifications Dropdown -->
+    <div id="notifDropdown" class="hidden absolute right-6 top-28 z-50 w-80 bg-white brutal-border-lg">
+      <div class="p-3 border-b-2 border-[#0a0a0a] flex items-center justify-between">
+        <span class="font-black text-sm">Notifications</span>
+        <button onclick="markAllRead()" class="text-xs text-[#f97316] font-bold mono">Mark all read</button>
+      </div>
+      <div class="divide-y-2 divide-[#0a0a0a] max-h-72 overflow-y-auto">
+        <div class="p-3 bg-orange-50 flex gap-2 text-sm"><i class="fa fa-triangle-exclamation text-[#f97316] mt-0.5"></i><div><div class="font-bold">Batik Kurung XL stock at 3 units</div><div class="text-xs text-gray-500 mono">2m ago</div></div></div>
+        <div class="p-3 bg-orange-50 flex gap-2 text-sm"><i class="fa fa-circle-check text-green-500 mt-0.5"></i><div><div class="font-bold">Lazada order #LZ-9982 fulfilled</div><div class="text-xs text-gray-500 mono">14m ago</div></div></div>
+        <div class="p-3 flex gap-2 text-sm"><i class="fa fa-chart-line text-blue-500 mt-0.5"></i><div><div class="font-bold">Shopee flash sale ends in 2 hours</div><div class="text-xs text-gray-500 mono">1h ago</div></div></div>
+        <div class="p-3 flex gap-2 text-sm"><i class="fa fa-user-plus text-purple-500 mt-0.5"></i><div><div class="font-bold">42 new customers this week</div><div class="text-xs text-gray-500 mono">3h ago</div></div></div>
+      </div>
+    </div>
+
+    <div class="p-6 space-y-6">
+
+      <!-- Channel Status Bar -->
+      <div class="flex flex-wrap gap-2">
+        <div class="brutal-btn bg-[#ee4d2d] text-white flex items-center gap-2 px-3 py-1.5 text-xs font-black">
+          <span class="pulse-dot w-1.5 h-1.5 bg-white rounded-full inline-block"></span> SHOPEE CONNECTED
+        </div>
+        <div class="brutal-btn bg-[#1a94ff] text-white flex items-center gap-2 px-3 py-1.5 text-xs font-black">
+          <span class="pulse-dot w-1.5 h-1.5 bg-white rounded-full inline-block"></span> LAZADA CONNECTED
+        </div>
+        <div class="brutal-btn bg-black text-[#f97316] flex items-center gap-2 px-3 py-1.5 text-xs font-black">
+          <span class="pulse-dot w-1.5 h-1.5 bg-[#f97316] rounded-full inline-block"></span> TIKTOK SHOP LIVE
+        </div>
+        <div class="brutal-btn bg-white text-[#0a0a0a] flex items-center gap-2 px-3 py-1.5 text-xs font-black">
+          <i class="fa fa-globe text-[#f97316]"></i> WEBSITE STORE
+        </div>
+        <div class="brutal-btn bg-gray-200 text-gray-500 flex items-center gap-2 px-3 py-1.5 text-xs font-black">
+          <i class="fa fa-plus"></i> ADD CHANNEL
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Revenue -->
+        <div class="kpi-card bg-[#f97316] p-5">
+          <div class="flex items-start justify-between mb-3">
+            <div class="text-xs font-black mono uppercase tracking-widest text-black/70">Total Revenue</div>
+            <div class="w-8 h-8 bg-black/20 flex items-center justify-center"><i class="fa fa-dollar-sign text-white text-sm"></i></div>
+          </div>
+          <div class="text-2xl font-black text-black mono" id="kpiRevenue">RM 184,320</div>
+          <div class="flex items-center gap-1.5 mt-2">
+            <span class="bg-black text-[#f97316] text-[10px] font-black px-1.5 py-0.5 mono">▲ +18.4%</span>
+            <span class="text-[10px] text-black/60 font-bold">vs last period</span>
+          </div>
+        </div>
+        <!-- Orders -->
+        <div class="kpi-card bg-white p-5">
+          <div class="flex items-start justify-between mb-3">
+            <div class="text-xs font-black mono uppercase tracking-widest text-gray-500">Total Orders</div>
+            <div class="w-8 h-8 bg-[#f97316]/10 border-2 border-[#f97316] flex items-center justify-center"><i class="fa fa-bag-shopping text-[#f97316] text-sm"></i></div>
+          </div>
+          <div class="text-2xl font-black text-[#0a0a0a] mono" id="kpiOrders">2,847</div>
+          <div class="flex items-center gap-1.5 mt-2">
+            <span class="bg-green-100 text-green-700 text-[10px] font-black px-1.5 py-0.5 mono border border-green-400">▲ +9.1%</span>
+            <span class="text-[10px] text-gray-400 font-bold">vs last period</span>
+          </div>
+        </div>
+        <!-- Visitors -->
+        <div class="kpi-card bg-[#0a0a0a] p-5">
+          <div class="flex items-start justify-between mb-3">
+            <div class="text-xs font-black mono uppercase tracking-widest text-gray-400">Unique Visitors</div>
+            <div class="w-8 h-8 bg-[#f97316] flex items-center justify-center"><i class="fa fa-eye text-black text-sm"></i></div>
+          </div>
+          <div class="text-2xl font-black text-white mono" id="kpiVisitors">41,059</div>
+          <div class="flex items-center gap-1.5 mt-2">
+            <span class="bg-[#f97316] text-black text-[10px] font-black px-1.5 py-0.5 mono">▲ +24.7%</span>
+            <span class="text-[10px] text-gray-400 font-bold">vs last period</span>
+          </div>
+        </div>
+        <!-- Conversion -->
+        <div class="kpi-card bg-white p-5">
+          <div class="flex items-start justify-between mb-3">
+            <div class="text-xs font-black mono uppercase tracking-widest text-gray-500">Conversion Rate</div>
+            <div class="w-8 h-8 bg-[#f97316]/10 border-2 border-[#f97316] flex items-center justify-center"><i class="fa fa-percent text-[#f97316] text-sm"></i></div>
+          </div>
+          <div class="text-2xl font-black text-[#0a0a0a] mono" id="kpiConversion">6.93%</div>
+          <div class="flex items-center gap-1.5 mt-2">
+            <span class="bg-red-100 text-red-700 text-[10px] font-black px-1.5 py-0.5 mono border border-red-400">▼ -0.4%</span>
+            <span class="text-[10px] text-gray-400 font-bold">vs last period</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white border-2 border-[#0a0a0a] p-3 flex items-center gap-3">
+          <i class="fa fa-rotate-left text-red-500"></i>
+          <div><div class="text-xs text-gray-500 mono">Returns</div><div class="font-black text-sm">RM 4,210 <span class="text-red-500 text-xs">2.3%</span></div></div>
+        </div>
+        <div class="bg-white border-2 border-[#0a0a0a] p-3 flex items-center gap-3">
+          <i class="fa fa-cart-shopping text-[#f97316]"></i>
+          <div><div class="text-xs text-gray-500 mono">Avg Order</div><div class="font-black text-sm">RM 64.74</div></div>
+        </div>
+        <div class="bg-white border-2 border-[#0a0a0a] p-3 flex items-center gap-3">
+          <i class="fa fa-star text-yellow-400"></i>
+          <div><div class="text-xs text-gray-500 mono">Avg Rating</div><div class="font-black text-sm">4.78 / 5.0</div></div>
+        </div>
+        <div class="bg-white border-2 border-[#0a0a0a] p-3 flex items-center gap-3">
+          <i class="fa fa-truck text-green-500"></i>
+          <div><div class="text-xs text-gray-500 mono">Pending Ship</div><div class="font-black text-sm">38 orders</div></div>
+        </div>
+      </div>
+
+      <!-- Charts + Top Products Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Sales Chart -->
+        <div class="lg:col-span-2 bg-white brutal-border-lg p-5">
+          <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+            <div>
+              <h2 class="font-black text-lg">Sales Performance</h2>
+              <div class="text-xs text-gray-400 mono">Revenue across all channels</div>
+            </div>
+            <div class="flex gap-1">
+              <button onclick="setChart('bar')" id="btnBar" class="brutal-btn bg-[#f97316] text-white text-xs font-black px-3 py-1.5">BAR</button>
+              <button onclick="setChart('line')" id="btnLine" class="brutal-btn bg-white text-[#0a0a0a] text-xs font-black px-3 py-1.5">LINE</button>
+            </div>
+          </div>
+          <!-- Channel Legend -->
+          <div class="flex flex-wrap gap-3 mb-4">
+            <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+              <input type="checkbox" checked onchange="toggleDataset(0,this.checked)" class="accent-[#ee4d2d]">
+              <span class="w-3 h-3 inline-block bg-[#ee4d2d] border border-[#0a0a0a]"></span> Shopee
+            </label>
+            <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+              <input type="checkbox" checked onchange="toggleDataset(1,this.checked)" class="accent-[#1a94ff]">
+              <span class="w-3 h-3 inline-block bg-[#1a94ff] border border-[#0a0a0a]"></span> Lazada
+            </label>
+            <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+              <input type="checkbox" checked onchange="toggleDataset(2,this.checked)" class="accent-[#0a0a0a]">
+              <span class="w-3 h-3 inline-block bg-[#0a0a0a] border border-[#0a0a0a]"></span> TikTok
+            </label>
+            <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+              <input type="checkbox" checked onchange="toggleDataset(3,this.checked)" class="accent-[#f97316]">
+              <span class="w-3 h-3 inline-block bg-[#f97316] border border-[#0a0a0a]"></span> Website
+            </label>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="bg-white brutal-border-lg p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-black text-lg">Top Products</h2>
+            <span class="badge bg-[#f97316] text-white">30D</span>
+          </div>
+          <div class="space-y-3" id="topProductsList">
+            <!-- JS filled -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders + Alerts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Recent Orders Table -->
+        <div class="lg:col-span-2 bg-white brutal-border-lg overflow-hidden">
+          <div class="p-5 border-b-3 border-[#0a0a0a] flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 class="font-black text-lg">Recent Orders</h2>
+              <div class="text-xs text-gray-400 mono">All channels combined</div>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <div class="relative">
+                <input type="text" placeholder="Search orders..." class="border-2 border-[#0a0a0a] text-sm px-3 py-1.5 pl-8 w-40 mono" oninput="filterOrders(this.value)">
+                <i class="fa fa-search absolute left-2.5 top-2.5 text-gray-400 text-xs"></i>
+              </div>
+              <select class="border-2 border-[#0a0a0a] text-xs px-2 py-1.5 font-bold bg-white" onchange="filterByStatus(this.value)">
+                <option value="">All Status</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Returned">Returned</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-[#0a0a0a] text-white">
+                <tr>
+                  <th class="text-left px-4 py-2.5 font-black mono text-xs">ORDER ID</th>
+                  <th class="text-left px-4 py-2.5 font-black mono text-xs">CUSTOMER</th>
+                  <th class="text-left px-4 py-2.5 font-black mono text-xs">CHANNEL</th>
+                  <th class="text-left px-4 py-2.5 font-black mono text-xs">ITEMS</th>
+                  <th class="text-right px-4 py-2.5 font-black mono text-xs">TOTAL</th>
+                  <th class="text-left px-4 py-2.5 font-black mono text-xs">STATUS</th>
+                  <th class="text-left px-4 py-2.5 font-black mono text-xs">DATE</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3 border-t-2 border-[#0a0a0a] flex items-center justify-between text-xs">
+            <span class="text-gray-500 mono">Showing <span id="ordersCount">10</span> of 2,847 orders</span>
+            <div class="flex gap-1">
+              <button class="brutal-btn bg-white px-3 py-1 text-xs font-bold">← Prev</button>
+              <button class="brutal-btn bg-[#f97316] text-white px-3 py-1 text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Alerts + Channel Breakdown -->
+        <div class="space-y-5">
+
+          <!-- Low Stock Alerts -->
+          <div class="bg-white brutal-border-lg overflow-hidden">
+            <div class="p-4 bg-red-500 border-b-3 border-[#0a0a0a] flex items-center gap-2">
+              <i class="fa fa-triangle-exclamation text-white"></i>
+              <h2 class="font-black text-white text-sm">LOW STOCK ALERTS</h2>
+              <span class="ml-auto bg-white text-red-500 text-[10px] font-black mono px-1.5 py-0.5 border border-red-700">6 ITEMS</span>
+            </div>
+            <div class="divide-y-2 divide-gray-100" id="stockAlertsList">
+            </div>
+          </div>
+
+          <!-- Channel Revenue Breakdown -->
+          <div class="bg-white brutal-border-lg p-5">
+            <h2 class="font-black text-sm mb-4 flex items-center gap-2">
+              <i class="fa fa-store text-[#f97316]"></i> CHANNEL BREAKDOWN
+            </h2>
+            <div class="space-y-3" id="channelBreakdown">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Row: Recent Activity + Goals -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Sales by Category -->
+        <div class="bg-white brutal-border-lg p-5">
+          <h2 class="font-black text-lg mb-1">Category Performance</h2>
+          <div class="text-xs text-gray-400 mono mb-4">Revenue contribution by product category</div>
+          <div class="space-y-3" id="categoryPerf">
+          </div>
+        </div>
+
+        <!-- Monthly Goals -->
+        <div class="bg-[#0a0a0a] brutal-border-lg p-5">
+          <h2 class="font-black text-lg text-white mb-1">Monthly Goals <span class="text-[#f97316]">May 2026</span></h2>
+          <div class="text-xs text-gray-400 mono mb-4">Track your business targets</div>
+          <div class="space-y-4" id="goalsList">
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-700">
+            <div class="text-xs text-gray-400 mono mb-2">Days remaining in May</div>
+            <div class="text-4xl font-black text-[#f97316] mono">22 <span class="text-sm text-gray-400">days</span></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /p-6 -->
+
+  </main>
+</div>
+
+<script>
+// ==================== DATA ====================
+const orders = [
+  { id:'SW-7821', customer:'Nurul Ain Binti Ramli', channel:'Shopee', items:3, total:'RM 189.00', status:'Delivered', date:'09 May 2026' },
+  { id:'LZ-9982', customer:'Mohd Hafiz Abdullah', channel:'Lazada', items:1, total:'RM 74.90', status:'Shipped', date:'09 May 2026' },
+  { id:'TT-3341', customer:'Siti Norzahra Yusof', channel:'TikTok', items:2, total:'RM 134.80', status:'Processing', date:'09 May 2026' },
+  { id:'SW-7818', customer:'Chong Wei Liang', channel:'Shopee', items:5, total:'RM 412.50', status:'Delivered', date:'08 May 2026' },
+  { id:'WS-1102', customer:'Priya Krishnamurthy', channel:'Website', items:1, total:'RM 89.00', status:'Shipped', date:'08 May 2026' },
+  { id:'LZ-9971', customer:'Rashdan Mohd Noor', channel:'Lazada', items:4, total:'RM 228.00', status:'Processing', date:'08 May 2026' },
+  { id:'TT-3338', customer:'Amirah Zulaikha', channel:'TikTok', items:2, total:'RM 159.80', status:'Delivered', date:'07 May 2026' },
+  { id:'SW-7805', customer:'Tan Siew Ching', channel:'Shopee', items:1, total:'RM 49.90', status:'Returned', date:'07 May 2026' },
+  { id:'WS-1099', customer:'Firdaus Bin Ismail', channel:'Website', items:3, total:'RM 267.00', status:'Shipped', date:'07 May 2026' },
+  { id:'LZ-9958', customer:'Meera Devi Subramaniam', channel:'Lazada', items:2, total:'RM 118.80', status:'Delivered', date:'06 May 2026' },
+];
+
+const topProducts = [
+  { name:'Baju Kurung Moden Silk', sku:'BKM-2241', sales:487, revenue:'RM 43,822', img:'kurung', trend:'+12%' },
+  { name:'Sampin Tenun Pahang', sku:'STP-0891', sales:312, revenue:'RM 18,720', img:'sampin', trend:'+8%' },
+  { name:'Jubah Eksklusif Lelaki', sku:'JEL-1140', sales:289, revenue:'RM 28,900', img:'jubah', trend:'+21%' },
+  { name:'Tudung Bawal Premium', sku:'TBP-4432', sales:744, revenue:'RM 22,320', img:'tudung', trend:'+5%' },
+  { name:'Kain Pelikat Sarawak', sku:'KPS-0022', sales:198, revenue:'RM 9,900', img:'kain', trend:'-3%' },
+];
+
+const stockAlerts = [
+  { name:'Batik Kurung XL', sku:'BKX-8812', stock:3, max:150, channel:'Shopee' },
+  { name:'Jubah Eid Limited Ed.', sku:'JEL-1140', stock:5, max:80, channel:'All' },
+  { name:'Sampin Tenun Gold', sku:'STG-0012', stock:7, max:100, channel:'Lazada' },
+  { name:'Tudung Sulam Mewah', sku:'TSM-2291', stock:9, max:200, channel:'Website' },
+  { name:'Kain Songket Kelantan', sku:'KSK-4401', stock:4, max:60, channel:'TikTok' },
+  { name:'Baju Melayu Slim Fit', sku:'BMS-0341', stock:11, max:120, channel:'Shopee' },
+];
+
+const channelData = [
+  { name:'Shopee', rev:'RM 89,420', pct:48, color:'#ee4d2d', orders:1382 },
+  { name:'Lazada', rev:'RM 52,810', pct:28, color:'#1a94ff', orders:804 },
+  { name:'TikTok Shop', rev:'RM 27,940', pct:15, color:'#0a0a0a', orders:421 },
+  { name:'Website', rev:'RM 14,150', pct:9, color:'#f97316', orders:240 },
+];
+
+const categories = [
+  { name:'Baju Kurung & Jubah', pct:42, rev:'RM 77,414', clr:'#f97316' },
+  { name:'Accessories & Tudung', pct:23, rev:'RM 42,394', clr:'#0a0a0a' },
+  { name:'Kain & Fabrik', pct:18, rev:'RM 33,178', clr:'#ee4d2d' },
+  { name:'Sampin & Pelikat', pct:11, rev:'RM 20,275', clr:'#1a94ff' },
+  { name:'Baju Melayu Lelaki', pct:6, rev:'RM 11,059', clr:'#16a34a' },
+];
+
+const goals = [
+  { label:'Revenue Target', current:184320, target:200000, prefix:'RM ', color:'#f97316' },
+  { label:'New Orders', current:2847, target:3200, prefix:'', color:'#ee4d2d' },
+  { label:'New Customers', current:892, target:1000, prefix:'', color:'#1a94ff' },
+  { label:'5-Star Reviews', current:341, target:400, prefix:'', color:'#16a34a' },
+];
+
+// ==================== CHART ====================
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const labels = ['01','05','09','13','17','21','25','29 Apr','03 May','07 May'];
+let salesChart;
+let currentChartType = 'bar';
+
+function initChart() {
+  const ctx = document.getElementById('salesChart').getContext('2d');
+  const shopeeData = [8200,9100,11400,8900,12300,10800,13200,14100,9800,11200];
+  const lazadaData = [4100,5200,6100,4800,7200,5900,8100,7400,5200,6800];
+  const tiktokData = [1800,2400,3100,2200,4100,3200,5200,4800,2900,3800];
+  const webData = [800,1200,1600,900,2100,1400,1900,2200,1100,1800];
+
+  salesChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label:'Shopee', data:shopeeData, backgroundColor:'#ee4d2d', borderColor:'#0a0a0a', borderWidth:2 },
+        { label:'Lazada', data:lazadaData, backgroundColor:'#1a94ff', borderColor:'#0a0a0a', borderWidth:2 },
+        { label:'TikTok', data:tiktokData, backgroundColor:'#0a0a0a', borderColor:'#f97316', borderWidth:2 },
+        { label:'Website', data:webData, backgroundColor:'#f97316', borderColor:'#0a0a0a', borderWidth:2 },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label: ctx => ` RM ${ctx.raw.toLocaleString()}` } } },
+      scales:{
+        x:{ stacked:true, grid:{ display:false }, ticks:{ font:{ family:'Space Mono', size:10 }, color:'#6b7280' } },
+        y:{ stacked:true, grid:{ color:'#e5e7eb' }, ticks:{ font:{ family:'Space Mono', size:10 }, color:'#6b7280', callback: v => 'RM '+(v/1000).toFixed(0)+'k' } }
+      }
+    }
+  });
+}
+
+function setChart(type) {
+  currentChartType = type;
+  salesChart.config.type = type;
+  if (type === 'line') {
+    salesChart.data.datasets.forEach((ds, i) => {
+      ds.fill = false; ds.tension = 0.3; ds.pointStyle = 'rectRot';
+      ds.pointRadius = 4; ds.pointBorderWidth = 2;
+    });
+    salesChart.options.scales.x.stacked = false;
+    salesChart.options.scales.y.stacked = false;
+  } else {
+    salesChart.data.datasets.forEach(ds => { delete ds.fill; delete ds.tension; delete ds.pointRadius; });
+    salesChart.options.scales.x.stacked = true;
+    salesChart.options.scales.y.stacked = true;
+  }
+  salesChart.update();
+  document.getElementById('btnBar').className = type==='bar' ? 'brutal-btn bg-[#f97316] text-white text-xs font-black px-3 py-1.5' : 'brutal-btn bg-white text-[#0a0a0a] text-xs font-black px-3 py-1.5';
+  document.getElementById('btnLine').className = type==='line' ? 'brutal-btn bg-[#f97316] text-white text-xs font-black px-3 py-1.5' : 'brutal-btn bg-white text-[#0a0a0a] text-xs font-black px-3 py-1.5';
+}
+
+function toggleDataset(index, visible) {
+  const meta = salesChart.getDatasetMeta(index);
+  meta.hidden = !visible;
+  salesChart.update();
+}
+
+// ==================== ORDERS TABLE ====================
+function statusBadge(s) {
+  const map = {
+    'Delivered':'bg-green-100 text-green-700 border-green-400',
+    'Shipped':'bg-blue-100 text-blue-700 border-blue-400',
+    'Processing':'bg-yellow-100 text-yellow-700 border-yellow-400',
+    'Returned':'bg-red-100 text-red-700 border-red-400',
+  };
+  return `<span class="badge ${map[s]||'bg-gray-100 text-gray-500'}">${s.toUpperCase()}</span>`;
+}
+
+function channelTag(ch) {
+  const map = { Shopee:'text-[#ee4d2d]', Lazada:'text-[#1a94ff]', TikTok:'text-black', Website:'text-[#f97316]' };
+  return `<span class="channel-tag ${map[ch]||'text-gray-500'}">${ch.toUpperCase()}</span>`;
+}
+
+function renderOrders(list) {
+  const body = document.getElementById('ordersTableBody');
+  body.innerHTML = list.map(o => `
+    <tr class="order-row border-b border-gray-100 cursor-pointer" onclick="openOrder('${o.id}')">
+      <td class="px-4 py-3 mono text-xs font-bold text-[#f97316]">${o.id}</td>
+      <td class="px-4 py-3 text-sm font-bold">${o.customer}</td>
+      <td class="px-4 py-3">${channelTag(o.channel)}</td>
+      <td class="px-4 py-3 mono text-sm text-center">${o.items}</td>
+      <td class="px-4 py-3 mono text-sm font-black text-right">${o.total}</td>
+      <td class="px-4 py-3">${statusBadge(o.status)}</td>
+      <td class="px-4 py-3 mono text-xs text-gray-400">${o.date}</td>
+    </tr>
+  `).join('');
+  document.getElementById('ordersCount').textContent = list.length;
+}
+
+let filteredOrders = [...orders];
+function filterOrders(q) {
+  const lower = q.toLowerCase();
+  filteredOrders = orders.filter(o => o.id.toLowerCase().includes(lower) || o.customer.toLowerCase().includes(lower));
+  renderOrders(filteredOrders);
+}
+function filterByStatus(s) {
+  filteredOrders = s ? orders.filter(o => o.status === s) : [...orders];
+  renderOrders(filteredOrders);
+}
+function openOrder(id) {
+  showToast(`📦 Opening order ${id}…`, '#1a94ff');
+}
+
+// ==================== TOP PRODUCTS ====================
+function renderTopProducts() {
+  const el = document.getElementById('topProductsList');
+  el.innerHTML = topProducts.map((p,i) => `
+    <div class="flex items-center gap-3 cursor-pointer hover:bg-orange-50 p-1 -mx-1 transition-colors" onclick="showToast('Opening ${p.name}…','#f97316')">
+      <span class="font-black mono text-lg text-gray-200 w-6">${i+1}</span>
+      <img src="https://picsum.photos/seed/${p.img}/40/40" class="w-10 h-10 border-2 border-[#0a0a0a] object-cover">
+      <div class="flex-1 min-w-0">
+        <div class="font-bold text-xs truncate">${p.name}</div>
+        <div class="mono text-[10px] text-gray-400">${p.sku}</div>
+        <div class="mono text-[10px] font-black text-[#f97316]">${p.revenue}</div>
+      </div>
+      <div class="text-right">
+        <div class="text-xs font-black mono">${p.sales}</div>
+        <div class="text-[10px] ${p.trend.startsWith('+') ? 'text-green-600' : 'text-red-500'} font-bold">${p.trend}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== STOCK ALERTS ====================
+function renderStockAlerts() {
+  const el = document.getElementById('stockAlertsList');
+  el.innerHTML = stockAlerts.map(a => {
+    const pct = Math.round((a.stock / a.max) * 100);
+    const clr = pct <= 6 ? '#dc2626' : pct <= 10 ? '#f97316' : '#eab308';
+    return `
+      <div class="p-3 hover:bg-red-50 transition-colors cursor-pointer" onclick="restockItem('${a.sku}')">
+        <div class="flex items-center justify-between mb-1">
+          <div class="text-xs font-bold truncate pr-2">${a.name}</div>
+          <div class="mono text-xs font-black" style="color:${clr}">${a.stock} left</div>
+        </div>
+        <div class="stock-bar mb-1"><div class="stock-fill" style="width:${pct}%;background:${clr}"></div></div>
+        <div class="flex justify-between text-[10px] text-gray-400 mono">
+          <span>${a.sku}</span><span>${a.channel}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function restockItem(sku) {
+  showToast(`🚚 Restock request sent for ${sku}`, '#16a34a');
+}
+
+// ==================== CHANNEL BREAKDOWN ====================
+function renderChannelBreakdown() {
+  const el = document.getElementById('channelBreakdown');
+  el.innerHTML = channelData.map(c => `
+    <div>
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-xs font-black flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 inline-block border border-[#0a0a0a]" style="background:${c.color}"></span>
+          ${c.name}
+        </span>
+        <span class="mono text-xs font-black">${c.rev} <span class="text-gray-400 font-normal">(${c.pct}%)</span></span>
+      </div>
+      <div class="h-2 bg-gray-100 border border-[#0a0a0a]">
+        <div class="h-full transition-all" style="width:${c.pct}%;background:${c.color}"></div>
+      </div>
+      <div class="text-[10px] text-gray-400 mono mt-0.5">${c.orders.toLocaleString()} orders</div>
+    </div>
+  `).join('');
+}
+
+// ==================== CATEGORY PERF ====================
+function renderCategoryPerf() {
+  const el = document.getElementById('categoryPerf');
+  el.innerHTML = categories.map(c => `
+    <div>
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm font-bold">${c.name}</span>
+        <span class="mono text-xs font-black">${c.rev} <span class="text-gray-400">${c.pct}%</span></span>
+      </div>
+      <div class="h-4 bg-gray-100 border-2 border-[#0a0a0a] relative overflow-hidden">
+        <div class="h-full transition-all" style="width:${c.pct}%;background:${c.clr}"></div>
+        <div class="absolute inset-0 flex items-center pl-2 text-[9px] mono font-black text-white mix-blend-difference">${c.pct}%</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== GOALS ====================
+function renderGoals() {
+  const el = document.getElementById('goalsList');
+  el.innerHTML = goals.map(g => {
+    const pct = Math.min(100, Math.round((g.current/g.target)*100));
+    return `
+      <div>
+        <div class="flex justify-between items-center mb-1.5">
+          <span class="text-xs font-bold text-gray-300">${g.label}</span>
+          <span class="mono text-xs text-white font-black">${pct}%</span>
+        </div>
+        <div class="h-3 bg-gray-800 border border-gray-600 relative overflow-hidden">
+          <div class="h-full transition-all" style="width:${pct}%;background:${g.color}"></div>
+        </div>
+        <div class="flex justify-between text-[10px] mono text-gray-500 mt-1">
+          <span>${g.prefix}${g.current.toLocaleString()}</span>
+          <span>Goal: ${g.prefix}${g.target.toLocaleString()}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== TOAST ====================
+function showToast(msg, color='#f97316') {
+  const t = document.createElement('div');
+  t.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 text-white font-black text-sm mono slide-in';
+  t.style.cssText = `background:${color};border:3px solid #0a0a0a;box-shadow:4px 4px 0 #0a0a0a;white-space:nowrap`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+
+// ==================== NAV ====================
+function setNav(el, page) {
+  document.querySelectorAll('.sidebar-item').forEach(i => {
+    i.classList.remove('active');
+    i.classList.add('text-gray-300');
+  });
+  el.classList.add('active');
+  el.classList.remove('text-gray-300');
+  showToast(`Navigating to ${page.charAt(0).toUpperCase()+page.slice(1)}…`);
+}
+
+// ==================== MISC ====================
+function toggleNotifications() {
+  const d = document.getElementById('notifDropdown');
+  d.classList.toggle('hidden');
+}
+
+function markAllRead() {
+  document.querySelectorAll('#notifDropdown .bg-orange-50').forEach(el => el.classList.replace('bg-orange-50','bg-white'));
+  showToast('✓ All notifications marked as read', '#16a34a');
+}
+
+function handleExport() {
+  showToast('⬇ Exporting report as CSV…', '#0a0a0a');
+  setTimeout(() => showToast('✓ Export ready! Check your Downloads.', '#16a34a'), 1800);
+}
+
+function switchStore(name) {
+  showToast(`🏪 Switched to ${name}`, '#1a94ff');
+}
+
+function changeDateRange(days) {
+  const mults = { 7:0.23, 30:1, 90:2.9, 365:11.4 };
+  const m = mults[days] || 1;
+  document.getElementById('kpiRevenue').textContent = 'RM ' + Math.round(184320*m).toLocaleString();
+  document.getElementById('kpiOrders').textContent = Math.round(2847*m).toLocaleString();
+  document.getElementById('kpiVisitors').textContent = Math.round(41059*m).toLocaleString();
+  showToast(`📅 Showing data for last ${days} days`, '#0a0a0a');
+}
+
+function toggleMobileSidebar() {
+  document.getElementById('mobileSidebar').classList.toggle('hidden');
+}
+
+// Live clock update
+setInterval(() => {
+  const el = document.getElementById('lastUpdated');
+  if(el) { const now = new Date(); el.textContent = now.toLocaleTimeString('en-MY',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+}, 1000);
+
+// Close notif dropdown on outside click
+document.addEventListener('click', e => {
+  if (!e.target.closest('#notifDropdown') && !e.target.closest('[onclick="toggleNotifications()"]')) {
+    document.getElementById('notifDropdown')?.classList.add('hidden');
+  }
+});
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+  renderOrders(orders);
+  renderTopProducts();
+  renderStockAlerts();
+  renderChannelBreakdown();
+  renderCategoryPerf();
+  renderGoals();
+  initChart();
+
+  // Animate KPI counters
+  function animateCount(el, target, prefix='', suffix='', decimals=0) {
+    let start = 0; const dur = 1200;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1-p, 3);
+      const val = target * ease;
+      el.textContent = prefix + (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString()) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  setTimeout(() => {
+    animateCount(document.getElementById('kpiRevenue'), 184320, 'RM ');
+    animateCount(document.getElementById('kpiOrders'), 2847);
+    animateCount(document.getElementById('kpiVisitors'), 41059);
+    animateCount(document.getElementById('kpiConversion'), 6.93, '', '%', 2);
+  }, 300);
+});
+</script>
+</body>
+</html>

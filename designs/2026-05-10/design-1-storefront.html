@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumaire — Ritual. Radiance. Results.</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        gold: '#C9A96E',
+        'gold-light': '#DFC08A',
+        'gold-dark': '#A8834A',
+        'dark-bg': '#0A0A0A',
+        'dark-card': '#111111',
+        'dark-border': '#1E1E1E',
+        'dark-surface': '#161616',
+      },
+      fontFamily: {
+        serif: ['Georgia', 'Times New Roman', 'serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #0A0A0A;
+    color: #E8E0D4;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 2px; }
+
+  .gold-gradient { background: linear-gradient(135deg, #C9A96E 0%, #DFC08A 50%, #A8834A 100%); }
+  .gold-text { background: linear-gradient(135deg, #C9A96E, #DFC08A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-bg {
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,169,110,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(201,169,110,0.05) 0%, transparent 50%),
+                #0A0A0A;
+  }
+
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(201,169,110,0.15);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #C9A96E 0%, #DFC08A 50%, #A8834A 100%);
+    color: #0A0A0A;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  .btn-gold:hover::before { left: 100%; }
+  .btn-gold:hover { box-shadow: 0 8px 30px rgba(201,169,110,0.4); transform: translateY(-1px); }
+  .btn-gold:active { transform: translateY(0); }
+
+  .btn-outline-gold {
+    border: 1px solid #C9A96E;
+    color: #C9A96E;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    transition: all 0.3s ease;
+  }
+  .btn-outline-gold:hover {
+    background: #C9A96E;
+    color: #0A0A0A;
+  }
+
+  .nav-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #B8B0A4;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: #C9A96E;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover { color: #C9A96E; }
+  .nav-link:hover::after { width: 100%; }
+
+  .product-image-wrap { overflow: hidden; }
+  .product-image-wrap img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .card-hover:hover .product-image-wrap img { transform: scale(1.06); }
+
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  }
+
+  .badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .input-dark {
+    background: #111111;
+    border: 1px solid #2A2A2A;
+    color: #E8E0D4;
+    transition: border-color 0.3s ease;
+    outline: none;
+  }
+  .input-dark:focus { border-color: #C9A96E; }
+  .input-dark::placeholder { color: #555; }
+
+  .benefit-icon {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .benefit-card:hover .benefit-icon {
+    border-color: #C9A96E;
+    background: rgba(201,169,110,0.08);
+    box-shadow: 0 0 20px rgba(201,169,110,0.2);
+  }
+
+  .star-filled { color: #C9A96E; }
+  .star-empty { color: #333; }
+
+  .cart-badge {
+    position: absolute;
+    top: -6px; right: -6px;
+    background: #C9A96E;
+    color: #0A0A0A;
+    font-size: 0.6rem;
+    font-weight: 700;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cart-sidebar {
+    position: fixed;
+    top: 0; right: -420px;
+    width: 420px; height: 100vh;
+    background: #111111;
+    z-index: 1000;
+    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-left: 1px solid #1E1E1E;
+    overflow-y: auto;
+  }
+  .cart-sidebar.open { right: 0; }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .overlay.show { opacity: 1; pointer-events: all; }
+
+  .tab-btn {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    color: #666;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    color: #C9A96E;
+    border-bottom-color: #C9A96E;
+  }
+
+  .qty-btn {
+    width: 28px; height: 28px;
+    border: 1px solid #2A2A2A;
+    background: transparent;
+    color: #E8E0D4;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+  .qty-btn:hover { border-color: #C9A96E; color: #C9A96E; }
+
+  .toast {
+    position: fixed;
+    bottom: 90px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1E1E1E;
+    border: 1px solid #C9A96E;
+    color: #E8E0D4;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .hero-line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, #C9A96E, transparent);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 12px;
+  }
+
+  .newsletter-bg {
+    background: linear-gradient(135deg, #111111 0%, #0D0D0D 100%);
+    border-top: 1px solid #1E1E1E;
+    border-bottom: 1px solid #1E1E1E;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -10%;
+    width: 40%; height: 200%;
+    background: radial-gradient(ellipse, rgba(201,169,110,0.06), transparent);
+    pointer-events: none;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-up { animation: fadeInUp 0.8s ease forwards; }
+
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+
+  .countdown-box {
+    background: rgba(201,169,110,0.08);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px;
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 56px;
+  }
+
+  @media (max-width: 768px) {
+    .cart-sidebar { width: 100%; right: -100%; }
+    .hero-title { font-size: 3rem !important; }
+  }
+
+  .wishlist-btn {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .card-hover:hover .wishlist-btn { opacity: 1; }
+
+  .progress-bar {
+    height: 3px;
+    background: #1E1E1E;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #C9A96E, #DFC08A);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  .sticky-banner {
+    background: #0D0D0D;
+    border-bottom: 1px solid #1A1A1A;
+  }
+
+  select option { background: #111111; }
+</style>
+</head>
+<body class="bg-dark-bg">
+
+<!-- Sticky Top Banner -->
+<div class="sticky-banner fixed top-0 left-0 right-0 z-50 flex items-center justify-center" style="height:36px;">
+  <p class="text-xs text-center" style="color:#888; letter-spacing:0.05em; font-size:0.65rem;">
+    🎨 Design by <span style="color:#C9A96E;">Makers Co</span> &nbsp;·&nbsp; soonfookwg96@gmail.com &nbsp;·&nbsp; WhatsApp <a href="https://wa.me/60172996254" style="color:#C9A96E;">+60172996254</a>
+  </p>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar" class="fixed left-0 right-0 z-40 transition-all duration-300" style="top:36px; background: rgba(10,10,10,0.95); border-bottom: 1px solid #1A1A1A; backdrop-filter: blur(20px);">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between" style="height:68px;">
+
+    <!-- Left Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#" class="nav-link">Collections</a>
+      <a href="#" class="nav-link">Ingredients</a>
+      <a href="#" class="nav-link">Rituals</a>
+    </div>
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <div class="text-center">
+        <div class="font-cormorant gold-text" style="font-size:1.6rem; font-weight:300; letter-spacing:0.25em; line-height:1;">LUMAIRE</div>
+        <div style="font-size:0.5rem; letter-spacing:0.4em; color:#666; text-transform:uppercase; margin-top:2px;">ORGANIC SKINCARE</div>
+      </div>
+    </div>
+
+    <!-- Right Nav -->
+    <div class="flex items-center gap-6">
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#" class="nav-link">Our Story</a>
+        <a href="#" class="nav-link">Journal</a>
+      </div>
+      <button class="nav-link text-base relative" id="cartBtn" onclick="toggleCart()">
+        <i class="fa-regular fa-bag-shopping" style="font-size:1.1rem; color:#B8B0A4;"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="md:hidden nav-link" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars" style="font-size:1.1rem; color:#B8B0A4;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden border-t border-dark-border px-6 py-4">
+    <div class="flex flex-col gap-4">
+      <a href="#" class="nav-link">Collections</a>
+      <a href="#" class="nav-link">Ingredients</a>
+      <a href="#" class="nav-link">Rituals</a>
+      <a href="#" class="nav-link">Our Story</a>
+      <a href="#" class="nav-link">Journal</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="flex items-center justify-between p-6 border-b border-dark-border">
+    <div>
+      <h3 class="font-cormorant gold-text" style="font-size:1.3rem; font-weight:400; letter-spacing:0.15em;">YOUR RITUAL BAG</h3>
+      <p style="font-size:0.65rem; color:#666; letter-spacing:0.1em; text-transform:uppercase;" id="cartItemCountText">0 items</p>
+    </div>
+    <button onclick="closeCart()" style="color:#666; transition: color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#666'">
+      <i class="fa-solid fa-xmark" style="font-size:1.2rem;"></i>
+    </button>
+  </div>
+
+  <div id="cartItems" class="p-6 flex-1">
+    <div id="emptyCart" class="flex flex-col items-center justify-center py-16 text-center">
+      <div style="width:64px; height:64px; border:1px solid #2A2A2A; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <i class="fa-light fa-bag-shopping" style="font-size:1.5rem; color:#444;"></i>
+      </div>
+      <p style="font-size:0.75rem; color:#555; letter-spacing:0.1em; text-transform:uppercase;">Your ritual bag is empty</p>
+      <p style="font-size:0.7rem; color:#444; margin-top:8px;">Begin your skincare journey</p>
+    </div>
+    <div id="cartItemsList" class="flex flex-col gap-4" style="display:none!important;"></div>
+  </div>
+
+  <div id="cartFooter" class="p-6 border-t border-dark-border" style="display:none;">
+    <div class="flex items-center justify-between mb-2">
+      <span style="font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:#888;">Subtotal</span>
+      <span class="font-cormorant gold-text" style="font-size:1.2rem; font-weight:500;" id="cartSubtotal">RM 0.00</span>
+    </div>
+    <p style="font-size:0.65rem; color:#555; margin-bottom:16px; letter-spacing:0.05em;">Complimentary shipping on orders above RM 250</p>
+    <button class="btn-gold w-full py-4 rounded-sm">Proceed to Checkout</button>
+    <button onclick="closeCart()" class="btn-outline-gold w-full py-3 rounded-sm mt-3">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero-bg relative flex items-center" style="min-height:100vh; padding-top:104px;">
+  <div class="absolute inset-0 pointer-events-none">
+    <div style="position:absolute; top:20%; right:5%; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle, rgba(201,169,110,0.06), transparent); filter:blur(40px);"></div>
+    <div style="position:absolute; bottom:10%; left:5%; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(201,169,110,0.04), transparent); filter:blur(30px);"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 w-full">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+      <!-- Hero Copy -->
+      <div class="fade-in-up">
+        <div class="flex items-center mb-6">
+          <span class="hero-line"></span>
+          <span style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:#C9A96E; font-weight:500;">New Ritual Collection 2026</span>
+        </div>
+
+        <h1 class="font-cormorant hero-title" style="font-size:4.5rem; font-weight:300; line-height:1.05; letter-spacing:0.02em; margin-bottom:24px;">
+          Awaken Your<br>
+          <em style="font-style:italic;" class="gold-text">Skin's True</em><br>
+          <span style="font-weight:300;">Luminance</span>
+        </h1>
+
+        <p style="font-size:0.85rem; line-height:1.9; color:#888; max-width:420px; margin-bottom:10px; letter-spacing:0.03em;">
+          Formulated with rare botanicals from the rainforests of Borneo and age-old Peranakan beauty secrets. Every drop is a ritual. Every ritual, a transformation.
+        </p>
+
+        <p class="font-cormorant" style="font-size:1rem; color:#C9A96E; letter-spacing:0.2em; font-style:italic; margin-bottom:32px;">
+          Ritual. Radiance. Results.
+        </p>
+
+        <!-- Countdown -->
+        <div class="flex items-center gap-3 mb-8">
+          <span style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:#666;">Launch Offer Ends:</span>
+          <div class="flex items-center gap-2">
+            <div class="countdown-box">
+              <div class="gold-text font-cormorant" style="font-size:1.2rem; font-weight:500;" id="cd-hours">00</div>
+              <div style="font-size:0.5rem; letter-spacing:0.15em; color:#555; text-transform:uppercase;">hrs</div>
+            </div>
+            <span style="color:#C9A96E; font-size:1rem;">:</span>
+            <div class="countdown-box">
+              <div class="gold-text font-cormorant" style="font-size:1.2rem; font-weight:500;" id="cd-mins">00</div>
+              <div style="font-size:0.5rem; letter-spacing:0.15em; color:#555; text-transform:uppercase;">min</div>
+            </div>
+            <span style="color:#C9A96E; font-size:1rem;">:</span>
+            <div class="countdown-box">
+              <div class="gold-text font-cormorant" style="font-size:1.2rem; font-weight:500;" id="cd-secs">00</div>
+              <div style="font-size:0.5rem; letter-spacing:0.15em; color:#555; text-transform:uppercase;">sec</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 flex-wrap">
+          <button class="btn-gold px-10 py-4 rounded-sm" onclick="scrollToProducts()">
+            Shop The Collection
+          </button>
+          <button class="btn-outline-gold px-8 py-4 rounded-sm" onclick="scrollToSection('about')">
+            <i class="fa-regular fa-play-circle mr-2"></i>Our Story
+          </button>
+        </div>
+
+        <div class="flex items-center gap-8 mt-10">
+          <div>
+            <div class="font-cormorant gold-text" style="font-size:1.5rem; font-weight:400;">98%</div>
+            <div style="font-size:0.6rem; color:#555; letter-spacing:0.1em; text-transform:uppercase;">Natural Origin</div>
+          </div>
+          <div style="width:1px; height:32px; background:#1E1E1E;"></div>
+          <div>
+            <div class="font-cormorant gold-text" style="font-size:1.5rem; font-weight:400;">12K+</div>
+            <div style="font-size:0.6rem; color:#555; letter-spacing:0.1em; text-transform:uppercase;">Rituals Started</div>
+          </div>
+          <div style="width:1px; height:32px; background:#1E1E1E;"></div>
+          <div>
+            <div class="font-cormorant gold-text" style="font-size:1.5rem; font-weight:400;">Zero</div>
+            <div style="font-size:0.6rem; color:#555; letter-spacing:0.1em; text-transform:uppercase;">Harsh Chemicals</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image Stack -->
+      <div class="relative hidden md:block" style="height:580px;">
+        <div style="position:absolute; top:0; right:40px; width:300px; height:380px; border-radius:2px; overflow:hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5);">
+          <img src="https://picsum.photos/seed/botanicals/600/760" alt="Lumaire Hero" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 60%, rgba(10,10,10,0.4));"></div>
+        </div>
+        <div style="position:absolute; bottom:40px; left:0; width:220px; height:280px; border-radius:2px; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.6); border:1px solid #1E1E1E;">
+          <img src="https://picsum.photos/seed/skincare/440/560" alt="Ritual Product" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+        </div>
+        <div style="position:absolute; top:50px; left:180px; background:#111111; border:1px solid #1E1E1E; padding:16px 20px; border-radius:2px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+          <div style="font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:#C9A96E; margin-bottom:4px;">Bestseller</div>
+          <div style="font-size:0.8rem; color:#E8E0D4; font-weight:500;">Radiance Serum</div>
+          <div class="flex items-center gap-1 mt-1">
+            <i class="fa-solid fa-star star-filled" style="font-size:0.6rem;"></i>
+            <i class="fa-solid fa-star star-filled" style="font-size:0.6rem;"></i>
+            <i class="fa-solid fa-star star-filled" style="font-size:0.6rem;"></i>
+            <i class="fa-solid fa-star star-filled" style="font-size:0.6rem;"></i>
+            <i class="fa-solid fa-star star-filled" style="font-size:0.6rem;"></i>
+            <span style="font-size:0.6rem; color:#666; margin-left:4px;">4.9</span>
+          </div>
+        </div>
+        <div style="position:absolute; bottom:100px; right:0; background:rgba(201,169,110,0.1); border:1px solid rgba(201,169,110,0.2); padding:12px 16px; border-radius:50px;">
+          <span style="font-size:0.65rem; color:#C9A96E; letter-spacing:0.1em;"><i class="fa-solid fa-leaf mr-1"></i>100% Organic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT COLLECTIONS TABS + GRID -->
+<section id="products" class="py-24" style="background:#0A0A0A;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section Header -->
+    <div class="text-center mb-12">
+      <span style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:#C9A96E;">Curated For You</span>
+      <h2 class="font-cormorant mt-3" style="font-size:3rem; font-weight:300; color:#E8E0D4; line-height:1.1;">The Lumaire Collection</h2>
+      <div class="divider-gold mx-auto mt-5" style="width:80px;"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex items-center justify-center gap-8 mb-10 border-b border-dark-border pb-0">
+      <button class="tab-btn active pb-4" onclick="switchTab(this, 'all')">All Products</button>
+      <button class="tab-btn pb-4" onclick="switchTab(this, 'serums')">Serums & Oils</button>
+      <button class="tab-btn pb-4" onclick="switchTab(this, 'masks')">Masks & Treatments</button>
+      <button class="tab-btn pb-4" onclick="switchTab(this, 'wellness')">Wellness</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS SECTION -->
+<section id="about" class="py-24" style="background:#0D0D0D;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left Image -->
+      <div class="relative">
+        <div style="border-radius:2px; overflow:hidden; height:520px;">
+          <img src="https://picsum.photos/seed/wellness/800/1040" alt="Lumaire Philosophy" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+          <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(10,10,10,0.3), transparent);"></div>
+        </div>
+        <div style="position:absolute; bottom:-24px; right:-24px; background:#111111; border:1px solid #1E1E1E; padding:24px; width:200px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+          <div class="font-cormorant gold-text" style="font-size:2rem; font-weight:400; line-height:1;">15+</div>
+          <div style="font-size:0.65rem; color:#888; letter-spacing:0.15em; text-transform:uppercase; margin-top:4px;">Years of Botanical Research</div>
+          <div class="divider-gold mt-3" style="width:40px;"></div>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div>
+        <span style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:#C9A96E;">Our Philosophy</span>
+        <h2 class="font-cormorant mt-3 mb-6" style="font-size:2.8rem; font-weight:300; color:#E8E0D4; line-height:1.15;">
+          Where Ancient Wisdom<br>
+          <em style="font-style:italic;" class="gold-text">Meets Modern Science</em>
+        </h2>
+        <p style="font-size:0.85rem; line-height:1.9; color:#888; margin-bottom:24px;">
+          Lumaire was born from a deep reverence for Malaysia's extraordinary biodiversity. We source the rarest botanicals — Tongkat Ali root, Sabah Snake Grass, Roselle extract — and blend them with advanced biotech delivery systems that allow active ingredients to penetrate deeper than ever before.
+        </p>
+        <p style="font-size:0.85rem; line-height:1.9; color:#888; margin-bottom:32px;">
+          Each product undergoes 18 months of in-house formulation trials and independent dermatological testing before it ever reaches your hands. Because your skin deserves nothing less than perfection.
+        </p>
+
+        <!-- Benefits Grid -->
+        <div class="grid grid-cols-2 gap-5">
+          <div class="benefit-card flex items-start gap-4">
+            <div class="benefit-icon flex-shrink-0">
+              <i class="fa-solid fa-leaf" style="color:#C9A96E; font-size:1.1rem;"></i>
+            </div>
+            <div>
+              <h4 style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#E8E0D4; margin-bottom:4px;">100% Organic</h4>
+              <p style="font-size:0.7rem; color:#666; line-height:1.6;">USDA & EU certified organic botanicals</p>
+            </div>
+          </div>
+          <div class="benefit-card flex items-start gap-4">
+            <div class="benefit-icon flex-shrink-0">
+              <i class="fa-solid fa-flask" style="color:#C9A96E; font-size:1.1rem;"></i>
+            </div>
+            <div>
+              <h4 style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#E8E0D4; margin-bottom:4px;">Lab Verified</h4>
+              <p style="font-size:0.7rem; color:#666; line-height:1.6;">Clinically tested, dermatologist approved</p>
+            </div>
+          </div>
+          <div class="benefit-card flex items-start gap-4">
+            <div class="benefit-icon flex-shrink-0">
+              <i class="fa-solid fa-ban" style="color:#C9A96E; font-size:1.1rem;"></i>
+            </div>
+            <div>
+              <h4 style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#E8E0D4; margin-bottom:4px;">Clean Formula</h4>
+              <p style="font-size:0.7rem; color:#666; line-height:1.6;">Free from parabens, SLS & artificial dyes</p>
+            </div>
+          </div>
+          <div class="benefit-card flex items-start gap-4">
+            <div class="benefit-icon flex-shrink-0">
+              <i class="fa-solid fa-recycle" style="color:#C9A96E; font-size:1.1rem;"></i>
+            </div>
+            <div>
+              <h4 style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#E8E0D4; margin-bottom:4px;">Sustainable</h4>
+              <p style="font-size:0.7rem; color:#666; line-height:1.6;">100% recyclable, plastic-neutral packaging</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-24" style="background:#0A0A0A;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:#C9A96E;">Real Transformations</span>
+      <h2 class="font-cormorant mt-3" style="font-size:3rem; font-weight:300; color:#E8E0D4;">Rituals That Speak</h2>
+      <div class="divider-gold mx-auto mt-5" style="width:80px;"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div style="background:#111111; border:1px solid #1E1E1E; padding:32px; border-radius:2px;">
+        <div class="flex mb-4">
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+        </div>
+        <p style="font-size:0.85rem; line-height:1.8; color:#888; font-style:italic; margin-bottom:20px;">"After three weeks of using the Radiance Serum, my skin texture has completely transformed. The hyperpigmentation I've struggled with for years has visibly faded. This is luxury skincare done right."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/seed/woman1/80/80" alt="Reviewer" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid #2A2A2A;" loading="lazy">
+          <div>
+            <div style="font-size:0.75rem; font-weight:600; color:#E8E0D4;">Nurul Atikah R.</div>
+            <div style="font-size:0.65rem; color:#555; letter-spacing:0.08em;">Kuala Lumpur</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#111111; border:1px solid rgba(201,169,110,0.2); padding:32px; border-radius:2px; position:relative;">
+        <div style="position:absolute; top:0; left:24px; right:24px; height:2px; background:linear-gradient(90deg, transparent, #C9A96E, transparent);"></div>
+        <div class="flex mb-4">
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+        </div>
+        <p style="font-size:0.85rem; line-height:1.8; color:#888; font-style:italic; margin-bottom:20px;">"The Borneo Night Elixir is like nothing I've ever used. I wake up with skin that literally glows. My aesthetician asked what treatment I had done — it's just Lumaire. Worth every ringgit."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/seed/woman2/80/80" alt="Reviewer" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid rgba(201,169,110,0.3);" loading="lazy">
+          <div>
+            <div style="font-size:0.75rem; font-weight:600; color:#E8E0D4;">Priya Menon</div>
+            <div style="font-size:0.65rem; color:#C9A96E; letter-spacing:0.08em;">Petaling Jaya</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#111111; border:1px solid #1E1E1E; padding:32px; border-radius:2px;">
+        <div class="flex mb-4">
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+          <i class="fa-solid fa-star star-filled" style="font-size:0.8rem;"></i>
+        </div>
+        <p style="font-size:0.85rem; line-height:1.8; color:#888; font-style:italic; margin-bottom:20px;">"I have sensitive, acne-prone skin and was hesitant to try anything new. The Lumaire Calm & Clarify set has been a revelation. No breakouts, no irritation — just calm, clear, healthy skin."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/seed/woman3/80/80" alt="Reviewer" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid #2A2A2A;" loading="lazy">
+          <div>
+            <div style="font-size:0.75rem; font-weight:600; color:#E8E0D4;">Siti Zulaikha B.</div>
+            <div style="font-size:0.65rem; color:#555; letter-spacing:0.08em;">Johor Bahru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Badges -->
+    <div class="flex items-center justify-center gap-12 mt-16 flex-wrap">
+      <div class="text-center">
+        <img src="https://picsum.photos/seed/certorg/80/40" alt="" style="height:32px; opacity:0.3; filter:grayscale(1);" loading="lazy">
+        <div style="font-size:0.6rem; color:#444; letter-spacing:0.15em; text-transform:uppercase; margin-top:6px;">USDA Organic</div>
+      </div>
+      <div class="text-center">
+        <i class="fa-solid fa-award" style="font-size:1.5rem; color:#333;"></i>
+        <div style="font-size:0.6rem; color:#444; letter-spacing:0.15em; text-transform:uppercase; margin-top:6px;">Derm Approved</div>
+      </div>
+      <div class="text-center">
+        <i class="fa-solid fa-paw" style="font-size:1.5rem; color:#333;"></i>
+        <div style="font-size:0.6rem; color:#444; letter-spacing:0.15em; text-transform:uppercase; margin-top:6px;">Cruelty Free</div>
+      </div>
+      <div class="text-center">
+        <i class="fa-solid fa-recycle" style="font-size:1.5rem; color:#333;"></i>
+        <div style="font-size:0.6rem; color:#444; letter-spacing:0.15em; text-transform:uppercase; margin-top:6px;">Eco Packaged</div>
+      </div>
+      <div class="text-center">
+        <i class="fa-solid fa-mosque" style="font-size:1.5rem; color:#333;"></i>
+        <div style="font-size:0.6rem; color:#444; letter-spacing:0.15em; text-transform:uppercase; margin-top:6px;">JAKIM Halal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter-bg py-24">
+  <div class="max-w-2xl mx-auto px-6 text-center">
+    <span style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:#C9A96E;">Join The Circle</span>
+    <h2 class="font-cormorant mt-3 mb-4" style="font-size:2.8rem; font-weight:300; color:#E8E0D4; line-height:1.2;">
+      Begin Your Ritual Journey
+    </h2>
+    <p style="font-size:0.85rem; line-height:1.8; color:#666; margin-bottom:32px;">
+      Subscribe to receive exclusive early access, personalised skincare rituals, and members-only offers. Plus, enjoy <span style="color:#C9A96E;">15% off</span> your first order.
+    </p>
+
+    <form id="newsletterForm" onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input
+        type="email"
+        id="emailInput"
+        class="input-dark flex-1 px-5 py-4 rounded-sm text-sm"
+        placeholder="Your email address"
+        required
+      >
+      <button type="submit" class="btn-gold px-8 py-4 rounded-sm whitespace-nowrap">
+        Claim 15% Off
+      </button>
+    </form>
+
+    <div id="newsletterSuccess" style="display:none;" class="flex items-center justify-center gap-3 mt-6">
+      <i class="fa-solid fa-circle-check" style="color:#C9A96E; font-size:1.2rem;"></i>
+      <span style="font-size:0.8rem; color:#C9A96E; letter-spacing:0.1em;">Welcome to the Lumaire circle. Check your inbox.</span>
+    </div>
+
+    <p style="font-size:0.65rem; color:#444; margin-top:16px; letter-spacing:0.05em;">
+      By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0A0A0A; border-top:1px solid #1A1A1A;" class="pt-20 pb-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+        <div class="font-cormorant gold-text" style="font-size:1.8rem; font-weight:300; letter-spacing:0.25em; margin-bottom:4px;">LUMAIRE</div>
+        <div style="font-size:0.55rem; letter-spacing:0.4em; color:#444; text-transform:uppercase; margin-bottom:20px;">ORGANIC SKINCARE</div>
+        <p style="font-size:0.75rem; line-height:1.8; color:#555; margin-bottom:20px;">
+          Luxury organic skincare rooted in Malaysian botanical wisdom. For those who treat beauty as a sacred ritual.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="#" style="color:#444; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#444'"><i class="fa-brands fa-instagram" style="font-size:1.1rem;"></i></a>
+          <a href="#" style="color:#444; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#444'"><i class="fa-brands fa-tiktok" style="font-size:1.1rem;"></i></a>
+          <a href="#" style="color:#444; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#444'"><i class="fa-brands fa-facebook" style="font-size:1.1rem;"></i></a>
+          <a href="#" style="color:#444; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#444'"><i class="fa-brands fa-pinterest" style="font-size:1.1rem;"></i></a>
+        </div>
+      </div>
+
+      <!-- Shop -->
+      <div>
+        <h5 style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#E8E0D4; margin-bottom:20px; font-weight:600;">Shop</h5>
+        <ul class="flex flex-col gap-3">
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s; letter-spacing:0.05em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">All Products</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s; letter-spacing:0.05em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Serums & Oils</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s; letter-spacing:0.05em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Masks & Treatments</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s; letter-spacing:0.05em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Wellness Collection</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s; letter-spacing:0.05em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Ritual Sets & Bundles</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s; letter-spacing:0.05em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Gift Cards</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div>
+        <h5 style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#E8E0D4; margin-bottom:20px; font-weight:600;">Help</h5>
+        <ul class="flex flex-col gap-3">
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Skin Quiz</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">How To Use</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Track My Order</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Returns & Exchanges</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">FAQ</a></li>
+          <li><a href="#" style="font-size:0.75rem; color:#555; transition:color 0.2s;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#555'">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h5 style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#E8E0D4; margin-bottom:20px; font-weight:600;">Contact</h5>
+        <ul class="flex flex-col gap-4">
+          <li class="flex items-start gap-3">
+            <i class="fa-regular fa-envelope" style="color:#C9A96E; font-size:0.9rem; margin-top:2px;"></i>
+            <div>
+              <div style="font-size:0.7rem; color:#555;">hello@lumaire.com.my</div>
+              <div style="font-size:0.65rem; color:#444;">We reply within 24 hours</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-brands fa-whatsapp" style="color:#C9A96E; font-size:0.9rem; margin-top:2px;"></i>
+            <div>
+              <div style="font-size:0.7rem; color:#555;">+60 12-888 4521</div>
+              <div style="font-size:0.65rem; color:#444;">Mon–Sat, 9am–6pm</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-regular fa-location-dot" style="color:#C9A96E; font-size:0.9rem; margin-top:2px;"></i>
+            <div>
+              <div style="font-size:0.7rem; color:#555;">Bangsar South, KL</div>
+              <div style="font-size:0.65rem; color:#444;">Malaysia</div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Payment Methods -->
+        <div class="mt-8">
+          <div style="font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:#444; margin-bottom:10px;">We Accept</div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <i class="fa-brands fa-cc-visa" style="color:#444; font-size:1.3rem;"></i>
+            <i class="fa-brands fa-cc-mastercard" style="color:#444; font-size:1.3rem;"></i>
+            <i class="fa-brands fa-cc-paypal" style="color:#444; font-size:1.3rem;"></i>
+            <span style="font-size:0.6rem; color:#444; letter-spacing:0.1em; font-weight:600;">FPX</span>
+            <span style="font-size:0.6rem; color:#444; letter-spacing:0.1em; font-weight:600;">TNG</span>
+            <span style="font-size:0.6rem; color:#444; letter-spacing:0.1em; font-weight:600;">GrabPay</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-gold mb-8"></div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <p style="font-size:0.65rem; color:#444; letter-spacing:0.08em;">© 2026 Lumaire Sdn. Bhd. All rights reserved. Reg. No. 202001234567</p>
+      <div class="flex items-center gap-6">
+        <a href="#" style="font-size:0.65rem; color:#444; transition:color 0.2s; letter-spacing:0.08em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#444'">Privacy Policy</a>
+        <a href="#" style="font-size:0.65rem; color:#444; transition:color 0.2s; letter-spacing:0.08em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#444'">Terms of Service</a>
+        <a href="#" style="font-size:0.65rem; color:#444; transition:color 0.2s; letter-spacing:0.08em;" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#444'">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating CTA -->
+<a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20this%20storefront%20design%20for%20premium%20organic%20skincare%20and%20wellness" target="_blank"
+   style="position:fixed; bottom:28px; right:24px; z-index:999; background:linear-gradient(135deg, #C9A96E, #DFC08A); color:#0A0A0A; padding:14px 22px; border-radius:50px; font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; box-shadow: 0 8px 30px rgba(201,169,110,0.4); transition:all 0.3s ease; display:flex; align-items:center; gap:8px;"
+   onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 12px 40px rgba(201,169,110,0.5)'"
+   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 30px rgba(201,169,110,0.4)'"
+>
+  <i class="fa-brands fa-whatsapp" style="font-size:1rem;"></i>
+  💬 Get This Design
+</a>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================
+// PRODUCT DATA
+// ==========================================
+const products = [
+  {
+    id: 1,
+    name: "Radiance Revival Serum",
+    subtitle: "Brightening & Anti-Ageing",
+    price: 289,
+    originalPrice: 359,
+    category: "serums",
+    tag: "Bestseller",
+    tagColor: "#C9A96E",
+    rating: 4.9,
+    reviews: 342,
+    img: "https://picsum.photos/seed/serum1/400/400",
+    stock: 8,
+    description: "Infused with Tongkat Ali stem cell extract and 20% Vitamin C.",
+    size: "30ml",
+    sizes: ["15ml", "30ml", "50ml"]
+  },
+  {
+    id: 2,
+    name: "Borneo Night Elixir",
+    subtitle: "Deep Repair Overnight Oil",
+    price: 325,
+    originalPrice: null,
+    category: "serums",
+    tag: "New Arrival",
+    tagColor: "#8A7A5A",
+    rating: 4.8,
+    reviews: 189,
+    img: "https://picsum.photos/seed/elixir/400/400",
+    stock: 15,
+    description: "Wild-harvested Borneo forest botanicals in a luxurious dry oil.",
+    size: "30ml",
+    sizes: ["30ml", "60ml"]
+  },
+  {
+    id: 3,
+    name: "Sabah Gold Face Mask",
+    subtitle: "Detox & Renewal Treatment",
+    price: 168,
+    originalPrice: 210,
+    category: "masks",
+    tag: "20% Off",
+    tagColor: "#7A6A4A",
+    rating: 4.7,
+    reviews: 256,
+    img: "https://picsum.photos/seed/mask/400/400",
+    stock: 22,
+    description: "A kaolin-clay ritual mask with 24K gold nano-particles.",
+    size: "60ml",
+    sizes: ["60ml", "120ml"]
+  },
+  {
+    id: 4,
+    name: "Roselle Bloom Essence",
+    subtitle: "Hydrating Antioxidant Toner",
+    price: 145,
+    originalPrice: null,
+    category: "serums",
+    tag: null,
+    tagColor: null,
+    rating: 4.6,
+    reviews: 421,
+    img: "https://picsum.photos/seed/roselle/400/400",
+    stock: 30,
+    description: "Rich in hibiscus AHAs to gently resurface and deeply hydrate.",
+    size: "150ml",
+    sizes: ["150ml", "300ml"]
+  },
+  {
+    id: 5,
+    name: "Tranquil Temple Balm",
+    subtitle: "Aromatherapy Wellness Balm",
+    price: 198,
+    originalPrice: null,
+    category: "wellness",
+    tag: "New Arrival",
+    tagColor: "#8A7A5A",
+    rating: 5.0,
+    reviews: 87,
+    img: "https://picsum.photos/seed/balm/400/400",
+    stock: 12,
+    description: "Sacred Malaysian herbs in a restorative pulse-point balm.",
+    size: "15g",
+    sizes: ["15g", "30g"]
+  },
+  {
+    id: 6,
+    name: "Velvet Renewal Sleeping Mask",
+    subtitle: "Overnight Resurfacing Treatment",
+    price: 242,
+    originalPrice: 289,
+    category: "masks",
+    tag: "Limited",
+    tagColor: "#6A5A3A",
+    rating: 4.8,
+    reviews: 165,
+    img: "https://picsum.photos/seed/sleeping/400/400",
+    stock: 5,
+    description: "Peptide-rich overnight mask with Sea Buckthorn & Snow Mushroom.",
+    size: "50ml",
+    sizes: ["50ml"]
+  }
+];
+
+let cart = [];
+let currentTab = 'all';
+
+// ==========================================
+// RENDER PRODUCTS
+// ==========================================
+function renderProducts(tab) {
+  const grid = document.getElementById('productGrid');
+  const filtered = tab === 'all' ? products : products.filter(p => p.category === tab);
+  grid.innerHTML = '';
+
+  filtered.forEach((product, i) => {
+    const stars = Array.from({length: 5}, (_, j) =>
+      `<i class="fa-solid fa-star ${j < Math.floor(product.rating) ? 'star-filled' : 'star-empty'}" style="font-size:0.65rem;"></i>`
+    ).join('');
+
+    const discount = product.originalPrice
+      ? `<span style="font-size:0.65rem; color:#888; text-decoration:line-through; margin-left:6px;">RM ${product.originalPrice}</span>`
+      : '';
+
+    const tag = product.tag
+      ? `<div class="absolute top-4 left-4 badge px-3 py-1 rounded-sm" style="background:rgba(0,0,0,0.7); color:${product.tagColor}; border:1px solid ${product.tagColor}33;">${product.tag}</div>`
+      : '';
+
+    const stockWarning = product.stock <= 8
+      ? `<div style="font-size:0.62rem; color:#C9A96E; letter-spacing:0.1em; margin-top:4px;"><i class="fa-solid fa-fire-flame-curved" style="font-size:0.6rem;"></i> Only ${product.stock} left</div>`
+      : '';
+
+    const sizeOptions = product.sizes.map(s =>
+      `<option value="${s}" ${s === product.size ? 'selected' : ''}>${s}</option>`
+    ).join('');
+
+    grid.innerHTML += `
+      <div class="card-hover" style="background:#111111; border:1px solid #1E1E1E; border-radius:2px; overflow:hidden; animation: fadeInUp 0.6s ease ${i * 0.08}s both;">
+        <div class="product-image-wrap relative" style="height:280px; background:#0D0D0D;">
+          <img src="${product.img}" alt="${product.name}" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+          ${tag}
+          <button class="wishlist-btn absolute top-4 right-4" onclick="wishlist(${product.id})"
+            style="width:36px; height:36px; background:rgba(0,0,0,0.6); border:1px solid #2A2A2A; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#888; transition:all 0.2s;"
+            onmouseover="this.style.borderColor='#C9A96E'; this.style.color='#C9A96E'"
+            onmouseout="this.style.borderColor='#2A2A2A'; this.style.color='#888'">
+            <i class="fa-regular fa-heart" style="font-size:0.85rem;"></i>
+          </button>
+          <div style="position:absolute; bottom:0; left:0; right:0; height:60px; background:linear-gradient(0deg, rgba(10,10,10,0.6), transparent);"></div>
+        </div>
+        <div class="p-5">
+          <div style="font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:#C9A96E; margin-bottom:4px;">${product.subtitle}</div>
+          <h3 style="font-size:1rem; font-weight:500; color:#E8E0D4; margin-bottom:8px; font-family:'Cormorant Garamond', serif;">${product.name}</h3>
+          <p style="font-size:0.72rem; color:#555; line-height:1.5; margin-bottom:10px;">${product.description}</p>
+
+          <div class="flex items-center gap-2 mb-3">
+            <div class="flex">${stars}</div>
+            <span style="font-size:0.65rem; color:#888;">${product.rating} (${product.reviews})</span>
+          </div>
+
+          <div class="progress-bar mb-3">
+            <div class="progress-fill" style="width:${Math.max(20, 100 - (product.stock * 3))}%;"></div>
+          </div>
+          ${stockWarning}
+
+          <div class="flex items-center justify-between mt-4">
+            <div>
+              <span class="font-cormorant gold-text" style="font-size:1.3rem; font-weight:500;">RM ${product.price}</span>
+              ${discount}
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="changeSize(${product.id}, this.value)"
+                style="background:#0D0D0D; border:1px solid #2A2A2A; color:#888; font-size:0.65rem; padding:6px 8px; border-radius:2px; cursor:pointer; outline:none;">
+                ${sizeOptions}
+              </select>
+            </div>
+          </div>
+
+          <button onclick="addToCart(${product.id})"
+            class="btn-gold w-full py-3 rounded-sm mt-4"
+            id="atcBtn-${product.id}">
+            <i class="fa-regular fa-bag-shopping mr-2" style="font-size:0.8rem;"></i>
+            Add to Ritual Bag
+          </button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// ==========================================
+// TABS
+// ==========================================
+function switchTab(btn, tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTab = tab;
+  renderProducts(tab);
+}
+
+// ==========================================
+// CART LOGIC
+// ==========================================
+function addToCart(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+
+  const existing = cart.find(i => i.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+
+  updateCartUI();
+  showToast(`<i class="fa-solid fa-check" style="color:#C9A96E; margin-right:8px;"></i>${product.name} added to bag`);
+
+  const btn = document.getElementById(`atcBtn-${productId}`);
+  if (btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i>Added!';
+    btn.style.background = 'linear-gradient(135deg, #5A8A5A, #7AAA7A)';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+    }, 1500);
+  }
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(i => i.id !== productId);
+  updateCartUI();
+}
+
+function updateQty(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty = Math.max(0, item.qty + delta);
+  if (item.qty === 0) removeFromCart(productId);
+  else updateCartUI();
+}
+
+function updateCartUI() {
+  const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+  const totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+  document.getElementById('cartCount').textContent = totalQty;
+  document.getElementById('cartItemCountText').textContent = `${totalQty} item${totalQty !== 1 ? 's' : ''}`;
+  document.getElementById('cartSubtotal').textContent = `RM ${totalPrice.toFixed(2)}`;
+
+  const emptyEl = document.getElementById('emptyCart');
+  const listEl = document.getElementById('cartItemsList');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    emptyEl.style.display = 'flex';
+    listEl.style.display = 'none';
+    footerEl.style.display = 'none';
+  } else {
+    emptyEl.style.display = 'none';
+    listEl.style.display = 'flex';
+    listEl.style.setProperty('display', 'flex', 'important');
+    footerEl.style.display = 'block';
+
+    listEl.innerHTML = cart.map(item => `
+      <div style="display:flex; gap:12px; padding-bottom:16px; border-bottom:1px solid #1E1E1E;">
+        <img src="${item.img}" alt="${item.name}" style="width:64px; height:64px; object-fit:cover; border-radius:2px; flex-shrink:0;" loading="lazy">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:0.8rem; color:#E8E0D4; font-weight:500; margin-bottom:2px; font-family:'Cormorant Garamond', serif;">${item.name}</div>
+          <div style="font-size:0.65rem; color:#555; margin-bottom:8px;">${item.size}</div>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
+              <span style="font-size:0.8rem; color:#E8E0D4; min-width:20px; text-align:center;">${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="gold-text font-cormorant" style="font-size:1rem;">RM ${(item.price * item.qty).toFixed(2)}</span>
+              <button onclick="removeFromCart(${item.id})" style="color:#444; background:none; border:none; cursor:pointer; transition:color 0.2s; padding:4px;"
+                onmouseover="this.style.color='#ff6b6b'" onmouseout="this.style.color='#444'">
+                <i class="fa-solid fa-xmark" style="font-size:0.9rem;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ==========================================
+// WISHLIST
+// ==========================================
+function wishlist(productId) {
+  const product = products.find(p => p.id === productId);
+  showToast(`<i class="fa-solid fa-heart" style="color:#C9A96E; margin-right:8px;"></i>${product.name} saved to wishlist`);
+}
+
+// ==========================================
+// TOAST
+// ==========================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ==========================================
+// COUNTDOWN TIMER
+// ==========================================
+function initCountdown() {
+  const end = new Date(Date.now() + 9 * 3600000 + 41 * 60000 + 33000);
+  function tick() {
+    const now = Date.now();
+    const diff = Math.max(0, end - now);
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    if (diff > 0) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+// ==========================================
+// NEWSLETTER
+// ==========================================
+function handleNewsletter(e) {
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value;
+  if (!email) return;
+  document.getElementById('newsletterForm').style.display = 'none';
+  document.getElementById('newsletterSuccess').style.display = 'flex';
+}
+
+// ==========================================
+// MOBILE MENU
+// ==========================================
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('hidden');
+}
+
+// ==========================================
+// SIZE CHANGE
+// ==========================================
+function changeSize(productId, size) {
+  const product = products.find(p => p.id === productId);
+  if (product) product.size = size;
+}
+
+// ==========================================
+// SCROLL HELPERS
+// ==========================================
+function scrollToProducts() {
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ==========================================
+// NAVBAR SCROLL EFFECT
+// ==========================================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.style.borderBottomColor = '#1E1E1E';
+    nav.style.background = 'rgba(8,8,8,0.98)';
+  } else {
+    nav.style.borderBottomColor = '#1A1A1A';
+    nav.style.background = 'rgba(10,10,10,0.95)';
+  }
+});
+
+// ==========================================
+// INIT
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts('all');
+  initCountdown();
+  updateCartUI();
+});
+</script>
+</body>
+</html>

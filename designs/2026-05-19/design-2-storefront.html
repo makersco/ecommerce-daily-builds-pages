@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halewood Press — Letterpress Editions</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --color-bg: #FAF8F4;
+  --color-paper: #F2EEE6;
+  --color-ink: #1A1612;
+  --color-ink-soft: #4A4138;
+  --color-muted: #8A8278;
+  --color-rule: #E8E2D6;
+  --color-accent: #8B5A3C;
+  --color-accent-soft: #C49B82;
+  --color-chip-bg: #F4E8DF;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --size-base: 14px;
+  --size-sm: 12px;
+  --size-md: 18.66px;
+  --size-lg: 24.88px;
+  --size-xl: 33.18px;
+  --size-2xl: 44.24px;
+  --size-3xl: 58.99px;
+  --size-hero: 96px;
+  --radius-chip: 999px;
+  --radius-card: 4px;
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #FAF8F4;
+  color: #1A1612;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.topbar {
+  height: 72px;
+  width: 100%;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FAF8F4;
+  border-bottom: 1px solid #E8E2D6;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: #1A1612;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 40px;
+}
+
+nav a {
+  color: #1A1612;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+nav a:hover {
+  border-bottom: 1px solid #8B5A3C;
+}
+
+nav a.active {
+  border-bottom: 1px solid #8B5A3C;
+  color: #8B5A3C;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.topbar-right i {
+  font-size: 16px;
+  color: #1A1612;
+  cursor: pointer;
+}
+
+.cart-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: #1A1612;
+  padding: 0;
+  transition: transform 180ms cubic-bezier(0.4,0,0.2,1);
+}
+
+.cart-btn:active {
+  transform: scale(0.97);
+}
+
+.cart-chip {
+  background: #8B5A3C;
+  color: #FAF8F4;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  transition: transform 180ms ease;
+}
+
+.cart-chip.chip-pulse {
+  animation: pulse 400ms ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  gap: 64px;
+  padding: 96px 0 120px;
+  align-items: end;
+  min-height: 720px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #8A8278;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 96px;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #1A1612;
+  margin: 0 0 40px;
+  animation: riseIn 800ms ease-out;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero h1 .accent {
+  font-style: italic;
+  color: #8B5A3C;
+}
+
+.hero-body {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4A4138;
+  max-width: 380px;
+  margin-bottom: 48px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-primary {
+  background: #1A1612;
+  color: #FAF8F4;
+  padding: 16px 32px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: transform 180ms cubic-bezier(0.4,0,0.2,1), background 180ms ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #1A1612;
+  padding: 16px 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-bottom: 1px solid #8B5A3C;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: transform 180ms cubic-bezier(0.4,0,0.2,1);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.hero-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  width: 100%;
+}
+
+.hero-image-wrapper {
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(0deg, rgba(139,90,60,0.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(26,22,18,0.025) 0 1px, transparent 1px 4px),
+    #F2EEE6;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(15%) contrast(1.05);
+  display: block;
+}
+
+.floating-chip {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #FAF8F4;
+  color: #8B5A3C;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+.hero-caption {
+  font-size: 12px;
+  color: #8A8278;
+  margin-top: 16px;
+  font-style: italic;
+}
+
+.catalog {
+  margin: 0 -48px;
+  padding: 80px 48px 96px;
+  background: #F2EEE6;
+}
+
+.catalog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.catalog h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #1A1612;
+}
+
+.catalog-link {
+  color: #8B5A3C;
+  border-bottom: 1px solid #8B5A3C;
+  font-size: 13px;
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+
+.catalog-subhead {
+  color: #4A4138;
+  margin-top: 8px;
+  font-size: 14px;
+  margin-bottom: 48px;
+}
+
+.catalog-scroller-wrapper {
+  position: relative;
+}
+
+.catalog-scroller {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  padding: 0 0 24px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.catalog-scroller::-webkit-scrollbar {
+  height: 6px;
+}
+
+.catalog-scroller::-webkit-scrollbar-track {
+  background: #E8E2D6;
+}
+
+.catalog-scroller::-webkit-scrollbar-thumb {
+  background: #8B5A3C;
+  border-radius: 3px;
+}
+
+.edition-card {
+  min-width: 340px;
+  scroll-snap-align: start;
+  background: #FAF8F4;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.4,0,0.2,1), box-shadow 180ms ease;
+  cursor: pointer;
+}
+
+.edition-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(26,22,18,0.08);
+}
+
+.edition-card:active {
+  transform: scale(0.97);
+}
+
+.edition-image {
+  aspect-ratio: 3/4;
+  background: #F4E8DF;
+  position: relative;
+  overflow: hidden;
+}
+
+.edition-card:hover .edition-image {
+  background: #EDE0D3;
+}
+
+.edition-card-content {
+  padding: 20px;
+}
+
+.edition-chip {
+  display: inline-block;
+  background: #F4E8DF;
+  color: #8B5A3C;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.edition-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  color: #1A1612;
+}
+
+.edition-sub {
+  color: #8A8278;
+  font-size: 13px;
+  margin: 0;
+}
+
+.edition-price {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: #1A1612;
+  font-weight: 600;
+}
+
+.grid-2plus1 {
+  padding: 96px 0;
+}
+
+.grid-2plus1 h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: -0.02em;
+  margin: 0 0 48px;
+  color: #1A1612;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 32px;
+}
+
+.product-card {
+  background: #F2EEE6;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 180ms cubic-bezier(0.4,0,0.2,1), box-shadow 180ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(26,22,18,0.08);
+}
+
+.product-card.large {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.product-card.small {
+  grid-column: 2;
+}
+
+.product-image {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #F4E8DF;
+}
+
+.product-card.large .product-image {
+  aspect-ratio: 4/5;
+}
+
+.product-card.small .product-image {
+  aspect-ratio: 4/3;
+}
+
+.product-content {
+  padding: 24px;
+}
+
+.product-card .edition-chip {
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: #1A1612;
+}
+
+.product-card.small h3 {
+  font-size: 20px;
+}
+
+.product-card .edition-sub {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.product-card .edition-price {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.product-card.small .edition-price {
+  font-size: 18px;
+}
+
+.btn-add {
+  background: #1A1612;
+  color: #FAF8F4;
+  padding: 14px 28px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: transform 180ms cubic-bezier(0.4,0,0.2,1), background 180ms ease;
+}
+
+.btn-add:active {
+  transform: scale(0.97);
+}
+
+.quote-band {
+  padding: 120px 0;
+  text-align: center;
+}
+
+.quote-band blockquote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 33px;
+  line-height: 1.3;
+  max-width: 780px;
+  margin: 0 auto;
+  color: #1A1612;
+}
+
+.quote-band cite {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8A8278;
+  margin-top: 32px;
+  display: block;
+  font-style: normal;
+}
+
+footer {
+  padding: 64px 0 48px;
+  border-top: 1px solid #E8E2D6;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-brand .logo {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.footer-tagline {
+  color: #4A4138;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-address {
+  color: #8A8278;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 0 16px;
+  color: #1A1612;
+}
+
+.footer-col a {
+  display: block;
+  color: #4A4138;
+  font-size: 13px;
+  padding: 4px 0;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.footer-col a:hover {
+  color: #8B5A3C;
+}
+
+.footer-bottom {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid #E8E2D6;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #8A8278;
+  grid-column: 1 / -1;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-bottom a {
+  color: #8A8278;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #8B5A3C;
+}
+
+.cart-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,22,18,0.5);
+  display: none;
+  align-items: flex-start;
+  justify-content: flex-end;
+  z-index: 100;
+}
+
+.cart-modal.active {
+  display: flex;
+}
+
+.cart-panel {
+  width: 440px;
+  height: 100vh;
+  background: #FAF8F4;
+  padding: 40px;
+  position: relative;
+  overflow-y: auto;
+}
+
+.cart-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1A1612;
+  padding: 0;
+  line-height: 1;
+}
+
+.cart-panel h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  margin: 0 0 32px;
+  color: #1A1612;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid #E8E2D6;
+}
+
+.cart-item-info h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0 0 4px;
+  color: #1A1612;
+}
+
+.cart-item-info p {
+  font-size: 12px;
+  color: #8A8278;
+  margin: 0;
+}
+
+.cart-item-price {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #1A1612;
+  font-weight: 600;
+}
+
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 24px;
+  font-size: 18px;
+  color: #1A1612;
+}
+
+.cart-subtotal .label {
+  font-weight: 500;
+}
+
+.cart-subtotal .amount {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.btn-checkout {
+  width: 100%;
+  background: #8B5A3C;
+  color: #FAF8F4;
+  padding: 18px;
+  border: none;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 32px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: transform 180ms cubic-bezier(0.4,0,0.2,1), background 180ms ease;
+}
+
+.btn-checkout:active {
+  transform: scale(0.97);
+}
+
+.btn-checkout:hover {
+  background: #7A4D31;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="logo">Halewood Press</a>
+  <nav>
+    <a href="#" class="active">Catalog</a>
+    <a href="#">Editions</a>
+    <a href="#">Journal</a>
+    <a href="#">Studio</a>
+  </nav>
+  <div class="topbar-right">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <i class="fa-regular fa-user"></i>
+    <button class="cart-btn" onclick="openCart()">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span class="cart-chip">3</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">EST. 2014 — LIVERPOOL</div>
+      <h1>Pressed by hand in editions of <span class="accent">forty</span></h1>
+      <p class="hero-body">A working letterpress studio producing limited editions, archival prints, and hand-bound journals on cotton paper from Hahnemühle. Each piece is numbered, signed, and pressed on a 1962 Vandercook Universal.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Shop the Catalog</button>
+        <button class="btn-secondary">Visit the Studio →</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=900" alt="Letterpress workshop">
+        <div class="floating-chip">№ 014 / 040</div>
+      </div>
+      <p class="hero-caption">Folio No. 14 — pressed January 2026</p>
+    </div>
+  </section>
+</main>
+
+<section class="catalog">
+  <div style="max-width: 1440px; margin: 0 auto; padding: 0 48px;">
+    <div class="catalog-header">
+      <div>
+        <h2>Current Editions</h2>
+        <p class="catalog-subhead">Eight numbered series, pressed in batches of forty or fewer.</p>
+      </div>
+      <a href="#" class="catalog-link">View all editions →</a>
+    </div>
+    <div class="catalog-scroller-wrapper">
+      <div class="catalog-scroller">
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 014 / 040</span>
+            <h3>Folio No. 14 — Cartography</h3>
+            <p class="edition-sub">Letterpress, 4 colours</p>
+            <div class="edition-price">RM 480</div>
+          </div>
+        </article>
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 003 / 100</span>
+            <h3>Quarterly Bound Journal</h3>
+            <p class="edition-sub">Hand-stitched, cotton thread</p>
+            <div class="edition-price">RM 220</div>
+          </div>
+        </article>
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 008 / 040</span>
+            <h3>Archive Print Set</h3>
+            <p class="edition-sub">Six prints, 1962–1974</p>
+            <div class="edition-price">RM 640</div>
+          </div>
+        </article>
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 022 / 040</span>
+            <h3>Specimen Broadside</h3>
+            <p class="edition-sub">Wood type, single colour</p>
+            <div class="edition-price">RM 180</div>
+          </div>
+        </article>
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 011 / 060</span>
+            <h3>The Margin Notes</h3>
+            <p class="edition-sub">Pamphlet, 32 pages</p>
+            <div class="edition-price">RM 95</div>
+          </div>
+        </article>
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 017 / 040</span>
+            <h3>Pressed Botanicals</h3>
+            <p class="edition-sub">Two colour, deckle edge</p>
+            <div class="edition-price">RM 320</div>
+          </div>
+        </article>
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 005 / 040</span>
+            <h3>Liverpool Dock Series</h3>
+            <p class="edition-sub">Triptych, archival ink</p>
+            <div class="edition-price">RM 560</div>
+          </div>
+        </article>
+        <article class="edition-card">
+          <div class="edition-image"></div>
+          <div class="edition-card-content">
+            <span class="edition-chip">№ 029 / 200</span>
+            <h3>Almanac MMXXVI</h3>
+            <p class="edition-sub">Hand-bound, 96 pages</p>
+            <div class="edition-price">RM 145</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="grid-2plus1">
+    <h2>From the Studio</h2>
+    <div class="product-grid">
+      <article class="product-card large">
+        <div class="product-image"></div>
+        <div class="product-content">
+          <span class="edition-chip">№ 014 / 040</span>
+          <h3>Folio No. 14 — Cartography</h3>
+          <p class="edition-sub">Letterpress, 4 colours</p>
+          <div class="edition-price">RM 480</div>
+          <button class="btn-add" onclick="addToCart('Folio No. 14 — Cartography')">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card small">
+        <div class="product-image"></div>
+        <div class="product-content">
+          <span class="edition-chip">№ 003 / 100</span>
+          <h3>Quarterly Bound Journal</h3>
+          <p class="edition-sub">Hand-stitched, cotton thread</p>
+          <div class="edition-price">RM 220</div>
+          <button class="btn-add" onclick="addToCart('Quarterly Bound Journal')">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card small">
+        <div class="product-image"></div>
+        <div class="product-content">
+          <span class="edition-chip">№ 008 / 040</span>
+          <h3>Archive Print Set</h3>
+          <p class="edition-sub">Six prints, 1962–1974</p>
+          <div class="edition-price">RM 640</div>
+          <button class="btn-add" onclick="addToCart('Archive Print Set')">Add to cart</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <blockquote>"There is no machine that can replicate the small accidents of ink and paper — the slight kiss, the chase that drifts a hair, the dab of pressure unique to each pull."</blockquote>
+    <cite>— Eleanor Halewood, Founder</cite>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="logo">Halewood Press</a>
+    <p class="footer-tagline">Pressed by hand, since 2014.</p>
+    <p class="footer-address">42 Renshaw Street<br>Liverpool L1 4EN</p>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <a href="#">Catalog</a>
+    <a href="#">Editions</a>
+    <a href="#">Journals</a>
+    <a href="#">Archive</a>
+  </div>
+  <div class="footer-col">
+    <h4>Studio</h4>
+    <a href="#">About</a>
+    <a href="#">Process</a>
+    <a href="#">Visit</a>
+    <a href="#">Press</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <a href="#">Newsletter</a>
+    <a href="#">Instagram</a>
+    <a href="#">Stockists</a>
+    <a href="#">Trade</a>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Halewood Press</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <span>·</span>
+      <a href="#">Terms</a>
+      <span>·</span>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<div id="cart-modal" class="cart-modal">
+  <div class="cart-panel">
+    <button class="cart-close" onclick="closeCart()">×</button>
+    <h2>Your Cart (3)</h2>
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h4>Folio No. 14 — Cartography</h4>
+        <p>№ 014 / 040</p>
+      </div>
+      <div class="cart-item-price">RM 480</div>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h4>Quarterly Bound Journal</h4>
+        <p>№ 003 / 100</p>
+      </div>
+      <div class="cart-item-price">RM 220</div>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h4>Specimen Broadside</h4>
+        <p>№ 022 / 040</p>
+      </div>
+      <div class="cart-item-price">RM 180</div>
+    </div>
+    <div class="cart-subtotal">
+      <div class="label">Subtotal</div>
+      <div class="amount">RM 880</div>
+    </div>
+    <button class="btn-checkout">Checkout →</button>
+  </div>
+</div>
+
+<script>
+function openCart() {
+  document.getElementById('cart-modal').classList.add('active');
+}
+
+function closeCart() {
+  document.getElementById('cart-modal').classList.remove('active');
+}
+
+function addToCart(productName) {
+  const chip = document.querySelector('.cart-chip');
+  const currentCount = parseInt(chip.textContent);
+  chip.textContent = currentCount + 1;
+  chip.classList.add('chip-pulse');
+  setTimeout(() => {
+    chip.classList.remove('chip-pulse');
+  }, 400);
+}
+
+function scrollCatalog(direction) {
+  document.querySelector('.catalog-scroller').scrollBy({
+    left: direction * 380,
+    behavior: 'smooth'
+  });
+}
+
+document.getElementById('cart-modal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeCart();
+  }
+});
+</script>
+
+</body>
+</html>

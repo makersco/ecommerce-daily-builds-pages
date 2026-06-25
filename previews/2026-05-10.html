@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Fee & Profit Calculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            shopee: '#EE4D2D',
+            lazada: '#0F146D',
+            tiktok: '#1a1a1a',
+            emerald: {
+              50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0',
+              300: '#6ee7b7', 400: '#34d399', 500: '#10b981',
+              600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%); }
+    .banner-bg { background: linear-gradient(90deg, #312e81 0%, #4338ca 50%, #6d28d9 100%); }
+    .card { background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; }
+    .input-field { width: 100%; border-radius: 10px; border: 1.5px solid #d1fae5; background: #f0fdf4; padding: 10px 14px; font-size: 14px; color: #1f2937; transition: all 0.2s; outline: none; }
+    .input-field:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.15); background: #fff; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #10b981; padding: 10px 20px; font-size: 14px; font-weight: 600; color: #fff; border: none; cursor: pointer; transition: all 0.15s; box-shadow: 0 2px 8px rgba(16,185,129,0.3); }
+    .btn-primary:hover { background: #059669; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16,185,129,0.4); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #fff; border: 1.5px solid #d1fae5; padding: 10px 20px; font-size: 14px; font-weight: 600; color: #047857; cursor: pointer; transition: all 0.15s; }
+    .btn-secondary:hover { background: #ecfdf5; border-color: #10b981; }
+    .btn-danger { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; background: #fff; border: 1.5px solid #fecaca; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #ef4444; cursor: pointer; transition: all 0.15s; }
+    .btn-danger:hover { background: #fef2f2; }
+    .tab-btn { padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: #6b7280; transition: all 0.15s; }
+    .tab-btn.active { background: #ecfdf5; color: #047857; font-weight: 600; }
+    .tab-btn:hover:not(.active) { background: #f9fafb; color: #374151; }
+    .platform-shopee { border-top: 4px solid #EE4D2D; }
+    .platform-lazada { border-top: 4px solid #0F146D; }
+    .platform-tiktok { border-top: 4px solid #1a1a1a; }
+    .profit-positive { color: #059669; }
+    .profit-negative { color: #dc2626; }
+    .profit-neutral { color: #d97706; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-yellow { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .range-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px; background: #d1fae5; outline: none; }
+    .range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #10b981; cursor: pointer; box-shadow: 0 2px 6px rgba(16,185,129,0.4); }
+    .tooltip { position: relative; }
+    .tooltip:hover .tooltip-text { display: block; }
+    .tooltip-text { display: none; position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); background: #1f2937; color: #fff; font-size: 12px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; z-index: 100; }
+    .tooltip-text::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #1f2937; }
+    .progress-bar { height: 8px; border-radius: 99px; background: #e5e7eb; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+    .shine { position: relative; overflow: hidden; }
+    .shine::after { content: ''; position: absolute; top: -50%; left: -60%; width: 30%; height: 200%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transform: skewX(-20deg); animation: shine 3s infinite; }
+    @keyframes shine { 0%{left:-60%} 100%{left:120%} }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+    .floating-btn { position: fixed; bottom: 28px; right: 28px; z-index: 1000; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; border-radius: 50px; padding: 14px 22px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 20px rgba(16,185,129,0.5); display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+    .floating-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(16,185,129,0.6); }
+    .catalogue-row:hover { background: #f0fdf4; }
+    .snapshot-badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    table { border-collapse: collapse; }
+    th { background: #f0fdf4; }
+    select.input-field { cursor: pointer; }
+    .nav-link { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 500; transition: all 0.15s; cursor: pointer; text-decoration: none; border: none; background: transparent; width: 100%; }
+    .nav-link.active { background: #ecfdf5; color: #047857; font-weight: 600; }
+    .nav-link:not(.active) { color: #6b7280; }
+    .nav-link:hover:not(.active) { background: #f9fafb; color: #374151; }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main-content { margin-left: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<!-- TOP BANNER -->
+<div class="banner-bg text-white text-center py-2.5 px-4 flex items-center justify-center gap-3 sticky top-0 z-50" style="font-size:13px;">
+  <div class="pulse-dot"></div>
+  <span class="font-medium">🚀 Live Preview &nbsp;·&nbsp; Powered by <strong>Makers Co</strong></span>
+  <a href="mailto:soonfookwg96@gmail.com?subject=I want Marketplace Fee %26 Profit Calculator built&body=Hi Makers Co! I'm interested in getting the Marketplace Fee %26 Profit Calculator built for my business." class="ml-2 bg-white text-indigo-700 rounded-lg px-3 py-1 text-xs font-bold hover:bg-indigo-50 transition">Get This Built →</a>
+</div>
+
+<!-- APP SHELL -->
+<div class="flex min-h-screen" style="padding-top:0;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar w-64 bg-white border-r border-gray-100 flex flex-col" style="position:sticky;top:40px;height:calc(100vh - 40px);overflow-y:auto;">
+    <!-- Logo -->
+    <div class="p-6 border-b border-gray-100">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl gradient-bg flex items-center justify-center">
+          <i class="fas fa-calculator text-white text-sm"></i>
+        </div>
+        <div>
+          <div class="font-bold text-gray-900 text-sm leading-tight">FeeCalc Pro</div>
+          <div class="text-xs text-emerald-600 font-medium">Q2 2026 Rates</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="p-4 flex flex-col gap-1 flex-1">
+      <button class="nav-link active" onclick="showTab('calculator')">
+        <i class="fas fa-calculator w-4"></i> Calculator
+      </button>
+      <button class="nav-link" onclick="showTab('comparison')">
+        <i class="fas fa-table-columns w-4"></i> Platform Comparison
+      </button>
+      <button class="nav-link" onclick="showTab('breakeven')">
+        <i class="fas fa-chart-line w-4"></i> Break-Even Tool
+      </button>
+      <button class="nav-link" onclick="showTab('catalogue')">
+        <i class="fas fa-box-archive w-4"></i> Product Catalogue
+        <span class="ml-auto bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-0.5 rounded-full" id="catalogueBadge">4</span>
+      </button>
+      <button class="nav-link" onclick="showTab('fees')">
+        <i class="fas fa-percent w-4"></i> Fee Tables
+      </button>
+
+      <div class="mt-4 pt-4 border-t border-gray-100">
+        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-4">Market</div>
+        <div class="flex gap-2 px-4">
+          <button onclick="setMarket('MY')" id="mktMY" class="flex-1 py-1.5 rounded-lg text-xs font-bold border transition" style="background:#d1fae5;color:#047857;border-color:#6ee7b7;">MY</button>
+          <button onclick="setMarket('VN')" id="mktVN" class="flex-1 py-1.5 rounded-lg text-xs font-bold border border-gray-200 text-gray-500 bg-white transition">VN</button>
+          <button onclick="setMarket('SG')" id="mktSG" class="flex-1 py-1.5 rounded-lg text-xs font-bold border border-gray-200 text-gray-500 bg-white transition">SG</button>
+        </div>
+        <div class="mt-3 px-4">
+          <div class="text-xs text-gray-400 mb-1">Currency</div>
+          <div id="currencyLabel" class="text-sm font-bold text-emerald-700">MYR (RM)</div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Rates badge -->
+    <div class="p-4 m-4 rounded-xl bg-emerald-50 border border-emerald-100">
+      <div class="text-xs font-semibold text-emerald-800 mb-1">📅 Rate Version</div>
+      <div class="text-xs text-emerald-700">Q2 2026 — Updated May 2026</div>
+      <div class="text-xs text-gray-400 mt-1">Shopee, Lazada, TikTok Shop</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 p-6 overflow-auto" style="max-width:1100px;">
+
+    <!-- ==================== CALCULATOR TAB ==================== -->
+    <div id="tab-calculator" class="fade-in">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Profit Calculator</h1>
+        <p class="text-gray-500 text-sm mt-1">Enter your product details to instantly see net profit across all platforms.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- INPUT PANEL -->
+        <div class="lg:col-span-1">
+          <div class="card p-6 mb-4">
+            <div class="flex items-center gap-2 mb-5">
+              <div class="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center">
+                <i class="fas fa-tag text-emerald-600 text-xs"></i>
+              </div>
+              <span class="font-semibold text-gray-800">Product Details</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1.5">Product Name</label>
+                <input type="text" id="productName" class="input-field" value="Premium Wireless Earbuds" placeholder="e.g. Wireless Earbuds" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1.5">Category</label>
+                <select id="productCategory" class="input-field" onchange="calcAll()">
+                  <option value="electronics">Electronics & Gadgets</option>
+                  <option value="fashion">Fashion & Apparel</option>
+                  <option value="beauty">Beauty & Personal Care</option>
+                  <option value="home">Home & Living</option>
+                  <option value="sports">Sports & Outdoor</option>
+                  <option value="food">Food & Beverages</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1.5">
+                  Cost Price <span class="text-gray-400 font-normal">(your cost per unit)</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium" id="currPrefix">RM</span>
+                  <input type="number" id="costPrice" class="input-field" style="padding-left:40px;" value="45.00" step="0.01" oninput="calcAll()" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1.5">
+                  Selling Price <span class="text-gray-400 font-normal">(listed on platform)</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium" id="currPrefix2">RM</span>
+                  <input type="number" id="sellPrice" class="input-field" style="padding-left:40px;" value="129.00" step="0.01" oninput="calcAll()" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1.5">
+                  Shipping Fee <span class="text-gray-400 font-normal">(you absorb)</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium" id="currPrefix3">RM</span>
+                  <input type="number" id="shippingFee" class="input-field" style="padding-left:40px;" value="8.00" step="0.01" oninput="calcAll()" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1.5">
+                  Platform Voucher / Discount <span class="text-gray-400 font-normal">(co-funded %)</span>
+                </label>
+                <div class="flex items-center gap-3">
+                  <input type="range" id="discountPct" class="range-slider flex-1" min="0" max="30" value="5" oninput="document.getElementById('discountVal').textContent=this.value+'%';calcAll()" />
+                  <span id="discountVal" class="text-sm font-bold text-emerald-700 w-10 text-right">5%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex gap-2">
+              <button class="btn-primary flex-1" onclick="calcAll()">
+                <i class="fas fa-bolt"></i> Calculate
+              </button>
+              <button class="btn-secondary" onclick="saveTocatalogue()" title="Save to catalogue">
+                <i class="fas fa-bookmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Quick Stats -->
+          <div class="card p-5">
+            <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Quick Summary</div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Selling Price</span>
+                <span class="font-bold text-gray-900" id="summSell">RM 129.00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Cost Price</span>
+                <span class="font-semibold text-gray-700" id="summCost">RM 45.00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Shipping</span>
+                <span class="font-semibold text-gray-700" id="summShip">RM 8.00</span>
+              </div>
+              <div class="border-t border-gray-100 pt-3 flex justify-between items-center">
+                <span class="text-sm font-semibold text-gray-700">Gross Margin</span>
+                <span class="badge badge-green" id="summGross">59.7%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm font-semibold text-gray-700">Best Platform</span>
+                <span class="badge badge-blue" id="summBest">TikTok Shop</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="lg:col-span-2 space-y-4">
+
+          <!-- Shopee Card -->
+          <div class="card platform-shopee p-6 fade-in" id="shopeeCard">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm" style="background:#EE4D2D;">S</div>
+                <div>
+                  <div class="font-bold text-gray-900">Shopee</div>
+                  <div class="text-xs text-gray-400" id="shopeeRateLabel">Commission 5.4% + Tech Fee 5% + Payment 2%</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold" id="shopeeProfit" style="color:#EE4D2D;">RM 52.28</div>
+                <div class="text-xs text-gray-400">Net Profit / unit</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-3 mb-4">
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Commission</div>
+                <div class="font-bold text-gray-800" id="shopeeComm">RM 6.97</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Tech Fee</div>
+                <div class="font-bold text-gray-800" id="shopeeTech">RM 6.45</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Payment Fee</div>
+                <div class="font-bold text-gray-800" id="shopeePay">RM 2.58</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Net Payout</div>
+                <div class="font-bold text-emerald-600" id="shopeeNet">RM 105.28</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="progress-bar flex-1">
+                <div class="progress-fill" id="shopeeBar" style="width:56%;background:#EE4D2D;"></div>
+              </div>
+              <span class="text-sm font-bold" id="shopeePct" style="color:#EE4D2D;">40.5%</span>
+              <span class="text-xs text-gray-400">margin</span>
+            </div>
+          </div>
+
+          <!-- Lazada Card -->
+          <div class="card platform-lazada p-6 fade-in" id="lazadaCard">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm" style="background:#0F146D;">L</div>
+                <div>
+                  <div class="font-bold text-gray-900">Lazada</div>
+                  <div class="text-xs text-gray-400" id="lazadaRateLabel">Commission 4% + Payment 2% + Admin 0.5%</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold" id="lazadaProfit" style="color:#0F146D;">RM 58.42</div>
+                <div class="text-xs text-gray-400">Net Profit / unit</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-3 mb-4">
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Commission</div>
+                <div class="font-bold text-gray-800" id="lazadaComm">RM 5.16</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Admin Fee</div>
+                <div class="font-bold text-gray-800" id="lazadaAdmin">RM 0.65</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Payment Fee</div>
+                <div class="font-bold text-gray-800" id="lazadaPay">RM 2.58</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Net Payout</div>
+                <div class="font-bold text-emerald-600" id="lazadaNet">RM 111.42</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="progress-bar flex-1">
+                <div class="progress-fill" id="lazadaBar" style="width:62%;background:#0F146D;"></div>
+              </div>
+              <span class="text-sm font-bold" id="lazadaPct" style="color:#0F146D;">45.3%</span>
+              <span class="text-xs text-gray-400">margin</span>
+            </div>
+          </div>
+
+          <!-- TikTok Card -->
+          <div class="card platform-tiktok p-6 fade-in" id="tiktokCard">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm" style="background:#1a1a1a;">T</div>
+                <div>
+                  <div class="font-bold text-gray-900">TikTok Shop</div>
+                  <div class="text-xs text-gray-400" id="tiktokRateLabel">Commission 3% + Payment 1% + Referral 0.5%</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold" id="tiktokProfit" style="color:#059669;">RM 63.81</div>
+                <div class="text-xs text-gray-400">Net Profit / unit</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-3 mb-4">
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Commission</div>
+                <div class="font-bold text-gray-800" id="tiktokComm">RM 3.87</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Referral Fee</div>
+                <div class="font-bold text-gray-800" id="tiktokRef">RM 0.65</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Payment Fee</div>
+                <div class="font-bold text-gray-800" id="tiktokPay">RM 1.29</div>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-gray-400 mb-1">Net Payout</div>
+                <div class="font-bold text-emerald-600" id="tiktokNet">RM 116.81</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="progress-bar flex-1">
+                <div class="progress-fill" id="tiktokBar" style="width:68%;background:#1a1a1a;"></div>
+              </div>
+              <span class="text-sm font-bold" id="tiktokPct">49.5%</span>
+              <span class="text-xs text-gray-400">margin</span>
+            </div>
+          </div>
+
+          <!-- Best Platform Callout -->
+          <div class="card p-5 shine" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #6ee7b7;">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center">
+                <i class="fas fa-trophy text-white text-sm"></i>
+              </div>
+              <div class="flex-1">
+                <div class="font-bold text-emerald-900">Best Platform: <span id="bestPlatformName">TikTok Shop</span></div>
+                <div class="text-sm text-emerald-700" id="bestPlatformDetail">Earns you RM 11.53 more per unit than Shopee — sell 100 units and pocket RM 1,153 extra.</div>
+              </div>
+              <button class="btn-primary text-xs" onclick="showTab('comparison')">
+                <i class="fas fa-table-columns"></i> Compare All
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== COMPARISON TAB ==================== -->
+    <div id="tab-comparison" class="fade-in hidden">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Platform Comparison</h1>
+          <p class="text-gray-500 text-sm mt-1">Side-by-side fee breakdown for your current product.</p>
+        </div>
+        <button class="btn-secondary text-xs" onclick="showTab('calculator')">
+          <i class="fas fa-arrow-left"></i> Back to Calculator
+        </button>
+      </div>
+
+      <div class="card p-0 overflow-hidden mb-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr>
+              <th class="text-left p-4 font-semibold text-gray-600">Fee Component</th>
+              <th class="text-center p-4 font-semibold" style="color:#EE4D2D;background:#fff5f5;">
+                <div class="flex items-center justify-center gap-2">
+                  <div class="w-6 h-6 rounded text-white text-xs flex items-center justify-center font-bold" style="background:#EE4D2D;">S</div>
+                  Shopee
+                </div>
+              </th>
+              <th class="text-center p-4 font-semibold" style="color:#0F146D;background:#f0f0ff;">
+                <div class="flex items-center justify-center gap-2">
+                  <div class="w-6 h-6 rounded text-white text-xs flex items-center justify-center font-bold" style="background:#0F146D;">L</div>
+                  Lazada
+                </div>
+              </th>
+              <th class="text-center p-4 font-semibold text-gray-900 bg-gray-50">
+                <div class="flex items-center justify-center gap-2">
+                  <div class="w-6 h-6 rounded text-white text-xs flex items-center justify-center font-bold" style="background:#1a1a1a;">T</div>
+                  TikTok Shop
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="compTable">
+            <!-- filled by JS -->
+          </tbody>
+          <tfoot>
+            <tr class="border-t-2 border-gray-200 bg-gray-50">
+              <td class="p-4 font-bold text-gray-900">Net Payout</td>
+              <td class="p-4 text-center font-bold text-emerald-700" id="ct_shopeeNet">RM 105.28</td>
+              <td class="p-4 text-center font-bold text-emerald-700" id="ct_lazadaNet">RM 111.42</td>
+              <td class="p-4 text-center font-bold text-emerald-700" id="ct_tiktokNet">RM 116.81</td>
+            </tr>
+            <tr class="bg-emerald-50">
+              <td class="p-4 font-bold text-gray-900">Net Profit</td>
+              <td class="p-4 text-center font-bold text-lg" id="ct_shopeeProfit" style="color:#EE4D2D;">RM 52.28</td>
+              <td class="p-4 text-center font-bold text-lg" id="ct_lazadaProfit" style="color:#0F146D;">RM 58.42</td>
+              <td class="p-4 text-center font-bold text-lg text-emerald-700" id="ct_tiktokProfit">RM 63.81</td>
+            </tr>
+            <tr class="bg-emerald-50 border-t border-emerald-100">
+              <td class="p-4 font-bold text-gray-900">Profit Margin</td>
+              <td class="p-4 text-center" id="ct_shopeePct"><span class="badge badge-yellow">40.5%</span></td>
+              <td class="p-4 text-center" id="ct_lazadaPct"><span class="badge badge-blue">45.3%</span></td>
+              <td class="p-4 text-center" id="ct_tiktokPct"><span class="badge badge-green">49.5%</span></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Visual comparison bars -->
+      <div class="card p-6">
+        <div class="font-semibold text-gray-800 mb-4">Profit Margin Comparison</div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-sm font-semibold" style="color:#EE4D2D;">Shopee</span>
+              <span class="text-sm font-bold" id="vis_shopee">40.5%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="vis_shopeeBar" style="width:40.5%;background:#EE4D2D;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-sm font-semibold" style="color:#0F146D;">Lazada</span>
+              <span class="text-sm font-bold" id="vis_lazada">45.3%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="vis_lazadaBar" style="width:45.3%;background:#0F146D;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-sm font-semibold">TikTok Shop</span>
+              <span class="text-sm font-bold" id="vis_tiktok">49.5%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="vis_tiktokBar" style="width:49.5%;background:#1a1a1a;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 p-4 rounded-xl bg-amber-50 border border-amber-100 text-sm text-amber-800">
+          <i class="fas fa-lightbulb text-amber-500 mr-2"></i>
+          <strong>Insight:</strong> TikTok Shop's lower total fee rate (4.5%) gives the highest margin. Consider running your main inventory there and using Shopee for promotional traffic.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BREAK-EVEN TAB ==================== -->
+    <div id="tab-breakeven" class="fade-in hidden">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Break-Even Calculator</h1>
+        <p class="text-gray-500 text-sm mt-1">Work backwards from your desired margin to find the minimum selling price.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <div class="font-semibold text-gray-800 mb-5">Set Your Target</div>
+          <div class="space-y-5">
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1.5">Cost Price per Unit</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">RM</span>
+                <input type="number" id="be_cost" class="input-field" style="padding-left:40px;" value="45.00" step="0.01" oninput="calcBreakeven()" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1.5">Shipping Fee</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">RM</span>
+                <input type="number" id="be_ship" class="input-field" style="padding-left:40px;" value="8.00" step="0.01" oninput="calcBreakeven()" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1.5">Other Variable Costs (packaging, etc.)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">RM</span>
+                <input type="number" id="be_other" class="input-field" style="padding-left:40px;" value="2.50" step="0.01" oninput="calcBreakeven()" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1.5">
+                Target Net Margin: <span id="be_marginVal" class="text-emerald-600 font-bold">25%</span>
+              </label>
+              <input type="range" id="be_margin" class="range-slider" min="5" max="70" value="25" oninput="document.getElementById('be_marginVal').textContent=this.value+'%';calcBreakeven()" />
+              <div class="flex justify-between text-xs text-gray-400 mt-1">
+                <span>5% (break-even)</span><span>70% (premium)</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1.5">Platform</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="be_shopee" onclick="selectBePlatform('shopee')" class="py-2 rounded-xl text-xs font-bold border-2 text-white transition" style="background:#EE4D2D;border-color:#EE4D2D;">Shopee</button>
+                <button id="be_lazada" onclick="selectBePlatform('lazada')" class="py-2 rounded-xl text-xs font-bold border-2 border-gray-200 text-gray-500 bg-white transition">Lazada</button>
+                <button id="be_tiktok" onclick="selectBePlatform('tiktok')" class="py-2 rounded-xl text-xs font-bold border-2 border-gray-200 text-gray-500 bg-white transition">TikTok</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="card p-6 text-center" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #6ee7b7;">
+            <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-2">Minimum Selling Price</div>
+            <div class="text-5xl font-black text-emerald-800 mb-2" id="be_minPrice">RM 84.60</div>
+            <div class="text-sm text-emerald-700">to achieve <span id="be_marginLabel" class="font-bold">25%</span> margin on <span id="be_platformLabel" class="font-bold">Shopee</span></div>
+          </div>
+
+          <div class="card p-5">
+            <div class="font-semibold text-gray-800 mb-4">Price Scenario Analysis</div>
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-gray-100">
+                  <th class="text-left pb-2 text-xs text-gray-500 font-semibold">Sell Price</th>
+                  <th class="text-right pb-2 text-xs text-gray-500 font-semibold">Net Profit</th>
+                  <th class="text-right pb-2 text-xs text-gray-500 font-semibold">Margin</th>
+                  <th class="text-right pb-2 text-xs text-gray-500 font-semibold"></th>
+                </tr>
+              </thead>
+              <tbody id="be_scenarios">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card p-5">
+            <div class="font-semibold text-gray-800 mb-3">Cross-Platform Minimum Price</div>
+            <div class="space-y-3" id="be_crossPlatform">
+              <!-- filled by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CATALOGUE TAB ==================== -->
+    <div id="tab-catalogue" class="fade-in hidden">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Product Catalogue</h1>
+          <p class="text-gray-500 text-sm mt-1">Track margin erosion over time with profit snapshots.</p>
+        </div>
+        <button class="btn-primary" onclick="showTab('calculator')">
+          <i class="fas fa-plus"></i> Add Product
+        </button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="card p-4">
+          <div class="text-xs text-gray-400 mb-1">Products Tracked</div>
+          <div class="text-2xl font-bold text-gray-900" id="cat_count">4</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-xs text-gray-400 mb-1">Avg Margin (Best)</div>
+          <div class="text-2xl font-bold text-emerald-600" id="cat_avgMargin">44.2%</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-xs text-gray-400 mb-1">Margin Change (30d)</div>
+          <div class="text-2xl font-bold text-red-500">−2.1%</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-xs text-gray-400 mb-1">Snapshots</div>
+          <div class="text-2xl font-bold text-gray-900" id="cat_snapshots">11</div>
+        </div>
+      </div>
+
+      <div class="card p-0 overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr>
+              <th class="text-left p-4 font-semibold text-gray-500 text-xs uppercase">Product</th>
+              <th class="text-right p-4 font-semibold text-gray-500 text-xs uppercase">Cost</th>
+              <th class="text-right p-4 font-semibold text-gray-500 text-xs uppercase">Price</th>
+              <th class="text-center p-4 font-semibold text-gray-500 text-xs uppercase">Best Platform</th>
+              <th class="text-right p-4 font-semibold text-gray-500 text-xs uppercase">Best Profit</th>
+              <th class="text-center p-4 font-semibold text-gray-500 text-xs uppercase">Margin Trend</th>
+              <th class="text-center p-4 font-semibold text-gray-500 text-xs uppercase">Snapshots</th>
+              <th class="p-4"></th>
+            </tr>
+          </thead>
+          <tbody id="catalogueBody">
+            <!-- filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== FEE TABLES TAB ==================== -->
+    <div id="tab-fees" class="fade-in hidden">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Fee Tables — Q2 2026</h1>
+        <p class="text-gray-500 text-sm mt-1">Official platform rates used in all calculations. Updated May 2026.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+
+        <!-- Shopee -->
+        <div class="card platform-shopee p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl text-white text-sm font-bold flex items-center justify-center" style="background:#EE4D2D;">S</div>
+            <div>
+              <div class="font-bold text-gray-900 text-lg">Shopee Malaysia</div>
+              <div class="text-xs text-gray-400">Fee structure Q2 2026</div>
+            </div>
+            <span class="ml-auto badge badge-red">12.4% avg total fee</span>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr>
+                <th class="text-left p-3 font-semibold text-gray-600 bg-red-50 rounded-tl-xl">Category</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-red-50">Commission</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-red-50">Tech Fee</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-red-50">Payment Fee</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-red-50 rounded-tr-xl">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Electronics</td><td class="p-3 text-right">5.40%</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-red-600">12.40%</td></tr>
+              <tr class="border-b border-gray-50 bg-gray-50"><td class="p-3 text-gray-700">Fashion</td><td class="p-3 text-right">7.00%</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-red-600">14.00%</td></tr>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Beauty & Care</td><td class="p-3 text-right">6.50%</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-red-600">13.50%</td></tr>
+              <tr class="border-b border-gray-50 bg-gray-50"><td class="p-3 text-gray-700">Home & Living</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-red-600">12.00%</td></tr>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Sports & Outdoor</td><td class="p-3 text-right">5.40%</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-red-600">12.40%</td></tr>
+              <tr class="bg-gray-50"><td class="p-3 text-gray-700">Food & Beverages</td><td class="p-3 text-right">3.00%</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-red-600">10.00%</td></tr>
+            </tbody>
+          </table>
+          <div class="mt-4 p-3 bg-red-50 rounded-xl text-xs text-red-700">
+            <i class="fas fa-info-circle mr-1"></i> Tech Fee of 5% applies to all categories on Shopee MY as of Q1 2024. Voucher co-funding is additional.
+          </div>
+        </div>
+
+        <!-- Lazada -->
+        <div class="card platform-lazada p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl text-white text-sm font-bold flex items-center justify-center" style="background:#0F146D;">L</div>
+            <div>
+              <div class="font-bold text-gray-900 text-lg">Lazada Malaysia</div>
+              <div class="text-xs text-gray-400">Fee structure Q2 2026</div>
+            </div>
+            <span class="ml-auto badge badge-blue">6.5% avg total fee</span>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr>
+                <th class="text-left p-3 font-semibold text-gray-600 bg-indigo-50 rounded-tl-xl">Category</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-indigo-50">Commission</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-indigo-50">Admin Fee</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-indigo-50">Payment Fee</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-indigo-50 rounded-tr-xl">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Electronics</td><td class="p-3 text-right">4.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-indigo-700">6.50%</td></tr>
+              <tr class="border-b border-gray-50 bg-gray-50"><td class="p-3 text-gray-700">Fashion</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-indigo-700">7.50%</td></tr>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Beauty & Care</td><td class="p-3 text-right">5.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-indigo-700">7.50%</td></tr>
+              <tr class="border-b border-gray-50 bg-gray-50"><td class="p-3 text-gray-700">Home & Living</td><td class="p-3 text-right">3.50%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-indigo-700">6.00%</td></tr>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Sports & Outdoor</td><td class="p-3 text-right">4.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-indigo-700">6.50%</td></tr>
+              <tr class="bg-gray-50"><td class="p-3 text-gray-700">Food & Beverages</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right font-bold text-indigo-700">4.50%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TikTok -->
+        <div class="card platform-tiktok p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl text-white text-sm font-bold flex items-center justify-center" style="background:#1a1a1a;">T</div>
+            <div>
+              <div class="font-bold text-gray-900 text-lg">TikTok Shop Malaysia</div>
+              <div class="text-xs text-gray-400">Fee structure Q2 2026</div>
+            </div>
+            <span class="ml-auto badge badge-green">4.5% avg total fee</span>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr>
+                <th class="text-left p-3 font-semibold text-gray-600 bg-gray-100 rounded-tl-xl">Category</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-gray-100">Commission</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-gray-100">Referral Fee</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-gray-100">Payment Fee</th>
+                <th class="text-right p-3 font-semibold text-gray-600 bg-gray-100 rounded-tr-xl">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Electronics</td><td class="p-3 text-right">3.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">1.00%</td><td class="p-3 text-right font-bold text-emerald-700">4.50%</td></tr>
+              <tr class="border-b border-gray-50 bg-gray-50"><td class="p-3 text-gray-700">Fashion</td><td class="p-3 text-right">4.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">1.00%</td><td class="p-3 text-right font-bold text-emerald-700">5.50%</td></tr>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Beauty & Care</td><td class="p-3 text-right">3.50%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">1.00%</td><td class="p-3 text-right font-bold text-emerald-700">5.00%</td></tr>
+              <tr class="border-b border-gray-50 bg-gray-50"><td class="p-3 text-gray-700">Home & Living</td><td class="p-3 text-right">3.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">1.00%</td><td class="p-3 text-right font-bold text-emerald-700">4.50%</td></tr>
+              <tr class="border-b border-gray-50"><td class="p-3 text-gray-700">Sports & Outdoor</td><td class="p-3 text-right">3.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">1.00%</td><td class="p-3 text-right font-bold text-emerald-700">4.50%</td></tr>
+              <tr class="bg-gray-50"><td class="p-3 text-gray-700">Food & Beverages</td><td class="p-3 text-right">2.00%</td><td class="p-3 text-right">0.50%</td><td class="p-3 text-right">1.00%</td><td class="p-3 text-right font-bold text-emerald-700">3.50%</td></tr>
+            </tbody>
+          </table>
+          <div class="mt-4 p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800">
+            <i class="fas fa-fire mr-1 text-orange-500"></i> TikTok Shop has the lowest fee structure in MY market as of Q2 2026. Rates may increase as platform matures.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FLOATING BUTTON -->
+<button class="floating-btn shine" onclick="window.open('https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20marketplace-fee-profit-calculator','_blank')">
+  <i class="fas fa-star"></i> Build This For Me
+</button>
+
+<script>
+// ─── State ───────────────────────────────────────────────────────
+let currentMarket = 'MY';
+let currentTab = 'calculator';
+let bePlatform = 'shopee';
+let catalogue = [
+  { id: 1, name: 'Premium Wireless Earbuds', cost: 45, price: 129, ship: 8, discount: 5, cat: 'electronics', snapshots: [{date:'2026-03-15',margin:49.5},{date:'2026-04-10',margin:47.2},{date:'2026-05-01',margin:46.1}] },
+  { id: 2, name: 'Organic Rose Face Serum', cost: 18, price: 68, ship: 5, discount: 10, cat: 'beauty', snapshots: [{date:'2026-03-20',margin:41.2},{date:'2026-04-15',margin:39.8},{date:'2026-05-05',margin:38.4}] },
+  { id: 3, name: 'Ergonomic Desk Chair', cost: 210, price: 589, ship: 25, discount: 8, cat: 'home', snapshots: [{date:'2026-03-25',margin:52.3},{date:'2026-04-20',margin:51.9}] },
+  { id: 4, name: 'Trail Running Shoes', cost: 95, price: 245, ship: 10, discount: 5, cat: 'sports', snapshots: [{date:'2026-04-01',margin:44.6},{date:'2026-05-08',margin:43.1},{date:'2026-05-10',margin:41.8}] }
+];
+
+// ─── Fee Tables ───────────────────────────────────────────────────
+const fees = {
+  MY: {
+    shopee: { electronics:{comm:5.4,tech:5.0,pay:2.0}, fashion:{comm:7.0,tech:5.0,pay:2.0}, beauty:{comm:6.5,tech:5.0,pay:2.0}, home:{comm:5.0,tech:5.0,pay:2.0}, sports:{comm:5.4,tech:5.0,pay:2.0}, food:{comm:3.0,tech:5.0,pay:2.0} },
+    lazada: { electronics:{comm:4.0,admin:0.5,pay:2.0}, fashion:{comm:5.0,admin:0.5,pay:2.0}, beauty:{comm:5.0,admin:0.5,pay:2.0}, home:{comm:3.5,admin:0.5,pay:2.0}, sports:{comm:4.0,admin:0.5,pay:2.0}, food:{comm:2.0,admin:0.5,pay:2.0} },
+    tiktok: { electronics:{comm:3.0,ref:0.5,pay:1.0}, fashion:{comm:4.0,ref:0.5,pay:1.0}, beauty:{comm:3.5,ref:0.5,pay:1.0}, home:{comm:3.0,ref:0.5,pay:1.0}, sports:{comm:3.0,ref:0.5,pay:1.0}, food:{comm:2.0,ref:0.5,pay:1.0} }
+  },
+  VN: {
+    shopee: { electronics:{comm:5.0,tech:5.0,pay:2.0}, fashion:{comm:6.5,tech:5.0,pay:2.0}, beauty:{comm:6.0,tech:5.0,pay:2.0}, home:{comm:4.5,tech:5.0,pay:2.0}, sports:{comm:5.0,tech:5.0,pay:2.0}, food:{comm:2.5,tech:5.0,pay:2.0} },
+    lazada: { electronics:{comm:3.5,admin:0.5,pay:2.0}, fashion:{comm:4.5,admin:0.5,pay:2.0}, beauty:{comm:4.5,admin:0.5,pay:2.0}, home:{comm:3.0,admin:0.5,pay:2.0}, sports:{comm:3.5,admin:0.5,pay:2.0}, food:{comm:1.5,admin:0.5,pay:2.0} },
+    tiktok: { electronics:{comm:2.5,ref:0.5,pay:1.0}, fashion:{comm:3.5,ref:0.5,pay:1.0}, beauty:{comm:3.0,ref:0.5,pay:1.0}, home:{comm:2.5,ref:0.5,pay:1.0}, sports:{comm:2.5,ref:0.5,pay:1.0}, food:{comm:1.5,ref:0.5,pay:1.0} }
+  },
+  SG: {
+    shopee: { electronics:{comm:5.8,tech:5.0,pay:2.0}, fashion:{comm:7.5,tech:5.0,pay:2.0}, beauty:{comm:7.0,tech:5.0,pay:2.0}, home:{comm:5.5,tech:5.0,pay:2.0}, sports:{comm:5.8,tech:5.0,pay:2.0}, food:{comm:3.5,tech:5.0,pay:2.0} },
+    lazada: { electronics:{comm:4.5,admin:0.5,pay:2.0}, fashion:{comm:5.5,admin:0.5,pay:2.0}, beauty:{comm:5.5,admin:0.5,pay:2.0}, home:{comm:4.0,admin:0.5,pay:2.0}, sports:{comm:4.5,admin:0.5,pay:2.0}, food:{comm:2.5,admin:0.5,pay:2.0} },
+    tiktok: { electronics:{comm:3.5,ref:0.5,pay:1.0}, fashion:{comm:4.5,ref:0.5,pay:1.0}, beauty:{comm:4.0,ref:0.5,pay:1.0}, home:{comm:3.5,ref:0.5,pay:1.0}, sports:{comm:3.5,ref:0.5,pay:1.0}, food:{comm:2.5,ref:0.5,pay:1.0} }
+  }
+};
+
+const currMap = { MY: 'RM', VN: '₫', SG: 'S$' };
+
+function curr() { return currMap[currentMarket] || 'RM'; }
+function fmt(v) { return curr() + ' ' + Math.abs(v).toFixed(2); }
+function fmtSimple(v) { return curr() + ' ' + v.toFixed(2); }
+
+// ─── Core Calculation ─────────────────────────────────────────────
+function calcPlatform(sellPrice, costPrice, shippingFee, discountPct, cat, platform) {
+  const mkt = fees[currentMarket] || fees.MY;
+  const f = mkt[platform][cat] || mkt[platform]['electronics'];
+  const effectiveSell = sellPrice * (1 - discountPct / 100);
+  let fees_amt = 0, breakdown = {};
+
+  if (platform === 'shopee') {
+    const comm = effectiveSell * f.comm / 100;
+    const tech = effectiveSell * f.tech / 100;
+    const pay = effectiveSell * f.pay / 100;
+    fees_amt = comm + tech + pay;
+    breakdown = { comm, tech, pay, labels: ['Commission', 'Tech Fee', 'Payment Fee'] };
+  } else if (platform === 'lazada') {
+    const comm = effectiveSell * f.comm / 100;
+    const admin = effectiveSell * f.admin / 100;
+    const pay = effectiveSell * f.pay / 100;
+    fees_amt = comm + admin + pay;
+    breakdown = { comm, admin, pay, labels: ['Commission', 'Admin Fee', 'Payment Fee'] };
+  } else {
+    const comm = effectiveSell * f.comm / 100;
+    const ref = effectiveSell * f.ref / 100;
+    const pay = effectiveSell * f.pay / 100;
+    fees_amt = comm + ref + pay;
+    breakdown = { comm, ref, pay, labels: ['Commission', 'Referral Fee', 'Payment Fee'] };
+  }
+
+  const netPayout = effectiveSell - fees_amt;
+  const netProfit = netPayout - costPrice - shippingFee;
+  const margin = (netProfit / sellPrice) * 100;
+  return { netPayout, netProfit, margin, fees_amt, breakdown, effectiveSell, totalFeeRate: (fees_amt / effectiveSell) * 100 };
+}
+
+function calcAll() {
+  const sell = parseFloat(document.getElementById('sellPrice').value) || 0;
+  const cost = parseFloat(document.getElementById('costPrice').value) || 0;
+  const ship = parseFloat(document.getElementById('shippingFee').value) || 0;
+  const disc = parseFloat(document.getElementById('discountPct').value) || 0;
+  const cat = document.getElementById('productCategory').value;
+  const c = curr();
+
+  const shopee = calcPlatform(sell, cost, ship, disc, cat, 'shopee');
+  const lazada = calcPlatform(sell, cost, ship, disc, cat, 'lazada');
+  const tiktok = calcPlatform(sell, cost, ship, disc, cat, 'tiktok');
+
+  // Shopee
+  el('shopeeProfit').textContent = fmtSimple(shopee.netProfit);
+  el('shopeeProfit').className = 'text-2xl font-bold ' + (shopee.netProfit >= 0 ? '' : 'profit-negative');
+  el('shopeeProfit').style.color = shopee.netProfit >= 0 ? '#EE4D2D' : '#dc2626';
+  el('shopeeComm').textContent = fmtSimple(shopee.breakdown.comm);
+  el('shopeeTech').textContent = fmtSimple(shopee.breakdown.tech || 0);
+  el('shopeePay').textContent = fmtSimple(shopee.breakdown.pay);
+  el('shopeeNet').textContent = fmtSimple(shopee.netPayout);
+  el('shopeePct').textContent = shopee.margin.toFixed(1) + '%';
+  el('shopeeBar').style.width = Math.max(0, Math.min(100, shopee.margin)) + '%';
+  el('shopeeRateLabel').textContent = `Commission ${fees[currentMarket].shopee[cat]?.comm||5.4}% + Tech Fee ${fees[currentMarket].shopee[cat]?.tech||5}% + Payment ${fees[currentMarket].shopee[cat]?.pay||2}%`;
+
+  // Lazada
+  el('lazadaProfit').textContent = fmtSimple(lazada.netProfit);
+  el('lazadaProfit').style.color = lazada.netProfit >= 0 ? '#0F146D' : '#dc2626';
+  el('lazadaComm').textContent = fmtSimple(lazada.breakdown.comm);
+  el('lazadaAdmin').textContent = fmtSimple(lazada.breakdown.admin || 0);
+  el('lazadaPay').textContent = fmtSimple(lazada.breakdown.pay);
+  el('lazadaNet').textContent = fmtSimple(lazada.netPayout);
+  el('lazadaPct').textContent = lazada.margin.toFixed(1) + '%';
+  el('lazadaBar').style.width = Math.max(0, Math.min(100, lazada.margin)) + '%';
+  el('lazadaRateLabel').textContent = `Commission ${fees[currentMarket].lazada[cat]?.comm||4}% + Payment ${fees[currentMarket].lazada[cat]?.pay||2}% + Admin 0.5%`;
+
+  // TikTok
+  el('tiktokProfit').textContent = fmtSimple(tiktok.netProfit);
+  el('tiktokProfit').style.color = tiktok.netProfit >= 0 ? '#059669' : '#dc2626';
+  el('tiktokComm').textContent = fmtSimple(tiktok.breakdown.comm);
+  el('tiktokRef').textContent = fmtSimple(tiktok.breakdown.ref || 0);
+  el('tiktokPay').textContent = fmtSimple(tiktok.breakdown.pay);
+  el('tiktokNet').textContent = fmtSimple(tiktok.netPayout);
+  el('tiktokPct').textContent = tiktok.margin.toFixed(1) + '%';
+  el('tiktokBar').style.width = Math.max(0, Math.min(100, tiktok.margin)) + '%';
+  el('tiktokRateLabel').textContent = `Commission ${fees[currentMarket].tiktok[cat]?.comm||3}% + Payment ${fees[currentMarket].tiktok[cat]?.pay||1}% + Referral 0.5%`;
+
+  // Summary
+  el('summSell').textContent = fmtSimple(sell);
+  el('summCost').textContent = fmtSimple(cost);
+  el('summShip').textContent = fmtSimple(ship);
+  const grossMargin = sell > 0 ? ((sell - cost - ship) / sell * 100) : 0;
+  el('summGross').textContent = grossMargin.toFixed(1) + '%';
+
+  const platforms = [
+    { name: 'Shopee', data: shopee },
+    { name: 'Lazada', data: lazada },
+    { name: 'TikTok Shop', data: tiktok }
+  ];
+  const best = platforms.reduce((a, b) => b.data.netProfit > a.data.netProfit ? b : a);
+  const worst = platforms.reduce((a, b) => b.data.netProfit < a.data.netProfit ? b : a);
+  el('summBest').textContent = best.name;
+  el('bestPlatformName').textContent = best.name;
+  const diff = best.data.netProfit - worst.data.netProfit;
+  el('bestPlatformDetail').textContent = `Earns you ${fmtSimple(diff)} more per unit than ${worst.name} — sell 100 units and pocket ${fmtSimple(diff*100)} extra.`;
+
+  // Update comparison tab
+  updateCompTable(sell, cost, ship, disc, cat, shopee, lazada, tiktok);
+  // Update break-even
+  calcBreakeven();
+}
+
+function updateCompTable(sell, cost, ship, disc, cat, shopee, lazada, tiktok) {
+  const rows = [
+    ['Selling Price', fmtSimple(sell), fmtSimple(sell), fmtSimple(sell)],
+    ['Platform Discount Applied', `−${disc}%`, `−${disc}%`, `−${disc}%`],
+    ['Effective Sale Price', fmtSimple(sell*(1-disc/100)), fmtSimple(sell*(1-disc/100)), fmtSimple(sell*(1-disc/100))],
+    ['Commission', fmtSimple(shopee.breakdown.comm), fmtSimple(lazada.breakdown.comm), fmtSimple(tiktok.breakdown.comm)],
+    ['Tech / Admin / Referral Fee', fmtSimple(shopee.breakdown.tech||0), fmtSimple(lazada.breakdown.admin||0), fmtSimple(tiktok.breakdown.ref||0)],
+    ['Payment Fee', fmtSimple(shopee.breakdown.pay), fmtSimple(lazada.breakdown.pay), fmtSimple(tiktok.breakdown.pay)],
+    ['Total Platform Fees', fmtSimple(shopee.fees_amt), fmtSimple(lazada.fees_amt), fmtSimple(tiktok.fees_amt)],
+    ['Cost of Goods', `−${fmtSimple(cost)}`, `−${fmtSimple(cost)}`, `−${fmtSimple(cost)}`],
+    ['Shipping (absorbed)', `−${fmtSimple(ship)}`, `−${fmtSimple(ship)}`, `−${fmtSimple(ship)}`],
+  ];
+  let html = '';
+  rows.forEach((r, i) => {
+    const bg = i % 2 === 1 ? 'background:#fafafa;' : '';
+    html += `<tr style="${bg}" class="border-b border-gray-50">
+      <td class="p-3 text-gray-600 font-medium">${r[0]}</td>
+      <td class="p-3 text-right text-gray-800">${r[1]}</td>
+      <td class="p-3 text-right text-gray-800">${r[2]}</td>
+      <td class="p-3 text-right text-gray-800">${r[3]}</td>
+    </tr>`;
+  });
+  el('compTable').innerHTML = html;
+
+  el('ct_shopeeNet').textContent = fmtSimple(shopee.netPayout);
+  el('ct_lazadaNet').textContent = fmtSimple(lazada.netPayout);
+  el('ct_tiktokNet').textContent = fmtSimple(tiktok.netPayout);
+  el('ct_shopeeProfit').textContent = fmtSimple(shopee.netProfit);
+  el('ct_lazadaProfit').textContent = fmtSimple(lazada.netProfit);
+  el('ct_tiktokProfit').textContent = fmtSimple(tiktok.netProfit);
+
+  const badgeFor = (m) => {
+    if (m >= 40) return `<span class="badge badge-green">${m.toFixed(1)}%</span>`;
+    if (m >= 20) return `<span class="badge badge-yellow">${m.toFixed(1)}%</span>`;
+    return `<span class="badge badge-red">${m.toFixed(1)}%</span>`;
+  };
+  el('ct_shopeePct').innerHTML = badgeFor(shopee.margin);
+  el('ct_lazadaPct').innerHTML = badgeFor(lazada.margin);
+  el('ct_tiktokPct').innerHTML = badgeFor(tiktok.margin);
+
+  el('vis_shopee').textContent = shopee.margin.toFixed(1) + '%';
+  el('vis_lazada').textContent = lazada.margin.toFixed(1) + '%';
+  el('vis_tiktok').textContent = tiktok.margin.toFixed(1) + '%';
+  el('vis_shopeeBar').style.width = Math.max(0, Math.min(100, shopee.margin)) + '%';
+  el('vis_lazadaBar').style.width = Math.max(0, Math.min(100, lazada.margin)) + '%';
+  el('vis_tiktokBar').style.width = Math.max(0, Math.min(100, tiktok.margin)) + '%';
+}
+
+// ─── Break-Even ───────────────────────────────────────────────────
+function selectBePlatform(p) {
+  bePlatform = p;
+  ['shopee','lazada','tiktok'].forEach(x => {
+    const btn = el('be_'+x);
+    if (x === p) {
+      btn.style.background = x === 'shopee' ? '#EE4D2D' : x === 'lazada' ? '#0F146D' : '#1a1a1a';
+      btn.style.borderColor = x === 'shopee' ? '#EE4D2D' : x === 'lazada' ? '#0F146D' : '#1a1a1a';
+      btn.style.color = '#fff';
+    } else {
+      btn.style.background = '#fff';
+      btn.style.borderColor = '#e5e7eb';
+      btn.style.color = '#6b7280';
+    }
+  });
+  calcBreakeven();
+}
+
+function getTotalFeeRate(cat, platform) {
+  const mkt = fees[currentMarket] || fees.MY;
+  const f = mkt[platform][cat] || mkt[platform]['electronics'];
+  if (platform === 'shopee') return (f.comm + f.tech + f.pay) / 100;
+  if (platform === 'lazada') return (f.comm + f.admin + f.pay) / 100;
+  return (f.comm + f.ref + f.pay) / 100;
+}
+
+function calcMinPrice(cost, ship, other, targetMargin, feeRate) {
+  // netPayout = sell * (1 - feeRate)
+  // netProfit = netPayout - cost - ship - other
+  // margin = netProfit / sell
+  // targetMargin = (sell*(1-feeRate) - cost - ship - other) / sell
+  // sell * targetMargin = sell - sell*feeRate - cost - ship - other
+  // sell*(targetMargin - 1 + feeRate) = -(cost + ship + other)
+  // sell = (cost + ship + other) / (1 - feeRate - targetMargin)
+  const denom = 1 - feeRate - (targetMargin / 100);
+  if (denom <= 0) return null;
+  return (cost + ship + other) / denom;
+}
+
+function calcBreakeven() {
+  const cost = parseFloat(el('be_cost').value) || 45;
+  const ship = parseFloat(el('be_ship').value) || 8;
+  const other = parseFloat(el('be_other').value) || 2.5;
+  const margin = parseFloat(el('be_margin').value) || 25;
+  const cat = document.getElementById('productCategory')?.value || 'electronics';
+
+  const feeRate = getTotalFeeRate(cat, bePlatform);
+  const minPrice = calcMinPrice(cost, ship, other, margin, feeRate);
+
+  el('be_minPrice').textContent = minPrice ? fmtSimple(minPrice) : 'N/A';
+  el('be_marginLabel').textContent = margin + '%';
+  el('be_platformLabel').textContent = bePlatform.charAt(0).toUpperCase() + bePlatform.slice(1);
+
+  // Scenarios table
+  const basePrice = minPrice || 100;
+  const steps = [-20, -10, 0, 10, 20, 30, 50];
+  let scenHtml = '';
+  steps.forEach(pct => {
+    const price = basePrice * (1 + pct/100);
+    const fr = getTotalFeeRate(cat, bePlatform);
+    const netP = price * (1 - fr) - cost - ship - other;
+    const mg = (netP / price) * 100;
+    const highlight = pct === 0 ? 'background:#ecfdf5;' : '';
+    const mgClass = mg >= margin ? 'color:#059669;' : mg >= 0 ? 'color:#d97706;' : 'color:#dc2626;';
+    scenHtml += `<tr style="${highlight}" class="border-b border-gray-50">
+      <td class="p-2.5 text-gray-700">${fmtSimple(price)} ${pct === 0 ? '<span class="snapshot-badge bg-emerald-100 text-emerald-700">min</span>' : ''}</td>
+      <td class="p-2.5 text-right font-semibold" style="${mgClass}">${fmtSimple(netP)}</td>
+      <td class="p-2.5 text-right font-bold" style="${mgClass}">${mg.toFixed(1)}%</td>
+      <td class="p-2.5 text-right">${mg >= margin ? '<i class="fas fa-check text-emerald-500 text-xs"></i>' : '<i class="fas fa-xmark text-red-400 text-xs"></i>'}</td>
+    </tr>`;
+  });
+  el('be_scenarios').innerHTML = scenHtml;
+
+  // Cross-platform
+  const platforms = [
+    { key: 'shopee', name: 'Shopee', color: '#EE4D2D' },
+    { key: 'lazada', name: 'Lazada', color: '#0F146D' },
+    { key: 'tiktok', name: 'TikTok Shop', color: '#059669' },
+  ];
+  let cpHtml = '';
+  platforms.forEach(p => {
+    const fr = getTotalFeeRate(cat, p.key);
+    const mp = calcMinPrice(cost, ship, other, margin, fr);
+    const totalFee = (fr * 100).toFixed(1);
+    cpHtml += `<div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+      <div class="w-7 h-7 rounded-lg text-white text-xs font-bold flex items-center justify-center" style="background:${p.color};">${p.name[0]}</div>
+      <div class="flex-1">
+        <div class="text-sm font-semibold text-gray-800">${p.name}</div>
+        <div class="text-xs text-gray-400">Total fee: ${totalFee}%</div>
+      </div>
+      <div class="text-right">
+        <div class="font-bold text-gray-900">${mp ? fmtSimple(mp) : 'N/A'}</div>
+        <div class="text-xs text-gray-400">min price</div>
+      </div>
+    </div>`;
+  });
+  el('be_crossPlatform').innerHTML = cpHtml;
+}
+
+// ─── Catalogue ────────────────────────────────────────────────────
+function renderCatalogue() {
+  const body = el('catalogueBody');
+  let html = '';
+  catalogue.forEach(item => {
+    const cat = item.cat;
+    const platforms = ['shopee','lazada','tiktok'];
+    let bestProfit = -Infinity, bestPlatform = '', bestMargin = 0;
+    platforms.forEach(p => {
+      const r = calcPlatform(item.price, item.cost, item.ship, item.discount, cat, p);
+      if (r.netProfit > bestProfit) { bestProfit = r.netProfit; bestPlatform = p; bestMargin = r.margin; }
+    });
+
+    const snaps = item.snapshots;
+    const latest = snaps[snaps.length-1]?.margin || bestMargin;
+    const prev = snaps.length > 1 ? snaps[snaps.length-2].margin : latest;
+    const trend = latest - prev;
+    const trendIcon = trend > 0 ? '▲' : trend < 0 ? '▼' : '—';
+    const trendColor = trend > 0 ? 'color:#059669;' : trend < 0 ? 'color:#dc2626;' : 'color:#6b7280;';
+    const platformLabel = bestPlatform.charAt(0).toUpperCase() + bestPlatform.slice(1);
+    const platformColor = bestPlatform === 'shopee' ? '#EE4D2D' : bestPlatform === 'lazada' ? '#0F146D' : '#059669';
+
+    html += `<tr class="catalogue-row border-b border-gray-50 transition">
+      <td class="p-4">
+        <div class="font-semibold text-gray-900">${item.name}</div>
+        <div class="text-xs text-gray-400 mt-0.5">${item.cat.charAt(0).toUpperCase()+item.cat.slice(1)} · Saved ${snaps.length > 0 ? snaps[0].date : 'today'}</div>
+      </td>
+      <td class="p-4 text-right text-gray-700 font-medium">${fmtSimple(item.cost)}</td>
+      <td class="p-4 text-right text-gray-700 font-medium">${fmtSimple(item.price)}</td>
+      <td class="p-4 text-center"><span class="font-semibold text-sm" style="color:${platformColor};">${platformLabel}</span></td>
+      <td class="p-4 text-right font-bold text-emerald-700">${fmtSimple(bestProfit)}</td>
+      <td class="p-4 text-center">
+        <span style="${trendColor}" class="font-bold text-sm">${trendIcon} ${Math.abs(trend).toFixed(1)}%</span>
+      </td>
+      <td class="p-4 text-center">
+        <button onclick="showSnapshots(${item.id})" class="snapshot-badge bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">${snaps.length} snaps</button>
+      </td>
+      <td class="p-4">
+        <div class="flex gap-2 justify-end">
+          <button onclick="loadProduct(${item.id})" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold hover:bg-emerald-100 transition">Load</button>
+          <button onclick="deleteProduct(${item.id})" class="btn-danger"><i class="fas fa-trash text-xs"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  });
+  body.innerHTML = html || '<tr><td colspan="8" class="p-8 text-center text-gray-400">No products saved yet. Use the calculator to save products.</td></tr>';
+  el('catalogueBadge').textContent = catalogue.length;
+  el('cat_count').textContent = catalogue.length;
+  el('cat_snapshots').textContent = catalogue.reduce((a,b) => a + b.snapshots.length, 0);
+
+  // Avg margin
+  let margins = [];
+  catalogue.forEach(item => {
+    const r = calcPlatform(item.price, item.cost, item.ship, item.discount, item.cat, 'tiktok');
+    margins.push(r.margin);
+  });
+  const avg = margins.length ? margins.reduce((a,b)=>a+b,0)/margins.length : 0;
+  el('cat_avgMargin').textContent = avg.toFixed(1) + '%';
+}
+
+function saveTocatalogue() {
+  const name = el('productName').value || 'Unnamed Product';
+  const cost = parseFloat(el('costPrice').value) || 0;
+  const price = parseFloat(el('sellPrice').value) || 0;
+  const ship = parseFloat(el('shippingFee').value) || 0;
+  const discount = parseFloat(el('discountPct').value) || 0;
+  const cat = el('productCategory').value;
+
+  const tiktok = calcPlatform(price, cost, ship, discount, cat, 'tiktok');
+  const today = new Date().toISOString().split('T')[0];
+
+  const existing = catalogue.find(p => p.name === name);
+  if (existing) {
+    existing.snapshots.push({ date: today, margin: parseFloat(tiktok.margin.toFixed(1)) });
+    existing.price = price; existing.cost = cost; existing.ship = ship; existing.discount = discount;
+    showToast(`Updated "${name}" with new snapshot!`);
+  } else {
+    const newId = Math.max(0, ...catalogue.map(p => p.id)) + 1;
+    catalogue.push({ id: newId, name, cost, price, ship, discount, cat, snapshots: [{ date: today, margin: parseFloat(tiktok.margin.toFixed(1)) }] });
+    showToast(`Saved "${name}" to catalogue!`);
+  }
+  renderCatalogue();
+}
+
+function loadProduct(id) {
+  const item = catalogue.find(p => p.id === id);
+  if (!item) return;
+  el('productName').value = item.name;
+  el('costPrice').value = item.cost;
+  el('sellPrice').value = item.price;
+  el('shippingFee').value = item.ship;
+  el('discountPct').value = item.discount;
+  el('discountVal').textContent = item.discount + '%';
+  el('productCategory').value = item.cat;
+  showTab('calculator');
+  calcAll();
+  showToast('Product loaded!');
+}
+
+function deleteProduct(id) {
+  catalogue = catalogue.filter(p => p.id !== id);
+  renderCatalogue();
+  showToast('Product removed.');
+}
+
+function showSnapshots(id) {
+  const item = catalogue.find(p => p.id === id);
+  if (!item) return;
+  let msg = `📊 Margin History: ${item.name}\n\n`;
+  item.snapshots.forEach(s => { msg += `${s.date}: ${s.margin.toFixed(1)}%\n`; });
+  if (item.snapshots.length > 1) {
+    const first = item.snapshots[0].margin;
+    const last = item.snapshots[item.snapshots.length-1].margin;
+    msg += `\nChange: ${(last-first).toFixed(1)}% since first snapshot`;
+  }
+  showToast(msg, 4000);
+}
+
+// ─── Market ───────────────────────────────────────────────────────
+function setMarket(mkt) {
+  currentMarket = mkt;
+  ['MY','VN','SG'].forEach(m => {
+    const btn = el('mkt'+m);
+    if (m === mkt) {
+      btn.style.background = '#d1fae5'; btn.style.color = '#047857'; btn.style.borderColor = '#6ee7b7';
+    } else {
+      btn.style.background = '#fff'; btn.style.color = '#6b7280'; btn.style.borderColor = '#e5e7eb';
+    }
+  });
+  const currLabels = { MY:'MYR (RM)', VN:'VND (₫)', SG:'SGD (S$)' };
+  el('currencyLabel').textContent = currLabels[mkt];
+  const prefixes = ['currPrefix','currPrefix2','currPrefix3'];
+  prefixes.forEach(id => { el(id).textContent = currMap[mkt] || 'RM'; });
+  calcAll();
+}
+
+// ─── Tab Navigation ───────────────────────────────────────────────
+function showTab(tab) {
+  ['calculator','comparison','breakeven','catalogue','fees'].forEach(t => {
+    const el2 = document.getElementById('tab-'+t);
+    if (el2) el2.classList.add('hidden');
+    const btn = document.querySelector(`[onclick="showTab('${t}')"]`);
+    if (btn) { btn.classList.remove('active'); }
+  });
+  document.getElementById('tab-'+tab)?.classList.remove('hidden');
+  document.querySelector(`[onclick="showTab('${tab}')"]`)?.classList.add('active');
+  currentTab = tab;
+  if (tab === 'catalogue') renderCatalogue();
+}
+
+// ─── Toast ────────────────────────────────────────────────────────
+function showToast(msg, duration = 2500) {
+  const existing = document.getElementById('toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id = 'toast';
+  toast.style.cssText = 'position:fixed;bottom:90px;right:28px;background:#1f2937;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;z-index:9999;max-width:320px;line-height:1.5;box-shadow:0 4px 20px rgba(0,0,0,0.3);white-space:pre-line;';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), duration);
+}
+
+function el(id) { return document.getElementById(id); }
+
+// ─── Init ─────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  calcAll();
+  renderCatalogue();
+  calcBreakeven();
+  selectBePlatform('shopee');
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KebabOS — Kebab Shop Management System</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#F97316;--or2:#EA580C;--orl:#FED7AA;
+  --bg:#0f0a06;--s1:#1a1008;--s2:#241810;
+  --bd:rgba(249,115,22,0.2);--tx:#fef3ec;--mu:#a8784a;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hidden}
+.sidebar{width:220px;background:var(--s1);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0}
+.logo{padding:20px 16px;border-bottom:1px solid var(--bd)}
+.logo h2{font-size:15px;font-weight:800;color:var(--or)}
+.logo span{font-size:10px;color:var(--mu);letter-spacing:1px;text-transform:uppercase}
+.nav{flex:1;padding:12px 0}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:var(--mu);cursor:pointer;border-left:3px solid transparent;transition:all .15s;user-select:none}
+.ni:hover{background:rgba(249,115,22,.05);color:var(--tx)}
+.ni.active{background:rgba(249,115,22,.1);color:var(--or);border-left-color:var(--or)}
+.ni-icon{font-size:16px;width:20px;text-align:center}
+.sfooter{padding:16px;border-top:1px solid var(--bd);font-size:11px;color:var(--mu)}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{padding:16px 24px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:var(--s1)}
+.topbar h1{font-size:18px;font-weight:700}
+.topbar-r{display:flex;align-items:center;gap:12px}
+.live-badge{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#4ade80;font-size:10px;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.btn{background:var(--or);color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--or2)}
+.content{flex:1;overflow-y:auto;padding:24px}
+.page{display:none}.page.active{display:block}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.sc{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.sl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--mu)}
+.sv{font-size:28px;font-weight:800;color:var(--or);margin:6px 0}
+.sd{font-size:11px;color:#4ade80}.sd.dn{color:#f87171}
+.g2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:24px}
+.box{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.box h3{font-size:13px;font-weight:700;margin-bottom:14px;color:var(--mu);text-transform:uppercase;letter-spacing:1px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--mu);padding:0 0 10px;border-bottom:1px solid var(--bd)}
+td{padding:10px 0;font-size:12px;border-bottom:1px solid rgba(249,115,22,.07);vertical-align:middle}
+.sb{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.sp{background:rgba(251,191,36,.15);color:#fbbf24}
+.sr{background:rgba(34,197,94,.15);color:#4ade80}
+.sd2{background:rgba(148,163,184,.15);color:#94a3b8}
+.sc2{background:rgba(248,113,113,.15);color:#f87171}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px;padding-top:8px}
+.bw{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.b{width:100%;background:linear-gradient(180deg,var(--or),var(--or2));border-radius:3px 3px 0 0;min-height:4px}
+.bl{font-size:9px;color:var(--mu)}
+.ih{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ih h2{font-size:16px;font-weight:700}
+.srch{background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:7px 12px;color:var(--tx);font-size:12px;outline:none;width:200px}
+.sbb{background:var(--s2);border-radius:3px;height:6px;width:80px;overflow:hidden}
+.sbf{height:100%;background:var(--or);border-radius:3px}
+.sbf.low{background:#f87171}.sbf.ok{background:#4ade80}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.cc{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px;cursor:pointer;transition:border-color .2s}
+.cc:hover{border-color:var(--or)}
+.cc h4{font-size:13px;font-weight:700;margin-bottom:6px}
+.cc p{font-size:11px;color:var(--mu);line-height:1.5}
+.cs{font-size:22px;font-weight:800;color:var(--or);margin-top:10px}
+.cs span{font-size:11px;color:var(--mu);font-weight:400}
+.wab{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.wab h3{font-size:13px;font-weight:700;margin-bottom:12px}
+.wamsg{background:#075e54;border-radius:10px 10px 10px 2px;padding:12px 14px;font-size:12px;color:#fff;line-height:1.6;max-width:320px;margin-bottom:12px}
+.wasend{background:#25D366;color:#fff;border:none;border-radius:6px;padding:8px 20px;font-size:12px;font-weight:700;cursor:pointer}
+.lg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.mc{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.mav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--or2));display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.mn{font-size:13px;font-weight:700}
+.mt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--or);margin-top:2px}
+.pb{background:var(--s2);border-radius:3px;height:5px;margin:8px 0 4px}
+.pbf{height:100%;background:var(--or);border-radius:3px}
+.pl{font-size:10px;color:var(--mu)}
+.rg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rc{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.rc h4{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.rr{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(249,115,22,.07)}
+.rr:last-of-type{border:none}
+.rv{color:var(--or);font-weight:700}
+.eb{background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:6px 14px;font-size:11px;color:var(--mu);cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><h2>🥙 KebabOS</h2><span>Management System</span></div>
+  <nav class="nav">
+    <div class="ni active" onclick="showPage('dashboard')"><span class="ni-icon">📊</span> Dashboard</div>
+    <div class="ni" onclick="showPage('inventory')"><span class="ni-icon">📦</span> Inventory</div>
+    <div class="ni" onclick="showPage('orders')"><span class="ni-icon">🛒</span> Orders</div>
+    <div class="ni" onclick="showPage('marketing')"><span class="ni-icon">📣</span> Marketing</div>
+    <div class="ni" onclick="showPage('loyalty')"><span class="ni-icon">⭐</span> Loyalty</div>
+    <div class="ni" onclick="showPage('reports')"><span class="ni-icon">📈</span> Reports</div>
+  </nav>
+  <div class="sfooter">Kebab 5 Words · v2.4.1<br><span style="color:var(--or)">● Live</span></div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <h1 id="ptitle">Dashboard</h1>
+    <div class="topbar-r">
+      <span class="live-badge">● LIVE</span>
+      <button class="btn" onclick="alert('New order form!')">+ New Order</button>
+    </div>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="sg">
+        <div class="sc"><div class="sl">Today's Revenue</div><div class="sv">RM 2,847</div><div class="sd">↑ 18% vs yesterday</div></div>
+        <div class="sc"><div class="sl">Orders Today</div><div class="sv">134</div><div class="sd">↑ 23 more than avg</div></div>
+        <div class="sc"><div class="sl">Avg Order Value</div><div class="sv">RM 21</div><div class="sd dn">↓ 2% vs last week</div></div>
+        <div class="sc"><div class="sl">Low Stock Items</div><div class="sv">3</div><div class="sd dn">⚠ Needs reorder</div></div>
+      </div>
+      <div class="g2">
+        <div class="box">
+          <h3>Live Orders Queue</h3>
+          <table>
+            <thead><tr><th>#</th><th>Item</th><th>Channel</th><th>Status</th><th>Time</th></tr></thead>
+            <tbody>
+              <tr><td>#1042</td><td>Classic Doner + Fries</td><td>GrabFood</td><td><span class="sb sp">Preparing</span></td><td>2m ago</td></tr>
+              <tr><td>#1041</td><td>Chicken Wrap × 2</td><td>Walk-in</td><td><span class="sb sr">Ready</span></td><td>5m ago</td></tr>
+              <tr><td>#1040</td><td>Lamb Platter</td><td>WhatsApp</td><td><span class="sb sd2">Delivered</span></td><td>12m ago</td></tr>
+              <tr><td>#1039</td><td>Falafel Box</td><td>FoodPanda</td><td><span class="sb sd2">Delivered</span></td><td>18m ago</td></tr>
+              <tr><td>#1038</td><td>Beef Kebab Roll</td><td>Walk-in</td><td><span class="sb sc2">Cancelled</span></td><td>25m ago</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box">
+          <h3>Hourly Sales (Today)</h3>
+          <div class="bar-chart">
+            <div class="bw"><div class="b" style="height:30%"></div><div class="bl">9am</div></div>
+            <div class="bw"><div class="b" style="height:55%"></div><div class="bl">10am</div></div>
+            <div class="bw"><div class="b" style="height:80%"></div><div class="bl">11am</div></div>
+            <div class="bw"><div class="b" style="height:100%"></div><div class="bl">12pm</div></div>
+            <div class="bw"><div class="b" style="height:95%"></div><div class="bl">1pm</div></div>
+            <div class="bw"><div class="b" style="height:70%"></div><div class="bl">2pm</div></div>
+            <div class="bw"><div class="b" style="height:60%"></div><div class="bl">3pm</div></div>
+            <div class="bw"><div class="b" style="height:50%"></div><div class="bl">4pm</div></div>
+            <div class="bw"><div class="b" style="height:75%"></div><div class="bl">5pm</div></div>
+            <div class="bw"><div class="b" style="height:90%"></div><div class="bl">6pm</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="page" id="page-inventory">
+      <div class="ih">
+        <h2>Inventory Tracking</h2>
+        <input class="srch" type="text" placeholder="🔍  Search items..." oninput="filterInv(this.value)">
+      </div>
+      <div class="box">
+        <table id="inv-table">
+          <thead><tr><th>Item</th><th>Category</th><th>Stock</th><th>Level</th><th>Reorder At</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Doner Meat (Lamb)</td><td>Meat</td><td>8.5 kg</td><td><div class="sbb"><div class="sbf low" style="width:20%"></div></div></td><td>10 kg</td><td><button class="btn" style="padding:4px 10px;font-size:11px" onclick="alert('Reorder placed!')">Reorder</button></td></tr>
+            <tr><td>Chicken Breast</td><td>Meat</td><td>22 kg</td><td><div class="sbb"><div class="sbf ok" style="width:75%"></div></div></td><td>8 kg</td><td>—</td></tr>
+            <tr><td>Pita Bread</td><td>Bread</td><td>120 pcs</td><td><div class="sbb"><div class="sbf ok" style="width:60%"></div></div></td><td>50 pcs</td><td>—</td></tr>
+            <tr><td>Garlic Sauce</td><td>Condiment</td><td>3.2 L</td><td><div class="sbb"><div class="sbf low" style="width:15%"></div></div></td><td>5 L</td><td><button class="btn" style="padding:4px 10px;font-size:11px" onclick="alert('Reorder placed!')">Reorder</button></td></tr>
+            <tr><td>Chilli Sauce</td><td>Condiment</td><td>8 L</td><td><div class="sbb"><div class="sbf ok" style="width:80%"></div></div></td><td>3 L</td><td>—</td></tr>
+            <tr><td>Romaine Lettuce</td><td>Veg</td><td>4 kg</td><td><div class="sbb"><div class="sbf" style="width:40%"></div></div></td><td>2 kg</td><td>—</td></tr>
+            <tr><td>Tomatoes</td><td>Veg</td><td>2.1 kg</td><td><div class="sbb"><div class="sbf low" style="width:12%"></div></div></td><td>3 kg</td><td><button class="btn" style="padding:4px 10px;font-size:11px" onclick="alert('Reorder placed!')">Reorder</button></td></tr>
+            <tr><td>Falafel Mix</td><td>Veg</td><td>15 kg</td><td><div class="sbb"><div class="sbf ok" style="width:90%"></div></div></td><td>5 kg</td><td>—</td></tr>
+            <tr><td>Fries (frozen)</td><td>Sides</td><td>30 kg</td><td><div class="sbb"><div class="sbf ok" style="width:70%"></div></div></td><td>10 kg</td><td>—</td></tr>
+            <tr><td>Drinks (canned)</td><td>Beverage</td><td>48 pcs</td><td><div class="sbb"><div class="sbf" style="width:45%"></div></div></td><td>24 pcs</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="page" id="page-orders">
+      <div class="ih"><h2>All Orders</h2><button class="btn" onclick="alert('Exporting CSV...')">Export CSV</button></div>
+      <div class="box">
+        <table>
+          <thead><tr><th>#</th><th>Customer</th><th>Items</th><th>Channel</th><th>Total</th><th>Status</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>#1042</td><td>Ahmad R.</td><td>Classic Doner + Fries</td><td>GrabFood</td><td>RM 23</td><td><span class="sb sp">Preparing</span></td><td>2:34 PM</td></tr>
+            <tr><td>#1041</td><td>Walk-in</td><td>Chicken Wrap × 2</td><td>In-store</td><td>RM 34</td><td><span class="sb sr">Ready</span></td><td>2:29 PM</td></tr>
+            <tr><td>#1040</td><td>Siti N.</td><td>Lamb Platter</td><td>WhatsApp</td><td>RM 45</td><td><span class="sb sd2">Delivered</span></td><td>2:18 PM</td></tr>
+            <tr><td>#1039</td><td>David L.</td><td>Falafel Box × 2</td><td>FoodPanda</td><td>RM 38</td><td><span class="sb sd2">Delivered</span></td><td>2:12 PM</td></tr>
+            <tr><td>#1038</td><td>Walk-in</td><td>Beef Kebab Roll</td><td>In-store</td><td>RM 18</td><td><span class="sb sc2">Cancelled</span></td><td>2:05 PM</td></tr>
+            <tr><td>#1037</td><td>Nurul H.</td><td>Chicken Wrap + Drink</td><td>GrabFood</td><td>RM 26</td><td><span class="sb sd2">Delivered</span></td><td>1:58 PM</td></tr>
+            <tr><td>#1036</td><td>Lee K.</td><td>Doner Plate × 2</td><td>WhatsApp</td><td>RM 54</td><td><span class="sb sd2">Delivered</span></td><td>1:45 PM</td></tr>
+            <tr><td>#1035</td><td>Walk-in</td><td>Falafel Wrap</td><td>In-store</td><td>RM 15</td><td><span class="sb sd2">Delivered</span></td><td>1:40 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MARKETING -->
+    <div class="page" id="page-marketing">
+      <h2 style="margin-bottom:16px">Marketing Automation</h2>
+      <div class="cg">
+        <div class="cc"><h4>🌙 Lunch Rush Blast</h4><p>Auto-sends at 11:30am daily to subscribers within 3km radius.</p><div class="cs">847 <span>recipients</span></div></div>
+        <div class="cc"><h4>🎉 Birthday Treat</h4><p>Free side on birthday month. Sent automatically from member data.</p><div class="cs">23 <span>this month</span></div></div>
+        <div class="cc"><h4>😴 Win-back Campaign</h4><p>Targets customers inactive 14 days with a 15% voucher.</p><div class="cs">62% <span>open rate</span></div></div>
+      </div>
+      <div class="wab">
+        <h3>📱 WhatsApp Message Preview</h3>
+        <div class="wamsg">🥙 <strong>Kebab 5 Words</strong> here!<br><br>It's lunch time! Come grab your favourite doner 😍<br><br>🔥 <strong>Today's Special:</strong> Lamb Doner + Fries + Drink = <strong>RM 25</strong> (save RM 8!)<br><br>👉 Order: wa.me/601XXXXXXXX<br>⏰ Ready in 10 mins. Takeaway &amp; Delivery available.</div>
+        <button class="wasend" onclick="alert('Sending campaign to 847 contacts...')">Send Campaign Now (847 contacts)</button>
+      </div>
+    </div>
+
+    <!-- LOYALTY -->
+    <div class="page" id="page-loyalty">
+      <h2 style="margin-bottom:16px">Loyalty Program</h2>
+      <div class="sg" style="margin-bottom:20px">
+        <div class="sc"><div class="sl">Total Members</div><div class="sv">1,284</div><div class="sd">↑ 34 this week</div></div>
+        <div class="sc"><div class="sl">Points Redeemed</div><div class="sv">8,920</div><div class="sd">↑ 12% this month</div></div>
+        <div class="sc"><div class="sl">Gold Members</div><div class="sv">142</div><div class="sd">↑ 8 new</div></div>
+        <div class="sc"><div class="sl">Avg Visits/Member</div><div class="sv">4.2</div><div class="sd">per month</div></div>
+      </div>
+      <div class="lg">
+        <div class="mc"><div class="mav">👑</div><div class="mn">Ahmad Ridzuan</div><div class="mt">Gold · 24 visits</div><div class="pb"><div class="pbf" style="width:87%"></div></div><div class="pl">870 / 1000 pts → Platinum</div></div>
+        <div class="mc"><div class="mav">⭐</div><div class="mn">Siti Nurhaliza</div><div class="mt">Silver · 11 visits</div><div class="pb"><div class="pbf" style="width:52%"></div></div><div class="pl">520 / 1000 pts → Gold</div></div>
+        <div class="mc"><div class="mav">🌟</div><div class="mn">Lee Kah Meng</div><div class="mt">Silver · 9 visits</div><div class="pb"><div class="pbf" style="width:43%"></div></div><div class="pl">430 / 1000 pts → Gold</div></div>
+        <div class="mc"><div class="mav">🥉</div><div class="mn">Nurul Hidayah</div><div class="mt">Bronze · 4 visits</div><div class="pb"><div class="pbf" style="width:22%"></div></div><div class="pl">220 / 1000 pts → Silver</div></div>
+        <div class="mc"><div class="mav">🆕</div><div class="mn">David Lim</div><div class="mt">New · 2 visits</div><div class="pb"><div class="pbf" style="width:8%"></div></div><div class="pl">80 / 1000 pts → Bronze</div></div>
+        <div class="mc"><div class="mav">🏅</div><div class="mn">Zarina Mohd</div><div class="mt">Gold · 18 visits</div><div class="pb"><div class="pbf" style="width:71%"></div></div><div class="pl">710 / 1000 pts → Platinum</div></div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="page" id="page-reports">
+      <h2 style="margin-bottom:16px">Reports &amp; Analytics</h2>
+      <div class="rg">
+        <div class="rc"><h4>Revenue Summary</h4>
+          <div class="rr"><span>Today</span><span class="rv">RM 2,847</span></div>
+          <div class="rr"><span>This Week</span><span class="rv">RM 18,340</span></div>
+          <div class="rr"><span>This Month</span><span class="rv">RM 71,200</span></div>
+          <div class="rr"><span>Last Month</span><span class="rv">RM 64,800</span></div>
+          <button class="eb" onclick="alert('Generating PDF...')">📥 Export PDF</button>
+        </div>
+        <div class="rc"><h4>Top Selling Items</h4>
+          <div class="rr"><span>Classic Doner</span><span class="rv">342 sold</span></div>
+          <div class="rr"><span>Chicken Wrap</span><span class="rv">289 sold</span></div>
+          <div class="rr"><span>Lamb Platter</span><span class="rv">201 sold</span></div>
+          <div class="rr"><span>Falafel Box</span><span class="rv">156 sold</span></div>
+          <div class="rr"><span>Beef Roll</span><span class="rv">134 sold</span></div>
+          <button class="eb" onclick="alert('Exporting CSV...')">📥 Export CSV</button>
+        </div>
+        <div class="rc"><h4>Sales by Channel</h4>
+          <div class="rr"><span>Walk-in</span><span class="rv">38%</span></div>
+          <div class="rr"><span>GrabFood</span><span class="rv">28%</span></div>
+          <div class="rr"><span>WhatsApp Direct</span><span class="rv">21%</span></div>
+          <div class="rr"><span>FoodPanda</span><span class="rv">13%</span></div>
+          <button class="eb" onclick="alert('Viewing chart...')">📊 View Chart</button>
+        </div>
+        <div class="rc"><h4>Operations</h4>
+          <div class="rr"><span>Avg Prep Time</span><span class="rv">8.2 min</span></div>
+          <div class="rr"><span>Orders/Hour (peak)</span><span class="rv">24</span></div>
+          <div class="rr"><span>Cancellation Rate</span><span class="rv">2.1%</span></div>
+          <div class="rr"><span>Customer Rating</span><span class="rv">4.7 ⭐</span></div>
+          <button class="eb" onclick="alert('Exporting ops report...')">📥 Export</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var PAGES=['dashboard','inventory','orders','marketing','loyalty','reports'];
+var TITLES={dashboard:'Dashboard',inventory:'Inventory Tracking',orders:'Order Management',marketing:'Marketing Automation',loyalty:'Loyalty Program',reports:'Reports & Analytics'};
+function showPage(name){
+  PAGES.forEach(function(p){document.getElementById('page-'+p).classList.remove('active');});
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('ptitle').textContent=TITLES[name]||name;
+  document.querySelectorAll('.ni').forEach(function(el){
+    el.classList.toggle('active', el.getAttribute('onclick')==="showPage('"+name+"')");
+  });
+}
+function filterInv(q){
+  document.querySelectorAll('#inv-table tbody tr').forEach(function(r){
+    r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none';
+  });
+}
+</script>
+</body>
+</html>

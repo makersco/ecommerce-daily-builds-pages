@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veldura – Sustainable Activewear for Women</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#4ade80',
+        'primary-dark': '#22c55e',
+        'primary-light': '#bbf7d0',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  .hero-gradient { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 40%, #f8faff 100%); }
+  .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(74,222,128,0.15); }
+  .btn-primary { background: #4ade80; color: #14532d; font-weight: 600; transition: all 0.2s; }
+  .btn-primary:hover { background: #22c55e; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(74,222,128,0.4); }
+  .nav-link { position: relative; }
+  .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:#4ade80; transition:width 0.3s; }
+  .nav-link:hover::after { width:100%; }
+  .badge-new { background: #4ade80; color: #14532d; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
+  .badge-sale { background: #fef2f2; color: #dc2626; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; border: 1px solid #fecaca; }
+  .size-btn { border: 1.5px solid #e5e7eb; padding: 6px 14px; border-radius: 6px; font-size: 13px; cursor:pointer; transition:all 0.2s; }
+  .size-btn:hover, .size-btn.active { border-color: #4ade80; background: #f0fdf4; color: #15803d; }
+  .color-dot { width:20px; height:20px; border-radius:50%; cursor:pointer; border:2px solid transparent; transition:all 0.2s; }
+  .color-dot.active, .color-dot:hover { border-color: #374151; transform:scale(1.15); }
+  .cart-drawer { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+  .cart-drawer.open { transform: translateX(0); }
+  .overlay { opacity:0; pointer-events:none; transition:opacity 0.3s; }
+  .overlay.show { opacity:1; pointer-events:all; }
+  .tab-btn.active { border-bottom: 2px solid #4ade80; color: #15803d; }
+  .benefit-card { border: 1px solid #f0fdf4; transition: all 0.3s; }
+  .benefit-card:hover { border-color: #4ade80; background: #f0fdf4; }
+  .hero-img-wrap { animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .star-filled { color: #f59e0b; }
+  .newsletter-input:focus { outline: none; border-color: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.15); }
+  .product-img-wrap { overflow:hidden; }
+  .product-img-wrap img { transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .product-img-wrap:hover img { transform: scale(1.07); }
+  .wishlist-btn { transition: all 0.2s; }
+  .wishlist-btn:hover { color: #ef4444; }
+  .wishlist-btn.liked { color: #ef4444; }
+  .toast { transform: translateY(100px); opacity:0; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .toast.show { transform: translateY(0); opacity:1; }
+  .qty-btn { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border:1px solid #e5e7eb; border-radius:6px; cursor:pointer; transition:all 0.2s; font-weight:600; }
+  .qty-btn:hover { background:#f0fdf4; border-color:#4ade80; }
+  @media(max-width:640px) { .hero-text { font-size:2.2rem!important; } }
+</style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+<!-- Sticky Top Banner -->
+<div class="w-full text-center text-white text-xs py-2 px-4 z-50 fixed top-0 left-0" style="background:#14532d; height:36px; display:flex; align-items:center; justify-content:center; gap:8px;">
+  <span>🎨 Design by Makers Co</span>
+  <span class="opacity-40">·</span>
+  <a href="mailto:soonfookwg96@gmail.com" class="underline hover:text-green-300 transition">soonfookwg96@gmail.com</a>
+  <span class="opacity-40">·</span>
+  <a href="https://wa.me/60172996254" target="_blank" class="underline hover:text-green-300 transition">WhatsApp +60172996254</a>
+</div>
+
+<!-- Overlay -->
+<div id="overlay" class="overlay fixed inset-0 bg-black/40 z-40" onclick="closeCart()"></div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-sm bg-white z-50 shadow-2xl flex flex-col">
+  <div class="flex items-center justify-between p-5 border-b border-gray-100">
+    <h2 class="text-lg font-700 font-semibold">Your Cart <span id="cartCountDrawer" class="ml-2 text-sm bg-primary text-green-900 rounded-full px-2 py-0.5">0</span></h2>
+    <button onclick="closeCart()" class="text-gray-400 hover:text-gray-700 text-xl transition"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4">
+    <div id="emptyCart" class="text-center py-16 text-gray-400">
+      <i class="fas fa-shopping-bag text-4xl mb-3 opacity-30"></i>
+      <p class="text-sm">Your cart is empty</p>
+    </div>
+  </div>
+  <div class="p-5 border-t border-gray-100">
+    <div class="flex justify-between mb-1 text-sm text-gray-500">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">RM0.00</span>
+    </div>
+    <div class="flex justify-between mb-4 text-sm text-gray-500">
+      <span>Shipping</span>
+      <span class="text-primary font-semibold">FREE</span>
+    </div>
+    <div class="flex justify-between mb-5 font-bold text-gray-800 text-base">
+      <span>Total</span>
+      <span id="cartTotal">RM0.00</span>
+    </div>
+    <button class="btn-primary w-full py-3 rounded-xl text-sm tracking-wide" onclick="showToast('Proceeding to checkout...')">Checkout Now <i class="fas fa-arrow-right ml-1"></i></button>
+    <button onclick="closeCart()" class="w-full mt-2 py-3 text-sm text-gray-500 hover:text-gray-800 transition">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast fixed bottom-24 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-sm px-5 py-3 rounded-xl z-50 flex items-center gap-2 shadow-lg">
+  <i class="fas fa-check-circle text-primary"></i>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-9 left-0 w-full bg-white/95 backdrop-blur-md z-30 border-b border-gray-100 transition-shadow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#4ade80;">
+        <i class="fas fa-leaf text-green-900 text-sm"></i>
+      </div>
+      <span class="text-xl font-bold tracking-tight text-gray-900">Veldura</span>
+    </a>
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#products" class="nav-link text-sm text-gray-600 hover:text-gray-900 transition">Shop</a>
+      <a href="#benefits" class="nav-link text-sm text-gray-600 hover:text-gray-900 transition">About</a>
+      <a href="#" class="nav-link text-sm text-gray-600 hover:text-gray-900 transition">Sustainability</a>
+      <a href="#" class="nav-link text-sm text-gray-600 hover:text-gray-900 transition">Journal</a>
+    </div>
+    <!-- Actions -->
+    <div class="flex items-center gap-3">
+      <button class="hidden sm:flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition px-3 py-2 rounded-lg hover:bg-gray-50" onclick="showToast('Search coming soon!')">
+        <i class="fas fa-search text-xs"></i>
+      </button>
+      <button class="text-gray-500 hover:text-gray-800 transition px-3 py-2 rounded-lg hover:bg-gray-50" onclick="showToast('Sign in coming soon!')">
+        <i class="fas fa-user text-sm"></i>
+      </button>
+      <button onclick="openCart()" class="relative flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 transition">
+        <i class="fas fa-shopping-bag text-sm text-gray-600"></i>
+        <span id="cartCount" class="absolute -top-1 -right-1 bg-primary text-green-900 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+      </button>
+      <!-- Mobile menu btn -->
+      <button class="md:hidden p-2 rounded-lg hover:bg-gray-50 transition" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars text-gray-600"></i>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-2">
+    <a href="#products" onclick="toggleMobileMenu()" class="block py-2 text-sm text-gray-700 hover:text-green-600 transition">Shop</a>
+    <a href="#benefits" onclick="toggleMobileMenu()" class="block py-2 text-sm text-gray-700 hover:text-green-600 transition">About</a>
+    <a href="#" class="block py-2 text-sm text-gray-700 hover:text-green-600 transition">Sustainability</a>
+    <a href="#" class="block py-2 text-sm text-gray-700 hover:text-green-600 transition">Journal</a>
+  </div>
+</nav>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="w-full text-center text-green-900 text-xs py-2 font-medium" style="margin-top:100px; background:#dcfce7;">
+  🌿 Free shipping on orders above RM150 &nbsp;|&nbsp; ♻️ Made from 100% recycled materials &nbsp;|&nbsp; <span id="countdown" class="font-semibold"></span>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero-gradient pt-8 pb-0 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 items-center min-h-[85vh]">
+    <div class="py-12 md:py-0">
+      <div class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 text-xs font-semibold text-green-700 border border-green-200 mb-6 shadow-sm">
+        <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+        New Collection — Spring/Summer 2026
+      </div>
+      <h1 class="hero-text text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-5" style="line-height:1.1;">
+        Move with<br><span style="color:#4ade80;">purpose.</span><br>Wear with<br>conscience.
+      </h1>
+      <p class="text-gray-500 text-base md:text-lg mb-8 max-w-md leading-relaxed">
+        Activewear crafted from recycled ocean plastics and organic fibres — designed for Malaysian women who move, breathe, and believe in better.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-10">
+        <a href="#products" class="btn-primary px-8 py-3.5 rounded-xl text-sm">
+          Shop the Collection <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+        <button onclick="showToast('Watch video coming soon!')" class="flex items-center gap-2 px-6 py-3.5 rounded-xl border border-gray-200 text-sm text-gray-700 hover:border-green-300 hover:bg-white transition bg-white/70">
+          <div class="w-7 h-7 bg-primary rounded-full flex items-center justify-center">
+            <i class="fas fa-play text-green-900 text-xs ml-0.5"></i>
+          </div>
+          Our Story
+        </button>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex -space-x-2">
+          <img src="https://picsum.photos/seed/woman1/32/32" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+          <img src="https://picsum.photos/seed/woman2/32/32" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+          <img src="https://picsum.photos/seed/woman3/32/32" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+        </div>
+        <div>
+          <div class="flex gap-0.5 mb-0.5">
+            <i class="fas fa-star star-filled text-xs"></i>
+            <i class="fas fa-star star-filled text-xs"></i>
+            <i class="fas fa-star star-filled text-xs"></i>
+            <i class="fas fa-star star-filled text-xs"></i>
+            <i class="fas fa-star star-filled text-xs"></i>
+          </div>
+          <p class="text-xs text-gray-500"><span class="font-semibold text-gray-800">4.9/5</span> from 2,400+ reviews</p>
+        </div>
+        <div class="h-8 w-px bg-gray-200"></div>
+        <div>
+          <p class="text-xs text-gray-500"><span class="font-semibold text-gray-800">12,000+</span> happy customers</p>
+        </div>
+      </div>
+    </div>
+    <div class="relative flex justify-center items-end pb-0">
+      <div class="hero-img-wrap relative">
+        <div class="absolute -top-10 -left-10 w-64 h-64 rounded-full opacity-30" style="background:radial-gradient(circle,#4ade80,transparent 70%);"></div>
+        <img src="https://picsum.photos/seed/activewear/520/640" alt="Veldura Hero" class="relative z-10 rounded-3xl object-cover w-full max-w-sm md:max-w-none shadow-2xl" style="max-height:580px;">
+        <div class="absolute top-8 -right-4 bg-white rounded-2xl shadow-xl p-3 z-20 flex items-center gap-3 min-w-max">
+          <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+            <i class="fas fa-recycle text-green-900"></i>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-gray-800">Carbon Neutral</p>
+            <p class="text-xs text-gray-400">Since 2022</p>
+          </div>
+        </div>
+        <div class="absolute bottom-20 -left-4 bg-white rounded-2xl shadow-xl p-3 z-20 flex items-center gap-3 min-w-max">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#dcfce7;">
+            <i class="fas fa-leaf text-green-600"></i>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-gray-800">100% Recycled</p>
+            <p class="text-xs text-gray-400">Ocean-bound plastics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY TABS SECTION -->
+<section class="py-12 border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex gap-0 border-b border-gray-100 mb-8 overflow-x-auto">
+      <button class="tab-btn active px-5 py-3 text-sm font-medium text-gray-700 whitespace-nowrap transition" onclick="filterProducts('all', this)">All Products</button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-gray-500 whitespace-nowrap hover:text-gray-700 transition" onclick="filterProducts('leggings', this)">Leggings</button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-gray-500 whitespace-nowrap hover:text-gray-700 transition" onclick="filterProducts('tops', this)">Tops & Sports Bras</button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-gray-500 whitespace-nowrap hover:text-gray-700 transition" onclick="filterProducts('sets', this)">Sets</button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-gray-500 whitespace-nowrap hover:text-gray-700 transition" onclick="filterProducts('outerwear', this)">Outerwear</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <p class="text-xs font-semibold text-green-600 tracking-widest uppercase mb-2">Featured Collection</p>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900">Move Better.<br>Live Greener.</h2>
+      </div>
+      <a href="#" class="hidden sm:flex items-center gap-1 text-sm text-gray-500 hover:text-green-600 transition font-medium">
+        View All <i class="fas fa-arrow-right text-xs ml-1"></i>
+      </a>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+
+      <!-- Product 1 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100" data-category="leggings">
+        <div class="relative product-img-wrap aspect-square">
+          <img src="https://picsum.photos/seed/yoga/400/400" alt="Earthflow High-Rise Leggings" class="w-full h-full object-cover">
+          <div class="absolute top-3 left-3 flex gap-1.5">
+            <span class="badge-new">NEW</span>
+          </div>
+          <button class="wishlist-btn absolute top-3 right-3 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm text-gray-400" onclick="toggleWishlist(this)">
+            <i class="fas fa-heart text-xs"></i>
+          </button>
+          <div class="absolute bottom-3 left-3 right-3 opacity-0 hover:opacity-100 transition-opacity">
+            <button class="btn-primary w-full py-2.5 rounded-xl text-xs" onclick="addToCart('Earthflow High-Rise Leggings', 169)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-400 mb-1">Leggings</p>
+          <h3 class="text-sm font-semibold text-gray-900 mb-2">Earthflow High-Rise Leggings</h3>
+          <div class="flex items-center gap-1 mb-3">
+            <div class="color-dot active" style="background:#1f2937;" title="Midnight Black"></div>
+            <div class="color-dot" style="background:#4ade80;" title="Forest Sage"></div>
+            <div class="color-dot" style="background:#93c5fd;" title="Sky Blue"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold text-gray-900">RM 169</span>
+            <div class="flex gap-0.5">
+              <i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i>
+              <span class="text-xs text-gray-400 ml-1">(248)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100" data-category="tops">
+        <div class="relative product-img-wrap aspect-square">
+          <img src="https://picsum.photos/seed/sportsbra/400/400" alt="Solace Racerback Sports Bra" class="w-full h-full object-cover">
+          <div class="absolute top-3 left-3 flex gap-1.5">
+            <span class="badge-sale">-20%</span>
+          </div>
+          <button class="wishlist-btn absolute top-3 right-3 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm text-gray-400" onclick="toggleWishlist(this)">
+            <i class="fas fa-heart text-xs"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-400 mb-1">Sports Bra</p>
+          <h3 class="text-sm font-semibold text-gray-900 mb-2">Solace Racerback Sports Bra</h3>
+          <div class="flex items-center gap-1 mb-3">
+            <div class="color-dot active" style="background:#d1fae5;"></div>
+            <div class="color-dot" style="background:#ffe4e6;"></div>
+            <div class="color-dot" style="background:#f3f4f6;"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-base font-bold text-gray-900">RM 119</span>
+              <span class="text-xs text-gray-400 line-through">RM 149</span>
+            </div>
+            <div class="flex gap-0.5">
+              <i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="far fa-star text-yellow-400 text-xs"></i>
+              <span class="text-xs text-gray-400 ml-1">(182)</span>
+            </div>
+          </div>
+          <button class="btn-primary w-full mt-3 py-2.5 rounded-xl text-xs" onclick="addToCart('Solace Racerback Sports Bra', 119)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100" data-category="sets">
+        <div class="relative product-img-wrap aspect-square">
+          <img src="https://picsum.photos/seed/fitness/400/400" alt="Verdure Matching Set" class="w-full h-full object-cover">
+          <div class="absolute top-3 left-3 flex gap-1.5">
+            <span class="badge-new">BESTSELLER</span>
+          </div>
+          <button class="wishlist-btn absolute top-3 right-3 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm text-gray-400" onclick="toggleWishlist(this)">
+            <i class="fas fa-heart text-xs"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-400 mb-1">Matching Set</p>
+          <h3 class="text-sm font-semibold text-gray-900 mb-2">Verdure 2-Piece Active Set</h3>
+          <div class="flex items-center gap-1 mb-3">
+            <div class="color-dot active" style="background:#4ade80;"></div>
+            <div class="color-dot" style="background:#1f2937;"></div>
+            <div class="color-dot" style="background:#fcd34d;"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold text-gray-900">RM 279</span>
+            <div class="flex gap-0.5">
+              <i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i>
+              <span class="text-xs text-gray-400 ml-1">(509)</span>
+            </div>
+          </div>
+          <button class="btn-primary w-full mt-3 py-2.5 rounded-xl text-xs" onclick="addToCart('Verdure 2-Piece Active Set', 279)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100" data-category="leggings">
+        <div class="relative product-img-wrap aspect-square">
+          <img src="https://picsum.photos/seed/running/400/400" alt="Breezeway 7/8 Tights" class="w-full h-full object-cover">
+          <button class="wishlist-btn absolute top-3 right-3 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm text-gray-400" onclick="toggleWishlist(this)">
+            <i class="fas fa-heart text-xs"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-400 mb-1">Tights</p>
+          <h3 class="text-sm font-semibold text-gray-900 mb-2">Breezeway 7/8 Training Tights</h3>
+          <div class="flex items-center gap-1 mb-3">
+            <div class="color-dot active" style="background:#6366f1;"></div>
+            <div class="color-dot" style="background:#f9a8d4;"></div>
+            <div class="color-dot" style="background:#d1fae5;"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold text-gray-900">RM 149</span>
+            <div class="flex gap-0.5">
+              <i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star-half-alt text-yellow-400 text-xs"></i>
+              <span class="text-xs text-gray-400 ml-1">(317)</span>
+            </div>
+          </div>
+          <button class="btn-primary w-full mt-3 py-2.5 rounded-xl text-xs" onclick="addToCart('Breezeway 7/8 Training Tights', 149)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100" data-category="outerwear">
+        <div class="relative product-img-wrap aspect-square">
+          <img src="https://picsum.photos/seed/jacket/400/400" alt="Canopy Zip-Up Track Jacket" class="w-full h-full object-cover">
+          <div class="absolute top-3 left-3">
+            <span class="badge-sale">LIMITED</span>
+          </div>
+          <button class="wishlist-btn absolute top-3 right-3 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm text-gray-400" onclick="toggleWishlist(this)">
+            <i class="fas fa-heart text-xs"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-400 mb-1">Outerwear</p>
+          <h3 class="text-sm font-semibold text-gray-900 mb-2">Canopy Zip-Up Track Jacket</h3>
+          <div class="flex items-center gap-1 mb-3">
+            <div class="color-dot active" style="background:#d1fae5;"></div>
+            <div class="color-dot" style="background:#1f2937;"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold text-gray-900">RM 229</span>
+            <div class="flex gap-0.5">
+              <i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i>
+              <span class="text-xs text-gray-400 ml-1">(94)</span>
+            </div>
+          </div>
+          <button class="btn-primary w-full mt-3 py-2.5 rounded-xl text-xs" onclick="addToCart('Canopy Zip-Up Track Jacket', 229)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100" data-category="tops">
+        <div class="relative product-img-wrap aspect-square">
+          <img src="https://picsum.photos/seed/tanktop/400/400" alt="Groundwork Crop Tank" class="w-full h-full object-cover">
+          <div class="absolute top-3 left-3">
+            <span class="badge-new">NEW</span>
+          </div>
+          <button class="wishlist-btn absolute top-3 right-3 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm text-gray-400" onclick="toggleWishlist(this)">
+            <i class="fas fa-heart text-xs"></i>
+          </button>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-400 mb-1">Crop Top</p>
+          <h3 class="text-sm font-semibold text-gray-900 mb-2">Groundwork Organic Crop Tank</h3>
+          <div class="flex items-center gap-1 mb-3">
+            <div class="color-dot active" style="background:#fef3c7;"></div>
+            <div class="color-dot" style="background:#d1fae5;"></div>
+            <div class="color-dot" style="background:#fce7f3;"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold text-gray-900">RM 99</span>
+            <div class="flex gap-0.5">
+              <i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star text-yellow-400 text-xs"></i><i class="fas fa-star-half-alt text-yellow-400 text-xs"></i>
+              <span class="text-xs text-gray-400 ml-1">(201)</span>
+            </div>
+          </div>
+          <button class="btn-primary w-full mt-3 py-2.5 rounded-xl text-xs" onclick="addToCart('Groundwork Organic Crop Tank', 99)">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-10 text-center">
+      <button onclick="showToast('Loading more products...')" class="px-10 py-3.5 border border-gray-200 rounded-xl text-sm font-medium text-gray-600 hover:border-green-300 hover:text-green-700 hover:bg-green-50 transition">
+        Load More Products <i class="fas fa-plus ml-1 text-xs"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE GUIDE STRIP -->
+<section class="py-8 bg-gray-50 border-y border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap items-center justify-center gap-6 md:gap-12 text-sm text-gray-600">
+      <div class="flex items-center gap-2"><i class="fas fa-ruler text-primary"></i> Free Size Guide</div>
+      <div class="flex items-center gap-2"><i class="fas fa-undo text-primary"></i> 30-Day Free Returns</div>
+      <div class="flex items-center gap-2"><i class="fas fa-shield-alt text-primary"></i> 2-Year Quality Guarantee</div>
+      <div class="flex items-center gap-2"><i class="fas fa-truck text-primary"></i> Same-Day KL Dispatch</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS SECTION -->
+<section id="benefits" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <p class="text-xs font-semibold text-green-600 tracking-widest uppercase mb-3">Why Veldura</p>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Crafted Different.<br>For Women Who Care.</h2>
+      <p class="text-gray-500 max-w-xl mx-auto text-base">Every stitch tells a story of mindful sourcing, ethical production, and performance that doesn't come at the planet's expense.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="benefit-card rounded-2xl p-6 cursor-pointer">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#f0fdf4;">
+          <i class="fas fa-recycle text-green-600 text-lg"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 mb-2 text-sm">Ocean-Rescued Fabrics</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Each piece uses GRS-certified fabric made from recovered ocean-bound plastic bottles. Wear the change.</p>
+      </div>
+      <div class="benefit-card rounded-2xl p-6 cursor-pointer">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#fefce8;">
+          <i class="fas fa-sun text-yellow-500 text-lg"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 mb-2 text-sm">Tropical Performance</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Engineered for Malaysia's heat — moisture-wicking, breathable, and quick-dry for the hardest workouts.</p>
+      </div>
+      <div class="benefit-card rounded-2xl p-6 cursor-pointer">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#f0f9ff;">
+          <i class="fas fa-hand-holding-heart text-blue-500 text-lg"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 mb-2 text-sm">Ethical Production</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Made in SA8000-certified factories with fair wages, safe conditions, and zero child labour — always.</p>
+      </div>
+      <div class="benefit-card rounded-2xl p-6 cursor-pointer">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#fff1f2;">
+          <i class="fas fa-heart text-red-400 text-lg"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 mb-2 text-sm">Inclusive Sizing</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Available in XS–3XL. Designed to move with every body shape — flattering cuts, zero compromise.</p>
+      </div>
+    </div>
+
+    <!-- Impact Counter -->
+    <div class="mt-16 bg-gray-900 rounded-3xl p-8 md:p-12 text-white">
+      <div class="grid md:grid-cols-4 gap-8 text-center">
+        <div>
+          <p class="text-4xl md:text-5xl font-black text-primary mb-2">48K+</p>
+          <p class="text-sm text-gray-400">Plastic bottles recovered</p>
+        </div>
+        <div>
+          <p class="text-4xl md:text-5xl font-black text-primary mb-2">12T</p>
+          <p class="text-sm text-gray-400">CO₂ offset this year</p>
+        </div>
+        <div>
+          <p class="text-4xl md:text-5xl font-black text-primary mb-2">100%</p>
+          <p class="text-sm text-gray-400">Recycled packaging</p>
+        </div>
+        <div>
+          <p class="text-4xl md:text-5xl font-black text-primary mb-2">1%</p>
+          <p class="text-sm text-gray-400">Revenue to reforestation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <p class="text-xs font-semibold text-green-600 tracking-widest uppercase mb-3">Reviews</p>
+      <h2 class="text-3xl font-black text-gray-900">Real Women. Real Results.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl p-6 border border-gray-100">
+        <div class="flex gap-0.5 mb-3">
+          <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i>
+        </div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">"I wore the Earthflow leggings for my HIIT class and honestly forgot I had them on. No slipping, no see-through issues. Absolutely worth every ringgit."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/seed/malaysian1/40/40" class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <p class="text-sm font-semibold text-gray-800">Nurul Ain B.</p>
+            <p class="text-xs text-gray-400">Petaling Jaya, Selangor</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-gray-100">
+        <div class="flex gap-0.5 mb-3">
+          <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i>
+        </div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">"Finally a local brand that gets it — the fit is incredible, the fabric is so soft, and I love that I'm not harming the earth when I wear them. Bought 3 sets."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/seed/runner/40/40" class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <p class="text-sm font-semibold text-gray-800">Priya K.</p>
+            <p class="text-xs text-gray-400">Bangsar, KL</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-gray-100">
+        <div class="flex gap-0.5 mb-3">
+          <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+        </div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">"The Verdure set is my go-to for yoga. The colour didn't fade after 20 washes and the waistband stays put. Customer service was super responsive too!"</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/seed/yogawoman/40/40" class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <p class="text-sm font-semibold text-gray-800">Li Ying C.</p>
+            <p class="text-xs text-gray-400">Georgetown, Penang</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="py-20 bg-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <div class="bg-gray-900 rounded-3xl p-10 md:p-14 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10" style="background:radial-gradient(circle,#4ade80,transparent 70%); transform:translate(30%,-30%);"></div>
+      <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-10" style="background:radial-gradient(circle,#4ade80,transparent 70%); transform:translate(-30%,30%);"></div>
+      <div class="relative z-10">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-5" style="background:rgba(74,222,128,0.15);">
+          <i class="fas fa-leaf text-primary text-xl"></i>
+        </div>
+        <h2 class="text-3xl font-black text-white mb-3">Join the Movement</h2>
+        <p class="text-gray-400 mb-8 text-sm leading-relaxed">Sign up for early access to drops, sustainability guides, exclusive member discounts, and invites to our monthly run clubs across Malaysia.</p>
+        <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input
+            type="email"
+            id="newsletterEmail"
+            placeholder="Enter your email address"
+            required
+            class="newsletter-input flex-1 px-5 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-500 text-sm transition focus:bg-white/15"
+          >
+          <button type="submit" class="btn-primary px-6 py-3.5 rounded-xl text-sm whitespace-nowrap font-semibold">
+            Join Free <i class="fas fa-arrow-right ml-1"></i>
+          </button>
+        </form>
+        <p class="text-xs text-gray-600 mt-4">No spam. Unsubscribe anytime. 🌿</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#4ade80;">
+            <i class="fas fa-leaf text-green-900 text-sm"></i>
+          </div>
+          <span class="text-xl font-bold">Veldura</span>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed mb-5">Sustainable activewear for women who move with purpose and live with intention.</p>
+        <div class="flex gap-3">
+          <a href="#" onclick="showToast('Instagram coming soon!')" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary hover:text-green-900 transition text-gray-400"><i class="fab fa-instagram text-sm"></i></a>
+          <a href="#" onclick="showToast('TikTok coming soon!')" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary hover:text-green-900 transition text-gray-400"><i class="fab fa-tiktok text-sm"></i></a>
+          <a href="#" onclick="showToast('Facebook coming soon!')" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary hover:text-green-900 transition text-gray-400"><i class="fab fa-facebook-f text-sm"></i></a>
+          <a href="#" onclick="showToast('Pinterest coming soon!')" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary hover:text-green-900 transition text-gray-400"><i class="fab fa-pinterest-p text-sm"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-4 text-white">Shop</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-primary transition">New Arrivals</a></li>
+          <li><a href="#" class="hover:text-primary transition">Leggings & Tights</a></li>
+          <li><a href="#" class="hover:text-primary transition">Sports Bras & Tops</a></li>
+          <li><a href="#" class="hover:text-primary transition">Matching Sets</a></li>
+          <li><a href="#" class="hover:text-primary transition">Outerwear</a></li>
+          <li><a href="#" class="hover:text-primary transition">Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-4 text-white">Support</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-primary transition">Size Guide</a></li>
+          <li><a href="#" class="hover:text-primary transition">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-primary transition">Returns & Exchanges</a></li>
+          <li><a href="#" class="hover:text-primary transition">FAQ</a></li>
+          <li><a href="#" class="hover:text-primary transition">Contact Us</a></li>
+          <li><a href="#" class="hover:text-primary transition">Track My Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-4 text-white">Company</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-primary transition">Our Story</a></li>
+          <li><a href="#" class="hover:text-primary transition">Sustainability Report</a></li>
+          <li><a href="#" class="hover:text-primary transition">Certifications</a></li>
+          <li><a href="#" class="hover:text-primary transition">Journal</a></li>
+          <li><a href="#" class="hover:text-primary transition">Stockists</a></li>
+          <li><a href="#" class="hover:text-primary transition">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-gray-500">© 2026 Veldura Sdn. Bhd. (1234567-X). All rights reserved.</p>
+      <div class="flex items-center gap-4 text-xs text-gray-500">
+        <a href="#" class="hover:text-primary transition">Privacy Policy</a>
+        <a href="#" class="hover:text-primary transition">Terms of Service</a>
+        <a href="#" class="hover:text-primary transition">Cookie Settings</a>
+      </div>
+      <div class="flex gap-2 items-center">
+        <img src="https://img.shields.io/badge/-Visa-1a1f71?style=flat&logo=visa&logoColor=white" class="h-5 rounded opacity-70" alt="Visa">
+        <img src="https://img.shields.io/badge/-Mastercard-eb001b?style=flat&logo=mastercard&logoColor=white" class="h-5 rounded opacity-70" alt="Mastercard">
+        <span class="text-xs text-gray-600 bg-white/10 rounded px-2 py-0.5">FPX</span>
+        <span class="text-xs text-gray-600 bg-white/10 rounded px-2 py-0.5">GrabPay</span>
+        <span class="text-xs text-gray-600 bg-white/10 rounded px-2 py-0.5">Touch 'n Go</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20this%20storefront%20design%20for%20sustainable%20activewear%20for%20women"
+   target="_blank"
+   class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-green-500 text-white px-4 py-3 rounded-2xl shadow-2xl hover:bg-green-600 transition-all hover:-translate-y-1 text-sm font-semibold"
+   style="box-shadow:0 8px 32px rgba(74,222,128,0.4);">
+  <i class="fab fa-whatsapp text-xl"></i>
+  <span class="hidden sm:inline">💬 Get This Design</span>
+  <span class="sm:hidden">💬</span>
+</a>
+
+<script>
+// ===== CART STATE =====
+let cart = [];
+let wishlist = new Set();
+
+function openCart() {
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function addToCart(name, price) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  updateCartUI();
+  showToast(name + ' added to cart!');
+  openCart();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const countEl = document.getElementById('cartCount');
+  const countDrawer = document.getElementById('cartCountDrawer');
+  countEl.textContent = count;
+  countDrawer.textContent = count;
+  if (count > 0) { countEl.classList.remove('hidden'); } else { countEl.classList.add('hidden'); }
+  document.getElementById('cartSubtotal').textContent = 'RM' + total.toFixed(2);
+  document.getElementById('cartTotal').textContent = 'RM' + total.toFixed(2);
+
+  const itemsEl = document.getElementById('cartItems');
+  const empty = document.getElementById('emptyCart');
+  if (cart.length === 0) {
+    empty.style.display = 'block';
+    const existing = itemsEl.querySelectorAll('.cart-item');
+    existing.forEach(e => e.remove());
+    return;
+  }
+  empty.style.display = 'none';
+  const existing = itemsEl.querySelectorAll('.cart-item');
+  existing.forEach(e => e.remove());
+  cart.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'cart-item flex gap-3 items-start';
+    div.innerHTML = `
+      <div class="w-16 h-16 bg-gray-100 rounded-xl flex-shrink-0 overflow-hidden">
+        <img src="https://picsum.photos/seed/product${idx}/64/64" class="w-full h-full object-cover">
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-semibold text-gray-800 truncate">${item.name}</p>
+        <p class="text-xs text-gray-400 mt-0.5">Size: M</p>
+        <div class="flex items-center justify-between mt-2">
+          <div class="flex items-center gap-2">
+            <button class="qty-btn text-xs" onclick="changeQty(${idx}, -1)">−</button>
+            <span class="text-sm font-medium w-5 text-center">${item.qty}</span>
+            <button class="qty-btn text-xs" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+          <span class="text-sm font-bold text-gray-900">RM${(item.price * item.qty).toFixed(2)}</span>
+        </div>
+      </div>
+      <button onclick="removeFromCart(${idx})" class="text-gray-300 hover:text-red-400 transition text-sm mt-0.5"><i class="fas fa-times"></i></button>
+    `;
+    itemsEl.appendChild(div);
+  });
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) { cart.splice(idx, 1); }
+  updateCartUI();
+}
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  updateCartUI();
+}
+
+// ===== WISHLIST =====
+function toggleWishlist(btn) {
+  btn.classList.toggle('liked');
+  const icon = btn.querySelector('i');
+  if (btn.classList.contains('liked')) {
+    icon.classList.remove('far');
+    icon.classList.add('fas');
+    showToast('Saved to wishlist!');
+  } else {
+    icon.classList.remove('fas');
+    icon.classList.add('far');
+  }
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ===== PRODUCT FILTER =====
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('#productsGrid > div');
+  cards.forEach(c => {
+    if (cat === 'all' || c.dataset.category === cat) {
+      c.style.display = '';
+      c.style.animation = 'none';
+      setTimeout(() => { c.style.animation = ''; }, 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+}
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('hidden');
+}
+
+// ===== NEWSLETTER =====
+function handleNewsletter(e) {
+  e.preventDefault();
+  const email = document.getElementById('newsletterEmail').value;
+  showToast('Welcome! Check your inbox at ' + email);
+  document.getElementById('newsletterEmail').value = '';
+}
+
+// ===== COUNTDOWN TIMER =====
+function updateCountdown() {
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(23, 59, 59, 999);
+  const diff = midnight - now;
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const el = document.getElementById('countdown');
+  if (el) {
+    el.textContent = `⏰ Sale ends in ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== NAVBAR SHADOW ON SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 10) {
+    nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+
+// ===== COLOR DOT INTERACTION =====
+document.querySelectorAll('.color-dot').forEach(dot => {
+  dot.addEventListener('click', function() {
+    const siblings = this.parentElement.querySelectorAll('.color-dot');
+    siblings.forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

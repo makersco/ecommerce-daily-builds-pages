@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasmin Razali — Digital Business Card | PeakForm</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
+
+  :root {
+    --primary: #00D084;
+    --accent: #FF006E;
+    --primary-dark: #00a868;
+    --accent-dark: #cc0058;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0faf5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Sticky Banner ── */
+  .sticky-banner {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 8px 16px;
+  }
+  .sticky-banner span { color: var(--primary); }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #00D084 0%, #00b070 40%, #FF006E 100%);
+    padding: 64px 20px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '💪';
+    position: absolute;
+    font-size: 220px;
+    opacity: 0.07;
+    top: -30px;
+    right: -20px;
+    transform: rotate(15deg);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background: #f0faf5;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 5px 16px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .hero p {
+    color: rgba(255,255,255,0.88);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── Card Scene ── */
+  .card-scene {
+    perspective: 1200px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    height: 240px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+    border-radius: 20px;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.22));
+  }
+  .card-scene.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  /* FRONT */
+  .card-front {
+    background: linear-gradient(135deg, #00D084 0%, #00c278 50%, #00a060 100%);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-front::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+  .card-front::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,0,110,0.15);
+    pointer-events: none;
+  }
+  .card-logo {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+  .card-chip {
+    display: inline-block;
+    background: rgba(255,0,110,0.85);
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-bottom: 4px;
+  }
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.1rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .card-title-front {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+  .card-company {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .flip-hint {
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+    text-align: right;
+  }
+
+  /* BACK */
+  .card-back {
+    background: #0d1117;
+    transform: rotateY(180deg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-back::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00D084, #FF006E);
+  }
+  .card-back-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-back-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+  .card-back-tagline {
+    font-size: 0.6rem;
+    color: #00D084;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .qr-mini {
+    width: 44px; height: 44px;
+  }
+  .card-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .card-contact-item i {
+    width: 16px;
+    color: #00D084;
+    font-size: 0.65rem;
+  }
+  .card-back-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.65rem;
+    text-decoration: none;
+    margin-right: 4px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-icons a:hover { background: var(--primary); color: #fff; }
+  .back-flip-hint {
+    font-size: 0.58rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── QR Section ── */
+  .qr-section {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,208,132,0.12);
+    border: 1px solid rgba(0,208,132,0.15);
+  }
+
+  /* ── Feature Cards ── */
+  .feature-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,208,132,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,208,132,0.18);
+  }
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #00D084, #00b070);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 1.5rem;
+  }
+
+  /* ── Scroll animate ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Gradient text ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #00D084, #FF006E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── 1. Sticky Banner ── -->
+<div class="sticky-banner">
+  ✦ Digital Business Card by <span>Makers Co</span> &nbsp;·&nbsp; soonfookwg96@gmail.com
+</div>
+
+<!-- ── 2. Hero ── -->
+<section class="hero">
+  <div class="hero-badge">💪 Fitness & Wellness</div>
+  <h1>Digital Business Card<br>Fitness Wellness Coach</h1>
+  <p>A stunning, interactive card crafted by Makers Co — click the card below to flip it!</p>
+</section>
+
+<!-- ── Main Content ── -->
+<main class="max-w-2xl mx-auto px-4 py-12 space-y-12">
+
+  <!-- ── 3. The Card ── -->
+  <div class="fade-up">
+    <p class="text-center text-sm font-semibold text-gray-500 mb-4 tracking-widest uppercase">👆 Tap or click to flip</p>
+    <div class="card-scene" id="cardScene" onclick="document.getElementById('cardScene').classList.toggle('flipped')">
+      <div class="card-inner">
+
+        <!-- FRONT -->
+        <div class="card-face card-front">
+          <div class="flex items-start justify-between">
+            <div class="card-logo">YR</div>
+            <div class="text-right">
+              <div style="font-size:1.8rem;">💪</div>
+            </div>
+          </div>
+          <div>
+            <div class="card-chip">PeakForm</div>
+            <div class="card-name">Yasmin Razali</div>
+            <div class="card-title-front">Certified Strength & Wellness Coach</div>
+            <div class="card-company">Train harder. Live fuller.</div>
+          </div>
+          <div class="flip-hint">Tap to flip →</div>
+        </div>
+
+        <!-- BACK -->
+        <div class="card-face card-back">
+          <div class="card-back-header">
+            <div>
+              <div class="card-back-name">Yasmin Razali</div>
+              <div class="card-back-tagline">PEAKFORM · TRAIN HARDER. LIVE FULLER.</div>
+            </div>
+            <!-- Mini QR -->
+            <svg class="qr-mini" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+              <rect width="44" height="44" fill="#fff" rx="4"/>
+              <!-- TL finder -->
+              <rect x="2" y="2" width="16" height="16" fill="none" stroke="#00D084" stroke-width="2" rx="1"/>
+              <rect x="5" y="5" width="10" height="10" fill="#00D084" rx="0.5"/>
+              <!-- TR finder -->
+              <rect x="26" y="2" width="16" height="16" fill="none" stroke="#00D084" stroke-width="2" rx="1"/>
+              <rect x="29" y="5" width="10" height="10" fill="#00D084" rx="0.5"/>
+              <!-- BL finder -->
+              <rect x="2" y="26" width="16" height="16" fill="none" stroke="#00D084" stroke-width="2" rx="1"/>
+              <rect x="5" y="29" width="10" height="10" fill="#00D084" rx="0.5"/>
+              <!-- Data dots -->
+              <rect x="20" y="2" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="24" y="2" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="20" y="6" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="24" y="6" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="20" y="10" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="20" y="20" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="24" y="20" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="28" y="20" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="32" y="20" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="36" y="20" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="40" y="20" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="20" y="24" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="28" y="24" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="36" y="24" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="20" y="28" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="24" y="28" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="32" y="28" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="40" y="28" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="20" y="32" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="28" y="32" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="36" y="32" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="24" y="36" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="32" y="36" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="40" y="36" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="20" y="40" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="28" y="40" width="3" height="3" fill="#111" rx="0.3"/>
+              <rect x="36" y="40" width="3" height="3" fill="#111" rx="0.3"/>
+            </svg>
+          </div>
+          <div class="card-contacts">
+            <div class="card-contact-item"><i class="fas fa-phone"></i><span>+60 11-562 9043</span></div>
+            <div class="card-contact-item"><i class="fas fa-envelope"></i><span>yasmin@peakform.my</span></div>
+            <div class="card-contact-item"><i class="fas fa-globe"></i><span>www.peakform.my</span></div>
+          </div>
+          <div class="card-back-footer">
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="back-flip-hint">← Tap to flip</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Credit -->
+  <div class="fade-up text-center pb-16">
+    <div class="inline-flex items-center gap-2 bg-white rounded-full px-6 py-3 shadow-sm border border-gray-100">
+      <span class="text-xs text-gray-400">Crafted with ❤️ by</span>
+      <span class="font-black text-sm gradient-text">Makers Co</span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // ── Scroll Fade-Up ──
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

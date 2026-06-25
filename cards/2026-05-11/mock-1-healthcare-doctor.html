@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Aisha Rahman – Digital Business Card</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #f0f8fa 0%, #fce8f0 50%, #f0f8fa 100%);
+    min-height: 100vh;
+  }
+
+  .banner {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 36px;
+    background: linear-gradient(90deg, #7DB8C1, #F4A7B9, #7DB8C1);
+    background-size: 200% 100%;
+    animation: shimmer 4s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .scene {
+    width: 340px;
+    height: 210px;
+    perspective: 1000px;
+    cursor: pointer;
+    margin: 0 auto;
+  }
+
+  .card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+
+  .scene.flipped .card-3d {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(125, 184, 193, 0.3), 0 8px 20px rgba(244, 167, 185, 0.2);
+  }
+
+  .card-front {
+    background: linear-gradient(135deg, #7DB8C1 0%, #9ecdd4 40%, #b8d9e0 70%, #7DB8C1 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    position: relative;
+  }
+
+  .card-front::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+
+  .card-front::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(244, 167, 185, 0.2);
+  }
+
+  .initials-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .card-back {
+    background: linear-gradient(135deg, #fff5f7 0%, #fce8f0 50%, #e8f5f7 100%);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 24px;
+    position: relative;
+  }
+
+  .card-back::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #7DB8C1, #F4A7B9);
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: #4a6b70;
+  }
+
+  .contact-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #7DB8C1, #6aa8b2);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(125, 184, 193, 0.35);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(125, 184, 193, 0.45);
+  }
+
+  .btn-accent {
+    background: linear-gradient(135deg, #F4A7B9, #e8899e);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(244, 167, 185, 0.35);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(244, 167, 185, 0.45);
+  }
+
+  .btn-outline {
+    background: white;
+    color: #7DB8C1;
+    border: 2px solid #7DB8C1;
+    border-radius: 12px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-outline:hover {
+    background: #7DB8C1;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(125, 184, 193, 0.35);
+  }
+
+  .pill {
+    background: white;
+    border: 1.5px solid #e8d5db;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(125, 184, 193, 0.1);
+    transition: all 0.2s;
+  }
+
+  .pill:hover {
+    border-color: #7DB8C1;
+    color: #7DB8C1;
+    transform: translateY(-1px);
+  }
+
+  .qr-svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  .flip-hint {
+    animation: pulse-hint 2s ease-in-out 1s 3;
+  }
+
+  @keyframes pulse-hint {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .social-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .social-icon-btn:hover {
+    transform: scale(1.15);
+  }
+
+  .section-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(125, 184, 193, 0.12);
+  }
+
+  .decoration-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Banner -->
+<div class="banner">
+  ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com
+</div>
+
+<!-- Main Content -->
+<div class="min-h-screen py-10 px-4">
+  <div class="max-w-lg mx-auto">
+
+    <!-- Section Title -->
+    <div class="text-center mb-8">
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <span class="decoration-dot" style="background:#7DB8C1;"></span>
+        <span class="text-xs font-semibold tracking-widest uppercase" style="color:#7DB8C1;">Makers Co Showcase</span>
+        <span class="decoration-dot" style="background:#F4A7B9;"></span>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-700" style="font-family:'Playfair Display',serif;">Healthcare Doctor Card</h1>
+      <p class="text-sm text-gray-400 mt-1">Soft Pastel Edition · Click the card to flip</p>
+    </div>
+
+    <!-- 3D Flip Card -->
+    <div class="scene mb-3" id="cardScene" onclick="this.classList.toggle('flipped')" title="Click to flip">
+      <div class="card-3d">
+
+        <!-- Front -->
+        <div class="card-face card-front">
+          <div class="initials-circle">AR</div>
+          <div style="color:white; text-align:center; position:relative; z-index:1;">
+            <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; opacity:0.8; margin-bottom:4px;">🩺</div>
+            <div style="font-family:'Playfair Display',serif; font-size:20px; font-weight:700; letter-spacing:0.3px; margin-bottom:4px;">Dr. Aisha Rahman</div>
+            <div style="font-size:12px; opacity:0.85; font-weight:400; margin-bottom:2px;">General Practitioner</div>
+            <div style="font-size:11px; opacity:0.7; letter-spacing:0.5px;">MediCare Clinic</div>
+          </div>
+          <div style="position:absolute; bottom:14px; font-size:10px; color:rgba(255,255,255,0.6); letter-spacing:1px;">TAP TO FLIP →</div>
+        </div>
+
+        <!-- Back -->
+        <div class="card-face card-back">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+            <div>
+              <div style="font-family:'Playfair Display',serif; font-size:13px; font-weight:700; color:#4a6b70; margin-bottom:2px;">Dr. Aisha Rahman</div>
+              <div style="font-size:10px; color:#F4A7B9; font-weight:500;">MediCare Clinic</div>
+            </div>
+            <!-- Mini QR on back -->
+            <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="4" fill="#f0f8fa"/>
+              <!-- QR pattern simplified -->
+              <rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="#7DB8C1" stroke-width="2"/>
+              <rect x="8" y="8" width="8" height="8" fill="#7DB8C1"/>
+              <rect x="28" y="4" width="16" height="16" rx="2" fill="none" stroke="#7DB8C1" stroke-width="2"/>
+              <rect x="32" y="8" width="8" height="8" fill="#7DB8C1"/>
+              <rect x="4" y="28" width="16" height="16" rx="2" fill="none" stroke="#7DB8C1" stroke-width="2"/>
+              <rect x="8" y="32" width="8" height="8" fill="#7DB8C1"/>
+              <rect x="28" y="28" width="4" height="4" fill="#F4A7B9"/>
+              <rect x="34" y="28" width="4" height="4" fill="#F4A7B9"/>
+              <rect x="40" y="28" width="4" height="4" fill="#F4A7B9"/>
+              <rect x="28" y="34" width="4" height="4" fill="#F4A7B9"/>
+              <rect x="34" y="34" width="4" height="4" fill="#7DB8C1"/>
+              <rect x="28" y="40" width="4" height="4" fill="#F4A7B9"/>
+              <rect x="40" y="40" width="4" height="4" fill="#7DB8C1"/>
+              <rect x="34" y="40" width="4" height="4" fill="#7DB8C1"/>
+              <rect x="40" y="34" width="4" height="4" fill="#F4A7B9"/>
+            </svg>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon" style="background:#e8f5f7; color:#7DB8C1;">
+              <i class="fas fa-phone fa-xs"></i>
+            </div>
+            <span>+60 12-334 5678</span>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon" style="background:#fce8f0; color:#F4A7B9;">
+              <i class="fas fa-envelope fa-xs"></i>
+            </div>
+            <span>aisha@medicareclinic.com</span>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon" style="background:#e8f5f7; color:#7DB8C1;">
+              <i class="fas fa-globe fa-xs"></i>
+            </div>
+            <span>www.medicareclinic.com</span>
+          </div>
+
+          <div style="display:flex; gap:6px; margin: 8px 0 10px;">
+            <a class="social-icon-btn" style="background:#e8f5f7; color:#7DB8C1;" href="#" onclick="return false;" title="Facebook">
+              <i class="fab fa-facebook-f fa-xs"></i>
+            </a>
+            <a class="social-icon-btn" style="background:#fce8f0; color:#F4A7B9;" href="#" onclick="return false;" title="Instagram">
+              <i class="fab fa-instagram fa-xs"></i>
+            </a>
+            <a class="social-icon-btn" style="background:#e8f5f7; color:#7DB8C1;" href="#" onclick="return false;" title="LinkedIn">
+              <i class="fab fa-linkedin-in fa-xs"></i>
+            </a>
+            <a class="social-icon-btn" style="background:#fce8f0; color:#F4A7B9;" href="#" onclick="return false;" title="WhatsApp">
+              <i class="fab fa-whatsapp fa-xs"></i>
+            </a>
+          </div>
+
+          <div style="font-size:10px; font-style:italic; color:#F4A7B9; font-weight:500;">
+            🩺 Caring for you, always
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Flip hint -->
+    <div class="text-center mb-6">
+      <span class="flip-hint text-xs text-gray-400">
+        <i class="fas fa-sync-alt fa-xs mr-1"></i>Click card to reveal contact details
+      </span>
+    </div>
+
+
+    <!-- Tagline Footer -->
+    <div class="text-center py-4 mb-20">
+      <div style="font-family:'Playfair Display',serif; font-size:15px; color:#7DB8C1; font-style:italic; margin-bottom:4px;">
+        "Caring for you, always"
+      </div>
+      <div style="font-size:11px; color:#aaa;">🩺 Dr. Aisha Rahman · MediCare Clinic</div>
+      <div style="font-size:11px; color:#bbb; margin-top:8px;">Powered by <span style="color:#F4A7B9; font-weight:600;">Makers Co</span></div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

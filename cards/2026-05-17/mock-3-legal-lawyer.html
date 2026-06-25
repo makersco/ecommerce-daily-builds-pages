@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravi Sandrasegaran — Digital Card</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background: #0a0a0a;
+  background-image:
+    radial-gradient(ellipse at center, rgba(201, 169, 97, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 30%, rgba(201, 169, 97, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, transparent 0%, rgba(0,0,0,0.5) 100%);
+  font-family: 'Cormorant Garamond', serif;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 380px;
+  font-weight: 700;
+  color: rgba(201, 169, 97, 0.025);
+  letter-spacing: -10px;
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 49.9%, rgba(201, 169, 97, 0.015) 50%, transparent 50.1%),
+    linear-gradient(0deg, transparent 49.9%, rgba(201, 169, 97, 0.015) 50%, transparent 50.1%);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.monogram {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(201, 169, 97, 0.5);
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.gold-line {
+  width: 40px;
+  height: 1px;
+  background: #C9A961;
+  margin: 0 auto 32px;
+  opacity: 0.6;
+}
+
+.card-wrapper {
+  width: 340px;
+  height: 200px;
+  perspective: 1000px;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 169, 97, 0.1);
+}
+
+.card-front {
+  background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+  border: 1px solid rgba(201, 169, 97, 0.27);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-front::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(201, 169, 97, 0.08);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.company-initial {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #C9A961;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+}
+
+.persona-badge {
+  color: rgba(201, 169, 97, 0.3);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.card-center {
+  position: relative;
+  z-index: 2;
+}
+
+.card-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.deco-mark {
+  color: #C9A961;
+  font-size: 14px;
+  letter-spacing: 4px;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.card-back {
+  background: #111111;
+  border: 1px solid rgba(201, 169, 97, 0.13);
+  padding: 20px 24px;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-back::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(201, 169, 97, 0.08);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.back-contacts {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+}
+
+.back-contacts div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back-contacts .icon {
+  color: #C9A961;
+  font-size: 13px;
+  width: 16px;
+  display: inline-block;
+}
+
+.back-specialty {
+  font-style: italic;
+  color: #C9A961;
+  font-size: 12px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  border-top: 1px solid rgba(201, 169, 97, 0.15);
+  padding-top: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.flip-hint {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.footer .gold-line {
+  margin: 0 auto 12px;
+  width: 24px;
+}
+
+@media (max-width: 380px) {
+  .card-wrapper {
+    width: 300px;
+    height: 180px;
+  }
+  .card-name {
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="monogram">S &amp; L</div>
+    <div class="gold-line"></div>
+
+    <div class="card-wrapper" id="cardWrapper">
+      <div class="card-inner" id="cardInner">
+        <div class="card-face card-front">
+          <div class="card-top">
+            <div class="company-initial">S</div>
+            <div class="persona-badge">Advocate</div>
+          </div>
+          <div class="card-center">
+            <div class="card-name">Ravi Sandrasegaran</div>
+            <div class="card-title">Managing Partner, Corporate &amp; M&amp;A</div>
+          </div>
+          <div class="card-bottom">
+            <div class="deco-mark">— ◆ —</div>
+          </div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="back-contacts">
+            <div><span class="icon">✆</span><span>+60 16-7721 3408</span></div>
+            <div><span class="icon">✉</span><span>ravi@sandrasegaranlee.com.my</span></div>
+            <div><span class="icon">⌖</span><span>Kuala Lumpur, Malaysia</span></div>
+          </div>
+          <div class="back-specialty">Cross-border M&amp;A and capital markets advisory</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-hint">Tap to flip</div>
+
+    <div class="footer">
+      <div class="gold-line"></div>
+      Sandrasegaran &amp; Lee Advocates
+    </div>
+  </div>
+
+<script>
+  (function () {
+    var wrapper = document.getElementById('cardWrapper');
+    var inner = document.getElementById('cardInner');
+    wrapper.addEventListener('click', function () {
+      inner.classList.toggle('flipped');
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+-bolt" style="color:white;font-size:15px;"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:14px;font-weight:600;color:#1a1a1a;">Boost</div>
+                  <div style="font-size:12px;color:#8a9490;margin-top:1px;">Fast cashless payment — scan & pay</div>
+                </div>
+                <div class="radio-circle" style="margin-left:auto;"></div>
+              </div>
+
+            </div>
+            <p style="font-size:12px;color:#c4c9c4;text-align:center;margin-top:14px;">You will be redirected to your selected eWallet app to complete payment</p>
+          </div>
+
+          <!-- COD Panel -->
+          <div id="ppCod" style="display:none;text-align:center;padding:10px 0;">
+            <div style="width:72px;height:72px;background:#f0f7f2;border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+              <i class="fas fa-money-bill-wave" style="font-size:28px;color:#4A7C59;"></i>
+            </div>
+            <h3 style="font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:8px;">Cash on Delivery</h3>
+            <p style="font-size:13px;color:#6b7280;max-width:320px;margin:0 auto 18px;line-height:1.6;">Pay in cash when your order arrives at your doorstep. Our courier will issue a receipt upon delivery.</p>
+            <div style="display:flex;flex-direction:column;gap:8px;text-align:left;background:#f7f8f6;border-radius:14px;padding:14px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;font-size:13px;color:#374151;">
+                <i class="fas fa-circle-check" style="color:#4A7C59;font-size:14px;"></i> No online payment required
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;font-size:13px;color:#374151;">
+                <i class="fas fa-circle-check" style="color:#4A7C59;font-size:14px;"></i> Please prepare exact change
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;font-size:13px;color:#374151;">
+                <i class="fas fa-circle-check" style="color:#4A7C59;font-size:14px;"></i> Available in Peninsular Malaysia only
+              </div>
+            </div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 14px;margin-top:14px;font-size:12px;color:#92400e;text-align:left;">
+              <i class="fas fa-triangle-exclamation" style="margin-right:5px;"></i>
+              COD orders may take 1–2 additional business days. Please ensure someone is available to receive your parcel.
+            </div>
+          </div>
+
+          <!-- Billing address toggle -->
+          <div style="margin-top:22px;padding-top:22px;border-top:1px solid #f0f0f0;">
+            <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;color:#374151;font-weight:500;">
+              <input type="checkbox" id="sameBilling" checked onchange="toggleBilling()" style="width:16px;height:16px;accent-color:#4A7C59;border-radius:4px;flex-shrink:0;">
+              Billing address same as shipping
+            </label>
+            <div id="billingForm" style="display:none;margin-top:14px;">
+              <div style="display:grid;gap:10px;">
+                <input type="text" placeholder="Billing address line">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <input type="text" placeholder="City">
+                  <input type="text" placeholder="Postcode">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:22px;">
+            <button class="btn-outline" onclick="goStep(2)"><i class="fas fa-arrow-left" style="font-size:11px;"></i> Back</button>
+            <button class="btn-primary" style="flex:1;" id="placeOrderBtn" onclick="placeOrder()">
+              <i class="fas fa-lock" style="font-size:11px;"></i>
+              Place Order — RM <span id="orderTotal">210.00</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Confirmation -->
+      <div class="step-panel" id="step4">
+        <div class="card confirm-bg" style="text-align:center;padding:40px 28px;">
+          <div class="anim-scalein" style="width:80px;height:80px;background:#f0f7f2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;border:3px solid #d4ead9;">
+            <i class="fas fa-check" style="font-size:32px;color:#4A7C59;"></i>
+          </div>
+          <h2 style="font-size:24px;font-weight:800;color:#1a1a1a;margin-bottom:6px;">Order Confirmed! 🌿</h2>
+          <p style="font-size:14px;color:#6b7280;margin-bottom:28px;line-height:1.6;">Thank you for choosing eco-friendly living.<br>Your order is being prepared with care.</p>
+
+          <!-- Order meta -->
+          <div style="border:1.5px solid #eef0ee;border-radius:16px;padding:20px;text-align:left;margin-bottom:22px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div>
+                <p style="font-size:11px;color:#8a9490;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:5px;">Order Number</p>
+                <p style="font-size:15px;font-weight:700;color:#1a1a1a;">#FOL-2025-08847</p>
+              </div>
+              <div>
+                <p style="font-size:11px;color:#8a9490;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:5px;">Est. Delivery</p>
+                <p style="font-size:15px;font-weight:700;color:#1a1a1a;">15 – 17 Jan 2025</p>
+              </div>
+              <div>
+                <p style="font-size:11px;color:#8a9490;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:5px;">Total Paid</p>
+                <p style="font-size:15px;font-weight:700;color:#4A7C59;">RM <span id="confirmTotal">210.00</span></p>
+              </div>
+              <div>
+                <p style="font-size:11px;color:#8a9490;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:5px;">Payment</p>
+                <p style="font-size:15px;font-weight:700;color:#1a1a1a;" id="confirmPayMethod">Credit Card</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next steps -->
+          <div style="text-align:left;margin-bottom:22px;">
+            <p style="font-size:11px;font-weight:600;color:#8a9490;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;">What happens next?</p>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:flex-start;gap:12px;">
+                <div style="width:26px;height:26px;border-radius:8px;background:#f0f7f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+                  <span style="font-size:11px;font-weight:700;color:#4A7C59;">1</span>
+                </div>
+                <div>
+                  <p style="font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:2px;">Confirmation email sent</p>
+                  <p style="font-size:12px;color:#8a9490;">Check your inbox for a full order summary & receipt</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:12px;">
+                <div style="width:26px;height:26px;border-radius:8px;background:#f0f7f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+                  <span style="font-size:11px;font-weight:700;color:#4A7C59;">2</span>
+                </div>
+                <div>
+                  <p style="font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:2px;">Packed with love</p>
+                  <p style="font-size:12px;color:#8a9490;">We use 100% recycled packaging — zero plastic waste</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:12px;">
+                <div style="width:26px;height:26px;border-radius:8px;background:#f0f7f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+                  <span style="font-size:11px;font-weight:700;color:#4A7C59;">3</span>
+                </div>
+                <div>
+                  <p style="font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:2px;">Tracking link sent via WhatsApp</p>
+                  <p style="font-size:12px;color:#8a9490;">Real-time delivery updates straight to your phone</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eco impact -->
+          <div style="background:linear-gradient(135deg,#f0f7f2,#e8f4ec);border-radius:16px;padding:16px 18px;margin-bottom:22px;border:1px solid #d4ead9;">
+            <p style="font-size:13px;font-weight:700;color:#2e4e38;margin-bottom:5px;">🌍 Your Eco Impact This Order</p>
+            <p style="font-size:12px;color:#4A7C59;line-height:1.6;">You've helped divert an estimated <strong>2.4 kg of single-use plastic</strong> from Malaysian landfills. Every purchase plants a seed for change.</p>
+          </div>
+
+          <div style="display:flex;gap:10px;">
+            <button class="btn-outline" style="flex:1;" onclick="resetCheckout()"><i class="fas fa-store" style="font-size:11px;"></i> Continue Shopping</button>
+            <button class="btn-primary" style="flex:1;"><i class="fas fa-file-lines" style="font-size:11px;"></i> View Order</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <div id="rightCol">
+      <div id="summaryBox" style="background:white;border-radius:20px;border:1px solid #eef0ee;padding:22px;position:sticky;top:120px;">
+
+        <!-- Summary header (mobile toggleable) -->
+        <button onclick="toggleSummary()" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px;">
+          <h3 style="font-size:15px;font-weight:700;color:#1a1a1a;">Order Summary</h3>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:15px;font-weight:700;color:#4A7C59;">RM <span id="sideTotal">210.00</span></span>
+            <i class="fas fa-chevron-down" style="font-size:11px;color:#8a9490;transition:transform .3s;" id="sumChevron"></i>
+          </div>
+        </button>
+
+        <div class="sum-body" id="sumBody">
+
+          <!-- Summary items -->
+          <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px;border-top:1px solid #f0f0f0;padding-top:14px;" id="sumItems">
+
+            <div id="si1" style="display:flex;align-items:center;gap:10px;">
+              <div class="sum-thumb">
+                <img src="https://picsum.photos/seed/bambooset/400/400" alt="" style="width:100%;height:100%;object-fit:cover;">
+                <span class="sum-badge" id="sb1">1</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <p style="font-size:13px;font-weight:600;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Bamboo Kitchen Set</p>
+                <p style="font-size:11px;color:#8a9490;">Natural Bamboo</p>
+              </div>
+              <p style="font-size:13px;font-weight:600;color:#1a1a1a;white-space:nowrap;" id="sp1">RM 89.00</p>
+            </div>
+
+            <div id="si2" style="display:flex;align-items:center;gap:10px;">
+              <div class="sum-thumb">
+                <img src="https://picsum.photos/seed/cottonnapkin/400/400" alt="" style="width:100%;height:100%;object-fit:cover;">
+                <span class="sum-badge" id="sb2">2</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <p style="font-size:13px;font-weight:600;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Organic Cotton Napkins</p>
+                <p style="font-size:11px;color:#8a9490;">Set of 6 · Stone Grey</p>
+              </div>
+              <p style="font-size:13px;font-weight:600;color:#1a1a1a;white-space:nowrap;" id="sp2">RM 76.00</p>
+            </div>
+
+            <div id="si3" style="display:flex;align-items:center;gap:10px;">
+              <div class="sum-thumb">
+                <img src="https://picsum.photos/seed/beeswaxwrap/400/400" alt="" style="width:100%;height:100%;object-fit:cover;">
+                <span class="sum-badge" id="sb3">1</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <p style="font-size:13px;font-weight:600;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Beeswax Food Wraps</p>
+                <p style="font-size:11px;color:#8a9490;">3-Pack · S/M/L</p>
+              </div>
+              <p style="font-size:13px;font-weight:600;color:#1a1a1a;white-space:nowrap;" id="sp3">RM 45.00</p>
+            </div>
+
+          </div>
+
+          <!-- Totals -->
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid #f0f0f0;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#6b7280;">Subtotal (<span id="sideCount">4</span> items)</span>
+              <span style="font-size:13px;font-weight:500;color:#1a1a1a;">RM <span id="sideSubtotal">210.00</span></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#6b7280;">Shipping</span>
+              <span style="font-size:13px;font-weight:600;color:#4A7C59;" id="sideShipping">FREE</span>
+            </div>
+            <div id="sideDiscountRow" style="display:none;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#4A7C59;">Promo (FOLIA10)</span>
+              <span style="font-size:13px;font-weight:600;color:#4A7C59;">− RM <span id="sideDiscount">0.00</span></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #f0f0f0;margin-top:4px;">
+              <span style="font-size:15px;font-weight:700;color:#1a1a1a;">Total</span>
+              <span style="font-size:16px;font-weight:800;color:#4A7C59;">RM <span id="sideGrandTotal">210.00</span></span>
+            </div>
+          </div>
+
+          <!-- Trust badges -->
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid #f0f0f0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div style="width:30px;height:30px;background:#f0f7f2;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-leaf" style="color:#4A7C59;font-size:12px;"></i>
+              </div>
+              <span style="font-size:10px;color:#6b7280;font-weight:500;line-height:1.3;">Eco<br>Certified</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div style="width:30px;height:30px;background:#f0f7f2;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-shield-halved" style="color:#4A7C59;font-size:12px;"></i>
+              </div>
+              <span style="font-size:10px;color:#6b7280;font-weight:500;line-height:1.3;">Secure<br>Payment</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div style="width:30px;height:30px;background:#f0f7f2;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-rotate-left" style="color:#4A7C59;font-size:12px;"></i>
+              </div>
+              <span style="font-size:10px;color:#6b7280;font-weight:500;line-height:1.3;">30-Day<br>Returns</span>
+            </div>
+          </div>
+
+          <!-- Countdown -->
+          <div style="margin-top:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;text-align:center;">
+            <p style="font-size:12px;color:#92400e;font-weight:600;">
+              ⏰ Cart reserved for <span style="font-weight:800;color:#78350f;" id="countdown">14:59</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Toast -->
+<div id="toast"><i class="fas fa-circle-check" style="color:#4ade80;"></i> <span id="toastMsg">Done</span></div>
+
+<!-- Floating Button -->
+<a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20this%20checkout%20design%20for%20sustainable%20home%20goods%20and%20eco%20lifestyle%20products" target="_blank" class="float-btn">
+  <i class="fab fa-whatsapp" style="font-size:20px;"></i>
+  <span>💬 Get This Design</span>
+</a>
+
+<style>
+  @media(min-width:900px){
+    #mainGrid{grid-template-columns:1fr 380px!important;}
+    #sumChevron{display:none!important;}
+    .sum-body{max-height:none!important;opacity:1!important;}
+  }
+  @media(max-width:600px){
+    .grid-2{grid-template-columns:1fr!important;}
+  }
+  @media(min-width:640px){
+    .sm-show{display:inline!important;}
+  }
+</style>
+
+<script>
+// ─── State ────────────────────────────────────────────
+const unitPrices = {1: 89, 2: 38, 3: 45};
+const qtys = {1: 1, 2: 2, 3: 1};
+const alive = {1: true, 2: true, 3: true};
+let promoOn = false;
+let shippingCost = 0;
+let currentStep = 1;
+let payMethod = 'card';
+let summaryOpen = true;
+let countSec = 14 * 60 + 59;
+
+// ─── Qty & Cart ───────────────────────────────────────
+function changeQty(id, d) {
+  const nq = Math.max(1, qtys[id] + d);
+  qtys[id] = nq;
+  document.getElementById('q' + id).textContent = nq;
+  const total = unitPrices[id] * nq;
+  document.getElementById('p' + id).textContent = 'RM ' + total.toFixed(2);
+  document.getElementById('sb' + id).textContent = nq;
+  document.getElementById('sp' + id).textContent = 'RM ' + total.toFixed(2);
+  recalc();
+}
+
+function removeItem(id) {
+  alive[id] = false;
+  qtys[id] = 0;
+  const ci = document.getElementById('ci' + id);
+  ci.style.opacity = '0';
+  ci.style.transform = 'translateX(-16px)';
+  ci.style.maxHeight = ci.offsetHeight + 'px';
+  setTimeout(() => {
+    ci.style.transition = 'max-height .3s ease, margin .3s ease, padding .3s ease';
+    ci.style.maxHeight = '0';
+    ci.style.padding = '0';
+    ci.style.marginBottom = '0';
+    ci.style.overflow = 'hidden';
+  }, 200);
+  const si = document.getElementById('si' + id);
+  if (si) si.style.display = 'none';
+  recalc();
+  showToast('Item removed from cart');
+}
+
+// ─── Recalculate ──────────────────────────────────────
+function recalc() {
+  let sub = 0, count = 0;
+  for (let i = 1; i <= 3; i++) {
+    if (alive[i]) { sub += unitPrices[i] * qtys[i]; count += qtys[i]; }
+  }
+  const disc = promoOn ? +(sub * 0.1).toFixed(2) : 0;
+  const grand = +(sub - disc + shippingCost).toFixed(2);
+
+  setText('sideSubtotal', sub.toFixed(2));
+  setText('sideCount', count);
+  setText('sideGrandTotal', grand.toFixed(2));
+  setText('sideTotal', grand.toFixed(2));
+  setText('orderTotal', grand.toFixed(2));
+  setText('confirmTotal', grand.toFixed(2));
+
+  if (disc > 0) {
+    setText('sideDiscount', disc.toFixed(2));
+    document.getElementById('sideDiscountRow').style.display = 'flex';
+  } else {
+    document.getElementById('sideDiscountRow').style.display = 'none';
+  }
+
+  // cart count badge
+  setText('cartCountBadge', count + ' item' + (count !== 1 ? 's' : ''));
+}
+
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+// ─── Promo ────────────────────────────────────────────
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg = document.getElementById('promoMsg');
+  const btn = document.getElementById('promoBtn');
+  msg.style.display = 'block';
+  if (code === 'FOLIA10') {
+    if (!promoOn) {
+      promoOn = true;
+      msg.textContent = '✓ Promo applied — 10% off your order!';
+      msg.style.color = '#4A7C59';
+      btn.textContent = '✓ Applied';
+      btn.classList.add('applied');
+      recalc();
+      showToast('10% promo applied! 🎉');
+    } else {
+      msg.textContent = 'This code is already applied.';
+      msg.style.color = '#f59e0b';
+    }
+  } else if (!code) {
+    msg.textContent = 'Please enter a promo code. Try: FOLIA10';
+    msg.style.color = '#ef4444';
+  } else {
+    msg.textContent = '✗ Invalid code. Try: FOLIA10';
+    msg.style.color = '#ef4444';
+  }
+}
+
+// ─── Steps ────────────────────────────────────────────
+function goStep(n) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  currentStep = n;
+  updateProgress();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (n === 4) {
+    const methods = {card: 'Credit Card', ewallet: 'eWallet', cod: 'Cash on Delivery'};
+    setText('confirmPayMethod', methods[payMethod] || 'Credit Card');
+  }
+}
+
+function updateProgress() {
+  const steps = [1, 2, 3, 4];
+  const lines = [[1,2],[2,3],[3,4]];
+  steps.forEach(i => {
+    const ring = document.getElementById('sr' + i);
+    const lbl = document.getElementById('sl' + i);
+    ring.classList.remove('active','done');
+    lbl.classList.remove('active','done');
+    if (i < currentStep) {
+      ring.classList.add('done');
+      ring.innerHTML = '<i class="fas fa-check" style="font-size:12px;"></i>';
+      lbl.classList.add('done');
+    } else if (i === currentStep) {
+      ring.classList.add('active');
+      lbl.classList.add('active');
+      const icons = {1:'fa-shopping-cart',2:'fa-truck',3:'fa-credit-card',4:'fa-check'};
+      ring.innerHTML = '<i class="fas ' + icons[i] + '" style="font-size:12px;"></i>';
+    } else {
+      const icons = {1:'fa-shopping-cart',2:'fa-truck',3:'fa-credit-card',4:'fa-check'};
+      ring.innerHTML = '<i class="fas ' + icons[i] + '" style="font-size:12px;"></i>';
+    }
+  });
+  lines.forEach(([a,b]) => {
+    const ln = document.getElementById('ln' + a + '' + b);
+    if (a < currentStep) ln.classList.add('done');
+    else ln.classList.remove('done');
+  });
+}
+
+// ─── Shipping selection ───────────────────────────────
+function selectShip(id, cost) {
+  ['so1','so2'].forEach(s => {
+    const el = document.getElementById(s);
+    el.classList.remove('sel');
+  });
+  ['sc1','sc2'].forEach(s => {
+    const el = document.getElementById(s);
+    el.classList.remove('sel');
+    el.innerHTML = '';
+  });
+  document.getElementById(id).classList.add('sel');
+  const circleId = id.replace('so','sc');
+  const circle = document.getElementById(circleId);
+  circle.classList.add('sel');
+  circle.innerHTML = '<div class="radio-dot"></div>';
+  shippingCost = cost;
+  const shipEl = document.getElementById('sideShipping');
+  if (cost === 0) {
+    shipEl.textContent = 'FREE';
+    shipEl.style.color = '#4A7C59';
+  } else {
+    shipEl.textContent = 'RM ' + cost.toFixed(2);
+    shipEl.style.color = '#374151';
+  }
+  recalc();
+}
+
+// ─── Payment ──────────────────────────────────────────
+function switchPayTab(m) {
+  payMethod = m;
+  ['card','ewallet','cod'].forEach(t => {
+    document.getElementById('pt-' + t).classList.remove('active');
+    document.getElementById('pp' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = 'none';
+  });
+  document.getElementById('pt-' + m).classList.add('active');
+  const panelMap = {card:'ppCard', ewallet:'ppEwallet', cod:'ppCod'};
+  document.getElementById(panelMap[m]).style.display = '';
+}
+
+function selectEwallet(el) {
+  document.querySelectorAll('#ewalletList .pay-card').forEach(c => {
+    c.classList.remove('sel');
+    const rc = c.querySelector('.radio-circle');
+    if (rc) { rc.classList.remove('sel'); rc.innerHTML = ''; }
+  });
+  el.classList.add('sel');
+  const rc = el.querySelector('.radio-circle');
+  if (rc) { rc.classList.add('sel'); rc.innerHTML = '<div class="radio-dot"></div>'; }
+}
+
+// ─── Billing toggle ───────────────────────────────────
+function toggleBilling() {
+  const f = document.getElementById('billingForm');
+  f.style.display = document.getElementById('sameBilling').checked ? 'none' : 'block';
+}
+
+// ─── Place Order ──────────────────────────────────────
+function placeOrder() {
+  const btn = document.getElementById('placeOrderBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="font-size:12px;"></i> Processing payment...';
+  btn.disabled = true;
+  btn.style.opacity = '.75';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-lock" style="font-size:11px;"></i> Place Order — RM <span id="orderTotal">' + document.getElementById('sideGrandTotal').textContent + '</span>';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    goStep(4);
+  }, 2200);
+}
+
+// ─── Reset ────────────────────────────────────────────
+function resetCheckout() {
+  location.reload();
+}
+
+// ─── Card formatting ──────────────────────────────────
+function fmtCard(inp) {
+  let v = inp.value.replace(/\D/g, '').substring(0, 16);
+  inp.value = v.match(/.{1,4}/g)?.join('  ') || '';
+}
+
+function fmtExpiry(inp) {
+  let v = inp.value.replace(/\D/g, '').substring(0, 4);
+  if (v.length >= 3) v = v.substring(0,2) + ' / ' + v.substring(2);
+  inp.value = v;
+}
+
+// ─── Summary toggle (mobile) ──────────────────────────
+function toggleSummary() {
+  summaryOpen = !summaryOpen;
+  const body = document.getElementById('sumBody');
+  const chev = document.getElementById('sumChevron');
+  body.classList.toggle('closed', !summaryOpen);
+  chev.style.transform = summaryOpen ? 'rotate(180deg)' : 'rotate(0)';
+}
+
+// ─── Toast ────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── Countdown ────────────────────────────────────────
+function tick() {
+  if (countSec <= 0) return;
+  countSec--;
+  const m = String(Math.floor(countSec / 60)).padStart(2, '0');
+  const s = String(countSec % 60).padStart(2, '0');
+  setText('countdown', m + ':' + s);
+}
+setInterval(tick, 1000);
+
+// ─── Responsive grid ──────────────────────────────────
+function applyLayout() {
+  const grid = document.getElementById('mainGrid');
+  const sumBody = document.getElementById('sumBody');
+  const chev = document.getElementById('sumChevron');
+  if (window.innerWidth >= 900) {
+    grid.style.gridTemplateColumns = '1fr 380px';
+    sumBody.classList.remove('closed');
+    sumBody.style.maxHeight = 'none';
+    summaryOpen = true;
+    if(chev) chev.style.display = 'none';
+  } else {
+    grid.style.gridTemplateColumns = '1fr';
+    if(chev) chev.style.display = '';
+    if (!summaryOpen) sumBody.classList.add('closed');
+  }
+}
+
+// Input grid responsive
+function applyInputGrids() {
+  const w = window.innerWidth;
+  document.querySelectorAll('.grid-2').forEach(el => {
+    el.style.gridTemplateColumns = w < 600 ? '1fr' : '1fr 1fr';
+  });
+}
+
+window.addEventListener('resize', () => { applyLayout(); applyInputGrids(); });
+
+// ─── Init ─────────────────────────────────────────────
+applyLayout();
+applyInputGrids();
+updateProgress();
+recalc();
+
+// Set initial summary state for mobile
+if (window.innerWidth < 900) {
+  summaryOpen = false;
+  document.getElementById('sumBody').classList.add('closed');
+  document.getElementById('sumChevron').style.transform = 'rotate(0)';
+}
+
+// Shipping option — init visual state
+document.getElementById('sc1').innerHTML = '<div class="radio-dot"></div>';
+</script>
+</body>
+</html>

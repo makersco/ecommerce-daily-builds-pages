@@ -1,0 +1,650 @@
+[
+  {
+    "date": "2026-06-14",
+    "slug": "fable",
+    "title": "FABLE",
+    "tagline": "Real-time facial recognition that instantly detects and blocks blacklisted individuals before they reach the counter.",
+    "category": "automation",
+    "color": "#3b82f6",
+    "features": [
+      "Lightning-fast blacklist matching — flags a blocked individual in under a fifth of a second, before any transaction goes through",
+      "Full record management — add, search, bulk-match, and remove entries, with a compliant audit trail for every change",
+      "On-the-spot flagging — outlet staff can flag a suspicious customer instantly, routed to a reviewer for approval",
+      "Built for scale — repeat lookups are served instantly, keeping running costs low even at high-volume outlets",
+      "Enterprise-grade reliability — automated deployment with built-in security checks before anything goes live"
+    ],
+    "tech_stack": ["Node.js", "AWS Rekognition", "AWS Lambda", "Amazon S3", "DynamoDB", "PostgreSQL", "Redis", "Docker", "Terraform", "TeamCity"],
+    "ui_style": "dark-enterprise",
+    "preview_url": "https://makersco.github.io/ecommerce-daily-builds/2026-06-14-fable/preview.html"
+  },
+  {
+    "date": "2026-06-03",
+    "slug": "glance",
+    "title": "GLANCE — Facial Recognition Attendance",
+    "tagline": "One glance. Attendance marked. AI-powered face recognition for instant, contactless workforce tracking.",
+    "category": "automation",
+    "color": "#997E67",
+    "features": [
+      "Sub-second face recognition — identifies registered employees in under 1 second, even in low light",
+      "Can't be fooled — blocks photos, videos, and printed masks from faking an entry",
+      "Real-time attendance sync — marks time instantly to a secure dashboard, no raw photos stored",
+      "Admin dashboard — late tracking, department reports, and exportable summaries in one web panel",
+      "PDPA-compliant — no raw images stored, only encrypted records kept"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "Dart",
+      "TensorFlow Lite",
+      "Firebase",
+      "Firestore",
+      "Cloud Functions"
+    ],
+    "ui_style": "dark-luxury",
+    "preview_url": "https://makersco.github.io/ecommerce-daily-builds/2026-06-03-glance/preview.html"
+  },
+  {
+    "date": "2026-05-20",
+    "cards": {
+      "date": "2026-05-20",
+      "mocks": [
+        {
+          "persona": "tech-startup-founder",
+          "full_name": "Iskandar Zulkarnain",
+          "job_title": "Founder & CEO",
+          "company": "Tepi Labs",
+          "phone": "+60 12-3947 8821",
+          "email": "iskandar@tepi.com.my",
+          "location": "Kuala Lumpur, Malaysia",
+          "style": "dark-luxury",
+          "color": "#d4a574",
+          "bg_concept": "Obsidian #0a0a0b surface with a slow champagne-gold shimmer sweep across a Fraunces serif wordmark, faint dot-grid texture at 6% opacity, and a hairline gold corner bracket framing the upper-right quadrant.",
+          "specialty": "Building infrastructure for Southeast Asia's next decade of AI startups.",
+          "filename": "mock-1-tech-startup-founder.html",
+          "business_type": "tech-startup-founder",
+          "person_name": "Iskandar Zulkarnain",
+          "brand_name": "Tepi Labs",
+          "title": "Founder & CEO",
+          "primary_color": "#d4a574",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-20/mock-1-tech-startup-founder.html",
+          "preview_url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-20/mock-1-tech-startup-founder.html"
+        },
+        {
+          "persona": "healthcare-doctor",
+          "full_name": "Dr. Anbarasi Sivakumar",
+          "job_title": "Consultant Cardiologist",
+          "company": "Pantai Heart & Vascular Centre",
+          "phone": "+60 16-7720 3358",
+          "email": "anbarasi@pantaiheart.com.my",
+          "location": "Bangsar, Kuala Lumpur",
+          "style": "glassmorphism",
+          "color": "#5b8def",
+          "bg_concept": "Soft cobalt mesh gradient backdrop with a frosted card at 8% white fill, 28px backdrop blur, hairline top-edge highlight, a faint ECG sinus-rhythm polyline drifting behind the name, and a quiet blue glow halo at the lower-right corner.",
+          "filename": "mock-2-healthcare-doctor.html",
+          "business_type": "healthcare-doctor",
+          "person_name": "Dr. Anbarasi Sivakumar",
+          "brand_name": "Pantai Heart & Vascular Centre",
+          "title": "Consultant Cardiologist",
+          "primary_color": "#5b8def",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-20/mock-2-healthcare-doctor.html",
+          "preview_url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-20/mock-2-healthcare-doctor.html"
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-05-19",
+    "slug": "loopvote-momentum-engine",
+    "title": "Loopvote",
+    "tagline": "A self-reinforcing vote engine where every interaction compounds signal into ranked momentum.",
+    "category": "analytics",
+    "color": "#d97757",
+    "features": [
+      "Momentum feed — ranked card list with animated vote counter, decay sparkline, and contributor avatar stack per post",
+      "Velocity bar chart — pure CSS horizontal bars showing votes-per-hour across the top 6 trending threads",
+      "Reputation donut — conic-gradient breakdown of contributor weight distribution by tier (Core, Trusted, New, Muted)",
+      "Decay control panel — interactive range sliders for half-life, ceiling, and gravity coefficients with live preview",
+      "Signal table — sortable thread list with author avatar, status pill (Rising, Peaked, Cooling, Locked), vote count, and trend column"
+    ],
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "Vanilla JS"
+    ],
+    "ui_style": "dark-saas",
+    "preview_url": "https://makersco.github.io/ecommerce-daily-builds/previews/2026-05-19.html",
+    "repo_url": "https://github.com/makersco/loopvote-momentum-engine",
+    "designs": [
+      {
+        "name": "Lumengrid",
+        "type": "dashboard",
+        "style": "tech-modern",
+        "color": "#2D7D6E",
+        "industry": "tech",
+        "description": "A local-first AI inference monitoring dashboard showing model performance across Metal and CUDA backends with a bento-style metrics grid and live token throughput visualization.",
+        "hero_copy": "Run frontier models on the hardware already on your desk",
+        "products": [
+          "Metal Runtime 2.4",
+          "CUDA Bridge Pro",
+          "Quantization Studio"
+        ],
+        "ui_details": "Bento 2+1 layout with a large left panel showing a CSS conic-gradient donut for GPU memory allocation and stacked smaller cards on the right for tokens/sec, thermal readings, and active sessions. Geist Mono for numeric data, Geist Sans for labels at 600 weight. Sidebar uses 8px spacing grid with pill-chip status badges in muted teal. Hover on metric cards triggers translateY(-2px) with shadow lift, focus rings outline 2px solid #2D7D6E with 2px offset. Bar charts rendered as div width percentages with 240ms cubic-bezier(0.25,0.46,0.45,0.94) entry.",
+        "date": "2026-05-19",
+        "filename": "design-1-dashboard.html",
+        "brand": "Lumengrid",
+        "niche": "tech",
+        "tagline": "A local-first AI inference monitoring dashboard showing model performance across Metal and CUDA backends with a bento-style metrics grid and live token throughput visualization.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-1-dashboard.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-1-dashboard.html"
+      },
+      {
+        "name": "Halewood Press",
+        "type": "storefront",
+        "style": "minimalist-light",
+        "color": "#8B5A3C",
+        "industry": "luxury",
+        "description": "An editorial storefront for a small-batch letterpress studio with an asymmetric hero, oversized serif type, and a horizontally scrolling catalog of numbered print editions.",
+        "hero_copy": "Pressed by hand in editions of forty",
+        "products": [
+          "Folio No. 14 — Cartography",
+          "Quarterly Bound Journal",
+          "Archive Print Set"
+        ],
+        "ui_details": "Left-aligned hero with Fraunces 800 at 96px paired with Cabinet Grotesk 400 body, image card offset to the right at 60% width with subtle paper texture via repeating linear-gradient. Single accent terracotta used only on numbered edition chips and link underlines. Product grid uses 2+1 asymmetric split, not equal columns. Cart icon shows pill-chip count badge. Cards animate on hover with scale(0.97) press feedback and 180ms transition. Type scale ratio 1.333x from 14px base.",
+        "date": "2026-05-19",
+        "filename": "design-2-storefront.html",
+        "brand": "Halewood Press",
+        "niche": "luxury",
+        "tagline": "An editorial storefront for a small-batch letterpress studio with an asymmetric hero, oversized serif type, and a horizontally scrolling catalog of numbered print editions.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-2-storefront.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-2-storefront.html"
+      },
+      {
+        "name": "Notchwork",
+        "type": "product-page",
+        "style": "neo-brutalist",
+        "color": "#C24E2C",
+        "industry": "retail",
+        "description": "A product page for an open-source modular laptop with exposed hardware shots, raw spec tables, and chunky bordered cards documenting each replaceable component.",
+        "hero_copy": "Every part documented. Every screw labeled.",
+        "products": [
+          "Mainboard R3",
+          "Hinge Kit Brass",
+          "Display Module 14\""
+        ],
+        "ui_details": "3px solid borders on every card, no shadows. Space Grotesk 700 for headers at 72px, 400 for body. Spec table with avatar-style component thumbnails in first column, status pill chips showing 'In Stock' and 'Backorder' in saturated rust. CSS-only horizontal bar chart comparing weight against reference laptops. Sticky add-to-cart bar at bottom with scale(0.97) on press. Focus rings 2px solid with 2px offset on all interactive elements. 8px grid throughout, mobile collapses to single column under 768px.",
+        "date": "2026-05-19",
+        "filename": "design-3-product-page.html",
+        "brand": "Notchwork",
+        "niche": "retail",
+        "tagline": "A product page for an open-source modular laptop with exposed hardware shots, raw spec tables, and chunky bordered cards documenting each replaceable component.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-3-product-page.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-3-product-page.html"
+      },
+      {
+        "name": "Ferncrest Provisions",
+        "type": "checkout",
+        "style": "minimalist-light",
+        "color": "#4A6B3A",
+        "industry": "food",
+        "description": "A two-step checkout for a regional CSA box service with a left summary panel showing the actual produce contents and a right form using inline validation pills.",
+        "hero_copy": "Your Tuesday box, ready for pickup",
+        "products": [
+          "Spring Greens Box",
+          "Heritage Grain Share",
+          "Orchard Stone Fruit"
+        ],
+        "ui_details": "2+1 column split: left card lists produce items with small illustrated icons in first column position, right form uses Outfit at 400/600/700 weights. Order total in 800 weight at 48px. Inline field validation as colored pill chips appearing inline-right of inputs with 240ms cubic-bezier(0.34,1.56,0.64,1) entry. Delivery slot selector as horizontal scroll of date cards with translateY(-2px) hover. Single sage accent used only for selected states and confirm button. Focus ring 2px solid sage with 2px offset.",
+        "date": "2026-05-19",
+        "filename": "design-4-checkout.html",
+        "brand": "Ferncrest Provisions",
+        "niche": "food",
+        "tagline": "A two-step checkout for a regional CSA box service with a left summary panel showing the actual produce contents and a right form using inline validation pills.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-4-checkout.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-19/design-4-checkout.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-05-17",
+    "cards": {
+      "date": "2026-05-17",
+      "mocks": [
+        {
+          "persona": "tech-startup-founder",
+          "full_name": "Wong Kai Sheng",
+          "job_title": "Co-Founder & CEO",
+          "company": "Nebula Labs Sdn Bhd",
+          "phone": "+60 12-3847 9921",
+          "email": "kaisheng@nebulalabs.com.my",
+          "location": "Kuala Lumpur, Malaysia",
+          "style": "glassmorphism",
+          "color": "#7C5CFF",
+          "bg_concept": "Frosted translucent layers over a deep indigo gradient with soft purple orbs and subtle grid lines diffusing through blurred glass panels.",
+          "specialty": "Building AI-native SaaS for Southeast Asian enterprises",
+          "filename": "mock-1-tech-startup-founder.html",
+          "business_type": "tech-startup-founder",
+          "person_name": "Wong Kai Sheng",
+          "brand_name": "Nebula Labs Sdn Bhd",
+          "title": "Co-Founder & CEO",
+          "primary_color": "#7C5CFF",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-17/mock-1-tech-startup-founder.html",
+          "preview_url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-17/mock-1-tech-startup-founder.html"
+        },
+        {
+          "persona": "restaurant-fnb",
+          "full_name": "Puan Siti Khadijah Ismail",
+          "job_title": "Executive Chef & Owner",
+          "company": "Rempah Warisan Bistro",
+          "phone": "+60 13-2284 5567",
+          "email": "chef.siti@rempahwarisan.com.my",
+          "location": "Shah Alam, Malaysia",
+          "style": "vibrant-bold",
+          "color": "#FF5A1F",
+          "bg_concept": "Bold tangerine-on-charcoal composition with oversized spice-pattern motifs, hand-drawn pandan leaves, and asymmetric color blocks evoking nasi kandar energy.",
+          "specialty": "Modern heritage Malay cuisine rooted in kampung tradition",
+          "filename": "mock-2-restaurant-fnb.html",
+          "business_type": "restaurant-fnb",
+          "person_name": "Puan Siti Khadijah Ismail",
+          "brand_name": "Rempah Warisan Bistro",
+          "title": "Executive Chef & Owner",
+          "primary_color": "#FF5A1F",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-17/mock-2-restaurant-fnb.html",
+          "preview_url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-17/mock-2-restaurant-fnb.html"
+        },
+        {
+          "persona": "legal-lawyer",
+          "full_name": "Ravi Sandrasegaran",
+          "job_title": "Managing Partner, Corporate & M&A",
+          "company": "Sandrasegaran & Lee Advocates",
+          "phone": "+60 16-7721 3408",
+          "email": "ravi@sandrasegaranlee.com.my",
+          "location": "Kuala Lumpur, Malaysia",
+          "style": "dark-luxury",
+          "color": "#C9A961",
+          "bg_concept": "Deep obsidian background with embossed champagne-gold serif monogram, faint art-deco linework, and a subtle vignette suggesting polished marble.",
+          "specialty": "Cross-border M&A and capital markets advisory",
+          "filename": "mock-3-legal-lawyer.html",
+          "business_type": "legal-lawyer",
+          "person_name": "Ravi Sandrasegaran",
+          "brand_name": "Sandrasegaran & Lee Advocates",
+          "title": "Managing Partner, Corporate & M&A",
+          "primary_color": "#C9A961",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-17/mock-3-legal-lawyer.html",
+          "preview_url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-17/mock-3-legal-lawyer.html"
+        }
+      ]
+    },
+    "designs": [
+      {
+        "name": "Halden Atelier",
+        "type": "storefront",
+        "style": "dark-luxury",
+        "color": "#b8956a",
+        "industry": "fashion",
+        "description": "Editorial storefront with offset asymmetric hero, oversized serif typography, and a bento product grid featuring textile-textured tiles.",
+        "hero_copy": "Garments built to outlast the season",
+        "products": [
+          "Heavyweight Wool Overcoat",
+          "Selvedge Denim Trouser",
+          "Hand-Stitched Derby Boot"
+        ],
+        "ui_details": "Two-column 60/40 hero split with Fraunces 800 headings at 1.333x scale on #0b0f1a background; left-aligned headline with image offset right showing a herringbone-texture CSS pattern; product grid uses 2+1 bento with one large feature tile and stacked smaller tiles; muted gold #b8956a accent on small caps section labels; status pill chip 'Limited run 040' in border-radius 20px; cards lift translateY(-2px) on hover with cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "date": "2026-05-17",
+        "filename": "design-1-storefront.html",
+        "brand": "Halden Atelier",
+        "niche": "fashion",
+        "tagline": "Editorial storefront with offset asymmetric hero, oversized serif typography, and a bento product grid featuring textile-textured tiles.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-1-storefront.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-1-storefront.html"
+      },
+      {
+        "name": "Klaviyr Console",
+        "type": "dashboard",
+        "style": "glassmorphism-dark",
+        "color": "#5b8def",
+        "industry": "tech",
+        "description": "Local-first design tool dashboard showing skill library, prototype renders, and a CSS conic-gradient render-quota donut on a frosted dark surface.",
+        "hero_copy": "Your skills, your sandbox, your system",
+        "products": [
+          "Brand System v3",
+          "Prototype Sandbox",
+          "HyperFrame Renderer"
+        ],
+        "ui_details": "Geist typeface with weights 300/400/600/700/800; #0a0a0f base with translucent panels at rgba(255,255,255,0.04) and 1px hairline borders rgba(255,255,255,0.06); left rail navigation 240px wide, main canvas with 2+1 bento; conic-gradient donut showing render quota 73% in #5b8def with neutral track; data table with circular avatar icons in first column listing recent prototypes; status pill chips for 'Rendering', 'Queued', 'Exported' in muted blue, amber, and sage; focus ring outline 2px solid #5b8def with 2px offset",
+        "date": "2026-05-17",
+        "filename": "design-2-dashboard.html",
+        "brand": "Klaviyr Console",
+        "niche": "tech",
+        "tagline": "Local-first design tool dashboard showing skill library, prototype renders, and a CSS conic-gradient render-quota donut on a frosted dark surface.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-2-dashboard.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-2-dashboard.html"
+      },
+      {
+        "name": "Olwen Press",
+        "type": "campaign",
+        "style": "neo-brutalist",
+        "color": "#d94f3a",
+        "industry": "retail",
+        "description": "Campaign landing for an open-source laptop launch with hard 1px black borders, stacked typographic blocks, and a CSS-bar specification chart.",
+        "hero_copy": "A laptop you can open without voiding anything",
+        "products": [
+          "Olwen 14 Mainboard Kit",
+          "Modular Keyboard Tray",
+          "Replaceable Battery Module"
+        ],
+        "ui_details": "Cabinet Grotesk for headings at 800 weight, body in Space Grotesk 400; bone-white #f4f1ea background with #1a1a1a text and brick-red #d94f3a accent; 2-column split hero left-aligned, isometric CSS line-art laptop offset right; bento spec grid with horizontal bar chart visualizing repairability score, port count, and battery cycles using width% bars; chunky 1px solid black borders on every card with 4px offset drop shadow; pill chips 'Open Hardware', 'CERN-OHL-S' in bold 700 weight; press state scale(0.97) at 100ms",
+        "date": "2026-05-17",
+        "filename": "design-3-campaign.html",
+        "brand": "Olwen Press",
+        "niche": "retail",
+        "tagline": "Campaign landing for an open-source laptop launch with hard 1px black borders, stacked typographic blocks, and a CSS-bar specification chart.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-3-campaign.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-3-campaign.html"
+      },
+      {
+        "name": "Branchwell Roast",
+        "type": "product-page",
+        "style": "minimalist-light",
+        "color": "#3d6b4a",
+        "industry": "food",
+        "description": "Single-origin coffee product page with a left-aligned editorial hero, tasting-note radar via CSS, and a quiet 2+1 cross-sell grid.",
+        "hero_copy": "Slow-roasted in batches of forty",
+        "products": [
+          "Yirgacheffe Single Origin",
+          "Cold Brew Concentrate",
+          "Ceramic Pour-Over Carafe"
+        ],
+        "ui_details": "Outfit typeface, body 400 and heading 700 at 1.25x scale; #faf7f2 background with deep forest #3d6b4a accent and #1c1c1c body text; left-aligned hero 55/45 with the bag rendered as CSS gradient with subtle paper-grain repeating-linear-gradient texture; tasting-note bars (Citrus 80%, Floral 60%, Cocoa 35%) using width% with 4px rounded ends; status pill 'Roasted 3 days ago' in muted sage; sticky right-side buy panel with quantity stepper, focus rings 2px solid #3d6b4a; touch targets 48px on mobile",
+        "date": "2026-05-17",
+        "filename": "design-4-product-page.html",
+        "brand": "Branchwell Roast",
+        "niche": "food",
+        "tagline": "Single-origin coffee product page with a left-aligned editorial hero, tasting-note radar via CSS, and a quiet 2+1 cross-sell grid.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-4-product-page.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-4-product-page.html"
+      },
+      {
+        "name": "Vellim Sport",
+        "type": "checkout",
+        "style": "tech-modern",
+        "color": "#e85d2f",
+        "industry": "sport",
+        "description": "Retro-console-inspired checkout with a pixel-precise stepper, order summary card, and a CSS donut shipping progress indicator.",
+        "hero_copy": "Review your kit, then ship it",
+        "products": [
+          "Trail Runner Mid",
+          "Compression Base Layer",
+          "Hydration Vest 8L"
+        ],
+        "ui_details": "Satoshi typeface with 300 body and 700 labels; #111827 base with warm orange #e85d2f accent and #f5f5f0 cards; 2-column 65/35 layout, checkout steps left-aligned with numbered stepper using filled and outlined states, summary card right; line items as data table with thumbnail avatars in first column, quantity steppers with scale(0.97) press; conic-gradient donut showing 'Order ready in 2 of 4 steps' at 50%; pill chips 'Free returns', 'Carbon-neutral shipping'; CTA button with translateY(-2px) hover and cubic-bezier(0.34, 1.56, 0.64, 1) spring on success state",
+        "date": "2026-05-17",
+        "filename": "design-5-checkout.html",
+        "brand": "Vellim Sport",
+        "niche": "sport",
+        "tagline": "Retro-console-inspired checkout with a pixel-precise stepper, order summary card, and a CSS donut shipping progress indicator.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-5-checkout.html",
+        "preview_url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-17/design-5-checkout.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-05-13",
+    "slug": "kebab-5-words",
+    "title": "Kebab Shop Management System",
+    "tagline": "Effortlessly manage your kebab shop operations",
+    "category": "inventory",
+    "color": "orange",
+    "features": [
+      "Inventory tracking with real-time updates",
+      "Online ordering and delivery management",
+      "Customer loyalty program",
+      "Marketing automation for promotions",
+      "Automatic report generation"
+    ],
+    "repo_url": "https://github.com/makersco/2026-05-13-kebab-5-words",
+    "preview_url": "https://makersco.github.io/ecommerce-daily-builds/previews/2026-05-13.html"
+  },
+  {
+    "date": "2026-05-11",
+    "cards": {
+      "date": "2026-05-11",
+      "mocks": [
+        {
+          "index": 1,
+          "key": "healthcare-doctor-soft-pastel",
+          "business_type": "healthcare-doctor",
+          "style": "soft-pastel",
+          "brand_name": "MediCare Clinic",
+          "person_name": "Dr. Aisha Rahman",
+          "title": "General Practitioner",
+          "primary_color": "#7DB8C1",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-11/mock-1-healthcare-doctor.html"
+        },
+        {
+          "index": 2,
+          "key": "tech-startup-tech-modern",
+          "business_type": "tech-startup",
+          "style": "tech-modern",
+          "brand_name": "NexaLabs",
+          "person_name": "Jordan Lim Wei Chen",
+          "title": "Co-Founder & CTO",
+          "primary_color": "#00D4FF",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-11/mock-2-tech-startup.html"
+        },
+        {
+          "index": 3,
+          "key": "education-tutor-minimalist-clean",
+          "business_type": "education-tutor",
+          "style": "minimalist-clean",
+          "brand_name": "Bright Minds Academy",
+          "person_name": "Sarah Tan Mei Ling",
+          "title": "Senior Tutor & Educator",
+          "primary_color": "#2C3E50",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-11/mock-3-education-tutor.html"
+        }
+      ],
+      "repo_url": "https://github.com/makersco/2026-05-11-makersco-digital-cards"
+    }
+  },
+  {
+    "date": "2026-05-10",
+    "slug": "marketplace-fee-profit-calculator",
+    "title": "Marketplace Fee & Profit Calculator",
+    "tagline": "Instantly see your true take-home profit across Shopee, Lazada, and TikTok Shop after all fees and discounts.",
+    "category": "analytics",
+    "color": "emerald",
+    "features": [
+      "Input product cost, selling price, and shipping fee to get real-time net profit across all three platforms simultaneously",
+      "Up-to-date fee tables for Shopee (including 5% tech fee), Lazada, and TikTok Shop Vietnam/MY with Q2 2026 rates",
+      "Break-even price calculator that works backwards from desired margin percentage",
+      "Side-by-side platform comparison table showing commission, tech fee, payment fee, and net payout per unit",
+      "Save and manage a product catalogue with historical profit snapshots to track margin erosion over time"
+    ],
+    "repo_url": "https://github.com/makersco/2026-05-10-marketplace-fee-profit-calculator",
+    "designs": [
+      {
+        "index": 1,
+        "type": "storefront",
+        "brand": "Lumaire",
+        "niche": "premium organic skincare and wellness",
+        "style": "luxury dark",
+        "color": "#C9A96E",
+        "tagline": "Ritual. Radiance. Results.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-10/design-1-storefront.html"
+      },
+      {
+        "index": 2,
+        "type": "product-page",
+        "brand": "Kicklab",
+        "niche": "limited edition sneakers and streetwear",
+        "style": "neo-brutalist",
+        "color": "#FF3B00",
+        "tagline": "Drop culture, built different.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-10/design-2-product-page.html"
+      },
+      {
+        "index": 3,
+        "type": "checkout",
+        "brand": "Folia",
+        "niche": "sustainable home goods and eco lifestyle products",
+        "style": "minimalist light",
+        "color": "#4A7C59",
+        "tagline": "Good for home. Good for earth.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-10/design-3-checkout.html"
+      },
+      {
+        "index": 4,
+        "type": "dashboard",
+        "brand": "Sellerflow",
+        "niche": "multi-channel ecommerce seller analytics platform",
+        "style": "glassmorphism dark",
+        "color": "#6366F1",
+        "tagline": "Every metric that moves your margin.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-10/design-4-dashboard.html"
+      },
+      {
+        "index": 5,
+        "type": "campaign",
+        "brand": "Zestbay",
+        "niche": "trendy fashion and accessories for Gen Z",
+        "style": "vibrant gen-z",
+        "color": "#FF2D78",
+        "tagline": "48 hours. Unreal deals. No cap.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-10/design-5-campaign.html"
+      }
+    ],
+    "figma_plugin_url": "https://github.com/makersco/ecommerce-daily-builds/blob/main/designs/2026-05-10/figma-plugin.js",
+    "cards": {
+      "date": "2026-05-10",
+      "mocks": [
+        {
+          "index": 1,
+          "key": "creative-freelancer-neo-brutalist",
+          "business_type": "creative-freelancer",
+          "style": "neo-brutalist",
+          "brand_name": "Rawform Studio",
+          "person_name": "Mika Toh",
+          "title": "Visual Designer & Art Director",
+          "primary_color": "#FF3B00",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-10/mock-1-creative-freelancer.html"
+        },
+        {
+          "index": 2,
+          "key": "restaurant-fnb-dark-luxury",
+          "business_type": "restaurant-fnb",
+          "style": "dark-luxury",
+          "brand_name": "Ember & Salt",
+          "person_name": "Danielle Khor",
+          "title": "Executive Chef & Co-Founder",
+          "primary_color": "#C9A96E",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-10/mock-2-restaurant-fnb.html"
+        },
+        {
+          "index": 3,
+          "key": "real-estate-agent-glassmorphism",
+          "business_type": "real-estate-agent",
+          "style": "glassmorphism",
+          "brand_name": "Skyline Properties",
+          "person_name": "Adrian Lim",
+          "title": "Senior Property Consultant",
+          "primary_color": "#5BA4FF",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-10/mock-3-real-estate-agent.html"
+        },
+        {
+          "index": 4,
+          "key": "fitness-wellness-coach-vibrant-bold",
+          "business_type": "fitness-wellness-coach",
+          "style": "vibrant-bold",
+          "brand_name": "PeakForm",
+          "person_name": "Yasmin Razali",
+          "title": "Certified Strength & Wellness Coach",
+          "primary_color": "#00D084",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-10/mock-4-fitness-wellness-coach.html"
+        },
+        {
+          "index": 5,
+          "key": "legal-lawyer-professional-classic",
+          "business_type": "legal-lawyer",
+          "style": "professional-classic",
+          "brand_name": "Tan & Associates",
+          "person_name": "Jonathan Tan",
+          "title": "Partner, Corporate & Commercial Law",
+          "primary_color": "#1B2A4A",
+          "url": "https://makersco.github.io/ecommerce-daily-builds/cards/2026-05-10/mock-5-legal-lawyer.html"
+        }
+      ],
+      "repo_url": "https://github.com/makersco/2026-05-10-makersco-digital-cards"
+    },
+    "preview_url": "https://makersco.github.io/ecommerce-daily-builds/previews/2026-05-10.html"
+  },
+  {
+    "date": "2026-05-09",
+    "slug": "variant-sales-insight-dashboard",
+    "title": "Variant Sales Insight Dashboard",
+    "tagline": "See exactly which product variants are selling — the reporting gap Shopify forgot to fix.",
+    "category": "analytics",
+    "color": "indigo",
+    "features": [
+      "Connect any Shopify store via Admin API key with one-time setup",
+      "Variant-level sales breakdown by SKU, color, size, or any custom option",
+      "Top and bottom performing variants ranked by revenue and units sold",
+      "Date-range filtering with period-over-period comparison",
+      "CSV export of variant performance data for buyer and reorder decisions"
+    ],
+    "repo_url": "https://github.com/makersco/ecommerce-daily-builds/tree/main/2026-05-09-variant-sales-insight-dashboard",
+    "designs": [
+      {
+        "index": 1,
+        "type": "storefront",
+        "brand": "VLTX",
+        "niche": "premium urban sneakers and limited-edition streetwear drops",
+        "style": "glassmorphism dark",
+        "color": "#6366f1",
+        "tagline": "Every step, a statement.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-09/design-1-storefront.html"
+      },
+      {
+        "index": 2,
+        "type": "product-page",
+        "brand": "Kinetra",
+        "niche": "AI-powered health wearables and biometric fitness trackers",
+        "style": "minimalist light",
+        "color": "#0ea5e9",
+        "tagline": "Know your body. Own your edge.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-09/design-2-product-page.html"
+      },
+      {
+        "index": 3,
+        "type": "checkout",
+        "brand": "Luminae",
+        "niche": "organic botanical skincare and clean beauty essentials",
+        "style": "soft pastel",
+        "color": "#f472b6",
+        "tagline": "Glow from the inside out.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-09/design-3-checkout.html"
+      },
+      {
+        "index": 4,
+        "type": "dashboard",
+        "brand": "Mercantile OS",
+        "niche": "multi-channel merchant analytics, inventory, and order management SaaS",
+        "style": "luxury dark",
+        "color": "#d97706",
+        "tagline": "Your store. Total clarity.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-09/design-4-dashboard.html"
+      },
+      {
+        "index": 5,
+        "type": "campaign",
+        "brand": "DRVN",
+        "niche": "limited-run performance streetwear and athleisure flash sales",
+        "style": "brutalist bold",
+        "color": "#ef4444",
+        "tagline": "48 hours. No reruns.",
+        "url": "https://makersco.github.io/ecommerce-daily-builds/designs/2026-05-09/design-5-campaign.html"
+      }
+    ],
+    "figma_plugin_url": "https://github.com/makersco/ecommerce-daily-builds/blob/main/designs/2026-05-09/figma-plugin.js",
+    "preview_url": "https://makersco.github.io/ecommerce-daily-builds/2026-05-09-variant-sales-insight-dashboard/preview.html"
+  }
+]

@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumengrid — Local AI Inference Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #2D7D6E;
+            --color-primary-hover: #246357;
+            --color-primary-muted: #E6F2EF;
+            --color-bg: #FAFAF9;
+            --color-surface: #FFFFFF;
+            --color-surface-2: #F5F5F4;
+            --color-border: #E7E5E4;
+            --color-border-strong: #D6D3D1;
+            --color-text: #1C1917;
+            --color-text-muted: #78716C;
+            --color-text-faint: #A8A29E;
+            --color-success: #16A34A;
+            --color-success-bg: #DCFCE7;
+            --color-warning: #D97706;
+            --color-warning-bg: #FEF3C7;
+            --color-danger: #DC2626;
+            --color-danger-bg: #FEE2E2;
+            --color-info: #0284C7;
+            --color-info-bg: #E0F2FE;
+            --shadow-sm: 0 1px 2px rgba(28,25,23,0.04);
+            --shadow-md: 0 4px 12px rgba(28,25,23,0.06);
+            --shadow-lift: 0 8px 24px rgba(28,25,23,0.10);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --font-sans: 'Geist', system-ui, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+        }
+
+        .root-container {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid #E7E5E4;
+            padding: 24px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-block {
+            height: 48px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: #2D7D6E;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 16px;
+        }
+
+        .logo-wordmark {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 17px;
+            color: #1C1917;
+            letter-spacing: -0.01em;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #A8A29E;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0 12px;
+            margin-bottom: 8px;
+            margin-top: 0;
+        }
+
+        .section-label.spaced {
+            margin-top: 24px;
+        }
+
+        .nav-item {
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #57534E;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2px;
+            cursor: pointer;
+            transition: background 150ms ease, color 150ms ease;
+            background: transparent;
+        }
+
+        .nav-item:hover {
+            background: #F5F5F4;
+            color: #1C1917;
+        }
+
+        .nav-item.active {
+            background: #E6F2EF;
+            color: #2D7D6E;
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 #2D7D6E;
+        }
+
+        .nav-item.active i {
+            color: #2D7D6E;
+        }
+
+        .nav-item:focus-visible {
+            outline: 2px solid #2D7D6E;
+            outline-offset: 2px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #F5F5F4;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2D7D6E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1C1917;
+        }
+
+        .user-plan {
+            font-size: 12px;
+            color: #78716C;
+        }
+
+        .main-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 64px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E7E5E4;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .breadcrumb {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: #78716C;
+        }
+
+        .breadcrumb-current {
+            color: #1C1917;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 280px;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 36px;
+            background: #F5F5F4;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 0 12px 0 36px;
+            font-size: 13px;
+            font-family: var(--font-sans);
+            color: #1C1917;
+        }
+
+        .search-input::placeholder {
+            color: #A8A29E;
+        }
+
+        .search-input:focus-visible {
+            outline: 2px solid #2D7D6E;
+            outline-offset: 2px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #A8A29E;
+            font-size: 13px;
+        }
+
+        .notification-button {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: #57534E;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 150ms ease;
+        }
+
+        .notification-button:hover {
+            background: #F5F5F4;
+        }
+
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            background: #DC2626;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+        }
+
+        .btn-primary {
+            height: 36px;
+            padding: 0 14px;
+            background: #2D7D6E;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 150ms ease;
+        }
+
+        .btn-primary:hover {
+            background: #246357;
+        }
+
+        .btn-primary:focus-visible {
+            outline: 2px solid #2D7D6E;
+            outline-offset: 2px;
+        }
+
+        .content-area {
+            padding: 32px;
+            background: #FAFAF9;
+            flex: 1;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .page-title-block h1 {
+            font-family: var(--font-sans);
+            font-size: 26px;
+            font-weight: 700;
+            color: #1C1917;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: #78716C;
+            margin-top: 4px;
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chip-live {
+            background: #DCFCE7;
+            color: #16A34A;
+        }
+
+        .chip-metal {
+            background: #E6F2EF;
+            color: #2D7D6E;
+        }
+
+        .chip-cuda {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #16A34A;
+            border-radius: 50%;
+            animation: pulse-dot 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .btn-filter {
+            background: #FFFFFF;
+            border: 1px solid #E7E5E4;
+            color: #57534E;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 150ms ease;
+        }
+
+        .btn-filter:hover {
+            background: #F5F5F4;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .bento-left {
+            background: #FFFFFF;
+            border: 1px solid #E7E5E4;
+            border-radius: 14px;
+            padding: 28px;
+            height: 420px;
+        }
+
+        .bento-right {
+            display: grid;
+            grid-template-rows: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .metric-card {
+            background: #FFFFFF;
+            border: 1px solid #E7E5E4;
+            border-radius: 14px;
+            padding: 20px;
+            transition: transform 200ms ease, box-shadow 200ms ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(28,25,23,0.10);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1C1917;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #78716C;
+            font-family: var(--font-mono);
+        }
+
+        .donut-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .donut {
+            width: 240px;
+            height: 240px;
+            background: conic-gradient(
+                #2D7D6E 0deg 158deg,
+                #5BAA9B 158deg 230deg,
+                #A7D4CB 230deg 274deg,
+                #E7E5E4 274deg 360deg
+            );
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-inner {
+            width: 170px;
+            height: 170px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-value {
+            font-family: var(--font-mono);
+            font-size: 34px;
+            font-weight: 600;
+            color: #1C1917;
+        }
+
+        .donut-label {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            color: #78716C;
+            margin-top: 2px;
+        }
+
+        .legend-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #E7E5E4;
+        }
+
+        .legend-item:last-child {
+            border-bottom: none;
+        }
+
+        .legend-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-swatch {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+
+        .legend-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1C1917;
+        }
+
+        .legend-value {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+            color: #1C1917;
+        }
+
+        .metric-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .metric-label-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metric-icon {
+            font-size: 16px;
+        }
+
+        .metric-label {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            color: #78716C;
+        }
+
+        .metric-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #DCFCE7;
+            color: #16A34A;
+        }
+
+        .badge-warning {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .badge-info {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .metric-number {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            font-weight: 600;
+            color: #1C1917;
+            margin: 8px 0 4px;
+        }
+
+        .sparkline {
+            width: 100%;
+            height: 4px;
+            background: #F5F5F4;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .sparkline-bar {
+            height: 100%;
+            background: #2D7D6E;
+            border-radius: 2px;
+            width: 0%;
+            transition: width 240ms cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+
+        .metric-subtext {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #78716C;
+            margin-top: 4px;
+        }
+
+        .secondary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card-chart {
+            background: #FFFFFF;
+            border: 1px solid #E7E5E4;
+            border-radius: 14px;
+            padding: 24px;
+            height: 320px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .range-chips {
+            display: flex;
+            gap: 4px;
+        }
+
+        .range-chip {
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: transparent;
+            color: #78716C;
+            border: none;
+            font-weight: 500;
+            transition: all 150ms ease;
+        }
+
+        .range-chip.active {
+            background: #1C1917;
+            color: #FFFFFF;
+        }
+
+        .range-chip:hover:not(.active) {
+            background: #F5F5F4;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 200px;
+            margin-top: 20px;
+        }
+
+        .bar {
+            flex: 1;
+            background: #2D7D6E;
+            border-radius: 4px 4px 0 0;
+            height: 0%;
+            transition: height 240ms cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+
+        .bar-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #A8A29E;
+        }
+
+        .backend-list {
+            margin-top: 20px;
+        }
+
+        .backend-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #E7E5E4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .backend-item:last-child {
+            border-bottom: none;
+        }
+
+        .backend-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-green { background: #16A34A; }
+        .dot-amber { background: #D97706; }
+        .dot-gray { background: #A8A29E; }
+
+        .backend-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .backend-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1C1917;
+        }
+
+        .backend-sub {
+            font-size: 12px;
+            color: #78716C;
+            margin-top: 2px;
+        }
+
+        .backend-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .backend-metric {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: #1C1917;
+        }
+
+        .status-chip {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .chip-healthy {
+            background: #DCFCE7;
+            color: #16A34A;
+        }
+
+        .chip-throttled {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .chip-offline {
+            background: #F5F5F4;
+            color: #78716C;
+        }
+
+        .table-section {
+            background: #FFFFFF;
+            border: 1px solid #E7E5E4;
+            border-radius: 14px;
+        }
+
+        .table-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #E7E5E4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .count-badge {
+            background: #F5F5F4;
+            color: #57534E;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-export {
+            border: 1px solid #E7E5E4;
+            background: #FFFFFF;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 150ms ease;
+        }
+
+        .btn-export:hover {
+            background: #F5F5F4;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #FAFAF9;
+        }
+
+        thead tr {
+            height: 44px;
+        }
+
+        thead th {
+            font-size: 11px;
+            font-weight: 600;
+            color: #78716C;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-align: left;
+            padding: 0 24px;
+        }
+
+        thead th:nth-child(5),
+        thead th:nth-child(7) {
+            text-align: right;
+        }
+
+        tbody tr {
+            height: 60px;
+            border-bottom: 1px solid #E7E5E4;
+            transition: background 120ms ease;
+        }
+
+        tbody tr:hover {
+            background: #FAFAF9;
+        }
+
+        tbody td {
+            font-size: 13px;
+            padding: 0 24px;
+        }
+
+        .session-id {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: #2D7D6E;
+            font-weight: 500;
+        }
+
+        .user-name-cell {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            color: #1C1917;
+        }
+
+        .model-cell {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: #57534E;
+        }
+
+        .backend-chip {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .backend-metal {
+            background: #E6F2EF;
+            color: #2D7D6E;
+        }
+
+        .backend-cuda {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .tokens-cell {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            text-align: right;
+        }
+
+        .status-cell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-streaming {
+            background: #DCFCE7;
+            color: #16A34A;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-complete {
+            background: #F5F5F4;
+            color: #57534E;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-queued {
+            background: #FEF3C7;
+            color: #D97706;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-throttled {
+            background: #FEE2E2;
+            color: #DC2626;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .duration-cell {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: #57534E;
+        }
+
+        .action-button {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: #78716C;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 150ms ease;
+        }
+
+        .action-button:hover {
+            background: #F5F5F4;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(28,25,23,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 520px;
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 24px 48px rgba(28,25,23,0.18);
+            animation: fadeIn 200ms ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1C1917;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: #57534E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 150ms ease;
+        }
+
+        .modal-close:hover {
+            background: #F5F5F4;
+        }
+
+        .modal-session-id {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: #2D7D6E;
+            margin-bottom: 20px;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .modal-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .modal-field-label {
+            font-size: 12px;
+            color: #78716C;
+            font-weight: 500;
+        }
+
+        .modal-field-value {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: #1C1917;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            height: 40px;
+            border: 1px solid #E7E5E4;
+            background: #FFFFFF;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 150ms ease;
+        }
+
+        .btn-secondary:hover {
+            background: #F5F5F4;
+        }
+
+        .btn-modal-primary {
+            flex: 1;
+            height: 40px;
+            background: #2D7D6E;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 150ms ease;
+        }
+
+        .btn-modal-primary:hover {
+            background: #246357;
+        }
+
+        .placeholder-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 400px;
+        }
+
+        .placeholder-card {
+            background: #FFFFFF;
+            border: 1px solid #E7E5E4;
+            border-radius: 14px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .placeholder-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1C1917;
+            margin-bottom: 8px;
+        }
+
+        .placeholder-text {
+            font-size: 14px;
+            color: #78716C;
+        }
+    </style>
+</head>
+<body>
+    <div class="root-container">
+        <aside class="sidebar">
+            <div class="logo-block">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-wordmark">Lumengrid</div>
+            </div>
+
+            <div class="section-label">OVERVIEW</div>
+            <div class="nav-item active" data-page="dashboard">
+                <i class="fas fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" data-page="gpu-monitor">
+                <i class="fas fa-microchip"></i>
+                <span>GPU Monitor</span>
+            </div>
+            <div class="nav-item" data-page="inference">
+                <i class="fas fa-bolt-lightning"></i>
+                <span>Inference</span>
+            </div>
+            <div class="nav-item" data-page="models">
+                <i class="fas fa-layer-group"></i>
+                <span>Models</span>
+            </div>
+            <div class="nav-item" data-page="throughput">
+                <i class="fas fa-chart-line"></i>
+                <span>Throughput</span>
+            </div>
+
+            <div class="section-label spaced">TOOLS</div>
+            <div class="nav-item" data-page="quantization">
+                <i class="fas fa-screwdriver-wrench"></i>
+                <span>Quantization</span>
+            </div>
+            <div class="nav-item" data-page="console">
+                <i class="fas fa-terminal"></i>
+                <span>Console</span>
+            </div>
+            <div class="nav-item" data-page="settings">
+                <i class="fas fa-gear"></i>
+                <span>Settings</span>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">AR</div>
+                    <div class="user-info">
+                        <div class="user-name">Aizat Rahim</div>
+                        <div class="user-plan">Pro Plan</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-column">
+            <div class="topbar">
+                <div class="breadcrumb">
+                    Dashboard / <span class="breadcrumb-current">Overview</span>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search models, sessions…">
+                    </div>
+                    <button class="notification-button">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="btn-primary" onclick="handleNewSession()">
+                        <i class="fas fa-plus"></i>
+                        <span>New Session</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="page active" id="page-dashboard">
+                    <div class="page-header">
+                        <div class="page-title-block">
+                            <h1>Inference Overview</h1>
+                            <div class="page-subtitle">Real-time monitoring across Metal and CUDA backends</div>
+                        </div>
+                        <div class="page-actions">
+                            <div class="chip chip-live">
+                                <span class="pulse-dot"></span>
+                                <span>Live</span>
+                            </div>
+                            <div class="chip chip-metal">Metal</div>
+                            <div class="chip chip-cuda">CUDA</div>
+                            <button class="btn-filter">
+                                <i class="fas fa-sliders"></i>
+                                <span>Filters</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bento-grid">
+                        <div class="bento-left">
+                            <div class="card-header">
+                                <div class="card-title">GPU Memory Allocation</div>
+                                <div class="card-subtitle">Apple M3 Max · 64GB Unified</div>
+                            </div>
+                            <div class="donut-layout">
+                                <div class="donut">
+                                    <div class="donut-inner">
+                                        <div class="donut-value">44%</div>
+                                        <div class="donut-label">Allocated</div>
+                                    </div>
+                                </div>
+                                <div class="legend-list">
+                                    <div class="legend-item">
+                                        <div class="legend-left">
+                                            <div class="legend-swatch" style="background: #2D7D6E;"></div>
+                                            <div class="legend-label">Llama 3.1 70B</div>
+                                        </div>
+                                        <div class="legend-value">28.2 GB</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-left">
+                                            <div class="legend-swatch" style="background: #5BAA9B;"></div>
+                                            <div class="legend-label">Mixtral 8x7B</div>
+                                        </div>
+                                        <div class="legend-value">12.8 GB</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-left">
+                                            <div class="legend-swatch" style="background: #A7D4CB;"></div>
+                                            <div class="legend-label">Embeddings Cache</div>
+                                        </div>
+                                        <div class="legend-value">7.9 GB</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-left">
+                                            <div class="legend-swatch" style="background: #E7E5E4;"></div>
+                                            <div class="legend-label">Available</div>
+                                        </div>
+                                        <div class="legend-value">15.1 GB</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bento-right">
+                            <div class="metric-card">
+                                <div class="metric-row">
+                                    <div class="metric-label-group">
+                                        <i class="fas fa-bolt metric-icon" style="color: #2D7D6E;"></i>
+                                        <span class="metric-label">Tokens / sec</span>
+                                    </div>
+                                    <div class="metric-badge badge-success">+12.4%</div>
+                                </div>
+                                <div class="metric-number">847.2</div>
+                                <div class="sparkline">
+                                    <div class="sparkline-bar" id="sparkline"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="metric-row">
+                                    <div class="metric-label-group">
+                                        <i class="fas fa-temperature-half metric-icon" style="color: #D97706;"></i>
+                                        <span class="metric-label">Thermal Readings</span>
+                                    </div>
+                                    <div class="metric-badge badge-warning">Normal</div>
+                                </div>
+                                <div class="metric-number">68°C</div>
+                                <div class="metric-subtext">GPU 71°C · CPU 58°C · NPU 52°C</div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="metric-row">
+                                    <div class="metric-label-group">
+                                        <i class="fas fa-circle-nodes metric-icon" style="color: #0284C7;"></i>
+                                        <span class="metric-label">Active Sessions</span>
+                                    </div>
+                                    <div class="metric-badge badge-info">4 streaming</div>
+                                </div>
+                                <div class="metric-number">12</div>
+                                <div class="metric-subtext">8 idle · 4 streaming · 2 queued</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="secondary-grid">
+                        <div class="card-chart">
+                            <div class="chart-header">
+                                <div class="card-title">Live Token Throughput</div>
+                                <div class="range-chips">
+                                    <button class="range-chip" onclick="handleRangeChip(this)">1H</button>
+                                    <button class="range-chip active" onclick="handleRangeChip(this)">6H</button>
+                                    <button class="range-chip" onclick="handleRangeChip(this)">24H</button>
+                                </div>
+                            </div>
+                            <div class="bar-chart" id="barChart">
+                                <div class="bar" data-height="42"></div>
+                                <div class="bar" data-height="58"></div>
+                                <div class="bar" data-height="35"></div>
+                                <div class="bar" data-height="71"></div>
+                                <div class="bar" data-height="64"></div>
+                                <div class="bar" data-height="82"></div>
+                                <div class="bar" data-height="76"></div>
+                                <div class="bar" data-height="91"></div>
+                                <div class="bar" data-height="68"></div>
+                                <div class="bar" data-height="79"></div>
+                                <div class="bar" data-height="86"></div>
+                                <div class="bar" data-height="73"></div>
+                            </div>
+                            <div class="bar-labels">
+                                <span>00</span>
+                                <span>02</span>
+                                <span>04</span>
+                                <span>06</span>
+                                <span>08</span>
+                                <span>10</span>
+                                <span>12</span>
+                                <span>14</span>
+                                <span>16</span>
+                                <span>18</span>
+                                <span>20</span>
+                                <span>22</span>
+                            </div>
+                        </div>
+
+                        <div class="card-chart">
+                            <div class="card-title">Backend Status</div>
+                            <div class="backend-list">
+                                <div class="backend-item">
+                                    <div class="backend-left">
+                                        <div class="status-dot dot-green"></div>
+                                        <div class="backend-info">
+                                            <div class="backend-name">Metal Runtime 2.4</div>
+                                            <div class="backend-sub">macOS · M3 Max</div>
+                                        </div>
+                                    </div>
+                                    <div class="backend-right">
+                                        <div class="backend-metric">847 tok/s</div>
+                                        <div class="status-chip chip-healthy">Healthy</div>
+                                    </div>
+                                </div>
+                                <div class="backend-item">
+                                    <div class="backend-left">
+                                        <div class="status-dot dot-green"></div>
+                                        <div class="backend-info">
+                                            <div class="backend-name">CUDA Bridge Pro</div>
+                                            <div class="backend-sub">RTX 4090 · 24GB</div>
+                                        </div>
+                                    </div>
+                                    <div class="backend-right">
+                                        <div class="backend-metric">1,204 tok/s</div>
+                                        <div class="status-chip chip-healthy">Healthy</div>
+                                    </div>
+                                </div>
+                                <div class="backend-item">
+                                    <div class="backend-left">
+                                        <div class="status-dot dot-amber"></div>
+                                        <div class="backend-info">
+                                            <div class="backend-name">Quantization Studio</div>
+                                            <div class="backend-sub">Q4_K_M · Active</div>
+                                        </div>
+                                    </div>
+                                    <div class="backend-right">
+                                        <div class="backend-metric">412 tok/s</div>
+                                        <div class="status-chip chip-throttled">Throttled</div>
+                                    </div>
+                                </div>
+                                <div class="backend-item">
+                                    <div class="backend-left">
+                                        <div class="status-dot dot-gray"></div>
+                                        <div class="backend-info">
+                                            <div class="backend-name">ROCm Adapter</div>
+                                            <div class="backend-sub">Not installed</div>
+                                        </div>
+                                    </div>
+                                    <div class="backend-right">
+                                        <div class="backend-metric">—</div>
+                                        <div class="status-chip chip-offline">Offline</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-section">
+                        <div class="table-header">
+                            <div class="table-title-group">
+                                <div class="card-title">Active Inference Sessions</div>
+                                <div class="count-badge">8</div>
+                            </div>
+                            <button class="btn-export">
+                                <i class="fas fa-download"></i>
+                                <span>Export CSV</span>
+                            </button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SESSION ID</th>
+                                    <th>USER</th>
+                                    <th>MODEL</th>
+                                    <th>BACKEND</th>
+                                    <th>TOKENS</th>
+                                    <th>STATUS</th>
+                                    <th>DURATION</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="session-id">inf_7K2x9p</span></td>
+                                    <td><span class="user-name-cell">Nurul Aisyah binti Hassan</span></td>
+                                    <td><span class="model-cell">Llama 3.1 70B</span></td>
+                                    <td><span class="backend-chip backend-metal">Metal</span></td>
+                                    <td class="tokens-cell">24,812</td>
+                                    <td>
+                                        <span class="status-streaming">
+                                            <span class="pulse-dot" style="width: 6px; height: 6px;"></span>
+                                            Streaming
+                                        </span>
+                                    </td>
+                                    <td><span class="duration-cell">02:14</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_7K2x9p', 'Nurul Aisyah binti Hassan', 'Llama 3.1 70B', 'Metal', '24,812')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="session-id">inf_3M8q4r</span></td>
+                                    <td><span class="user-name-cell">Daniel Tan Wei Ming</span></td>
+                                    <td><span class="model-cell">Mixtral 8x7B</span></td>
+                                    <td><span class="backend-chip backend-cuda">CUDA</span></td>
+                                    <td class="tokens-cell">18,304</td>
+                                    <td>
+                                        <span class="status-streaming">
+                                            <span class="pulse-dot" style="width: 6px; height: 6px;"></span>
+                                            Streaming
+                                        </span>
+                                    </td>
+                                    <td><span class="duration-cell">01:47</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_3M8q4r', 'Daniel Tan Wei Ming', 'Mixtral 8x7B', 'CUDA', '18,304')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="session-id">inf_9L1n6s</span></td>
+                                    <td><span class="user-name-cell">Siti Khadijah Omar</span></td>
+                                    <td><span class="model-cell">Phi-3 Medium</span></td>
+                                    <td><span class="backend-chip backend-metal">Metal</span></td>
+                                    <td class="tokens-cell">9,142</td>
+                                    <td><span class="status-complete">Complete</span></td>
+                                    <td><span class="duration-cell">00:38</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_9L1n6s', 'Siti Khadijah Omar', 'Phi-3 Medium', 'Metal', '9,142')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="session-id">inf_2H5v8t</span></td>
+                                    <td><span class="user-name-cell">Arjun Rajan Krishnan</span></td>
+                                    <td><span class="model-cell">Qwen2.5 32B</span></td>
+                                    <td><span class="backend-chip backend-cuda">CUDA</span></td>
+                                    <td class="tokens-cell">31,206</td>
+                                    <td>
+                                        <span class="status-streaming">
+                                            <span class="pulse-dot" style="width: 6px; height: 6px;"></span>
+                                            Streaming
+                                        </span>
+                                    </td>
+                                    <td><span class="duration-cell">03:02</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_2H5v8t', 'Arjun Rajan Krishnan', 'Qwen2.5 32B', 'CUDA', '31,206')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="session-id">inf_6B4j2w</span></td>
+                                    <td><span class="user-name-cell">Faridah Aziz Ibrahim</span></td>
+                                    <td><span class="model-cell">Llama 3.1 8B</span></td>
+                                    <td><span class="backend-chip backend-metal">Metal</span></td>
+                                    <td class="tokens-cell">5,478</td>
+                                    <td><span class="status-queued">Queued</span></td>
+                                    <td><span class="duration-cell">00:00</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_6B4j2w', 'Faridah Aziz Ibrahim', 'Llama 3.1 8B', 'Metal', '5,478')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="session-id">inf_1F7d3x</span></td>
+                                    <td><span class="user-name-cell">Lim Chee Keong</span></td>
+                                    <td><span class="model-cell">DeepSeek Coder</span></td>
+                                    <td><span class="backend-chip backend-metal">Metal</span></td>
+                                    <td class="tokens-cell">14,902</td>
+                                    <td>
+                                        <span class="status-streaming">
+                                            <span class="pulse-dot" style="width: 6px; height: 6px;"></span>
+                                            Streaming
+                                        </span>
+                                    </td>
+                                    <td><span class="duration-cell">01:24</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_1F7d3x', 'Lim Chee Keong', 'DeepSeek Coder', 'Metal', '14,902')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="session-id">inf_8C9z5y</span></td>
+                                    <td><span class="user-name-cell">Priya Devi Maniam</span></td>
+                                    <td><span class="model-cell">Gemma 2 27B</span></td>
+                                    <td><span class="backend-chip backend-cuda">CUDA</span></td>
+                                    <td class="tokens-cell">22,140</td>
+                                    <td><span class="status-throttled">Throttled</span></td>
+                                    <td><span class="duration-cell">02:51</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_8C9z5y', 'Priya Devi Maniam', 'Gemma 2 27B', 'CUDA', '22,140')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="session-id">inf_4G6w7z</span></td>
+                                    <td><span class="user-name-cell">Zulkifli bin Mohd Razak</span></td>
+                                    <td><span class="model-cell">Mistral 7B</span></td>
+                                    <td><span class="backend-chip backend-metal">Metal</span></td>
+                                    <td class="tokens-cell">7,809</td>
+                                    <td><span class="status-complete">Complete</span></td>
+                                    <td><span class="duration-cell">00:54</span></td>
+                                    <td>
+                                        <button class="action-button" onclick="openSessionModal('inf_4G6w7z', 'Zulkifli bin Mohd Razak', 'Mistral 7B', 'Metal', '7,809')">
+                                            <i class="fas fa-ellipsis"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="page" id="page-gpu-monitor">
+                    <div class="placeholder-page">
+                        <div class="placeholder-card">
+                            <div class="placeholder-title">GPU Monitor</div>
+                            <div class="placeholder-text">Module loading — telemetry stream connecting…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-inference">
+                    <div class="placeholder-page">
+                        <div class="placeholder-card">
+                            <div class="placeholder-title">Inference</div>
+                            <div class="placeholder-text">Module loading — telemetry stream connecting…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-models">
+                    <div class="placeholder-page">
+                        <div class="placeholder-card">
+                            <div class="placeholder-title">Models</div>
+                            <div class="placeholder-text">Module loading — telemetry stream connecting…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-throughput">
+                    <div class="placeholder-page">
+                        <div class="placeholder-card">
+                            <div class="placeholder-title">Throughput</div>
+                            <div class="placeholder-text">Module loading — telemetry stream connecting…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-quantization">
+                    <div class="placeholder-page">
+                        <div class="placeholder-card">
+                            <div class="placeholder-title">Quantization</div>
+                            <div class="placeholder-text">Module loading — telemetry stream connecting…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-console">
+                    <div class="placeholder-page">
+                        <div class="placeholder-card">
+                            <div class="placeholder-title">Console</div>
+                            <div class="placeholder-text">Module loading — telemetry stream connecting…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page" id="page-settings">
+                    <div class="placeholder-page">
+                        <div class="placeholder-card">
+                            <div class="placeholder-title">Settings</div>
+                            <div class="placeholder-text">Module loading — telemetry stream connecting…</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Session Details</div>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-session-id" id="modalSessionId">inf_7K2x9p</div>
+            <div class="modal-grid">
+                <div class="modal-field">
+                    <div class="modal-field-label">User</div>
+                    <div class="modal-field-value" id="modalUser">Nurul Aisyah binti Hassan</div>
+                </div>
+                <div class="modal-field">
+                    <div class="modal-field-label">Model</div>
+                    <div class="modal-field-value" id="modalModel">Llama 3.1 70B</div>
+                </div>
+                <div class="modal-field">
+                    <div class="modal-field-label">Backend</div>
+                    <div class="modal-field-value" id="modalBackend">Metal</div>
+                </div>
+                <div class="modal-field">
+                    <div class="modal-field-label">Tokens</div>
+                    <div class="modal-field-value" id="modalTokens">24,812</div>
+                </div>
+                <div class="modal-field">
+                    <div class="modal-field-label">Started</div>
+                    <div class="modal-field-value">14:32:18 UTC</div>
+                </div>
+                <div class="modal-field">
+                    <div class="modal-field-label">Latency (avg)</div>
+                    <div class="modal-field-value">142ms</div>
+                </div>
+                <div class="modal-field">
+                    <div class="modal-field-label">Temperature</div>
+                    <div class="modal-field-value">0.7</div>
+                </div>
+                <div class="modal-field">
+                    <div class="modal-field-label">Prompt tokens</div>
+                    <div class="modal-field-value">2,048</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary">Pause Session</button>
+                <button class="btn-modal-primary">View Logs</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleNavClick(element) {
+            const allNavItems = document.querySelectorAll('.nav-item');
+            allNavItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            const pageId = element.getAttribute('data-page');
+            switchPage(pageId);
+        }
+
+        function switchPage(pageId) {
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+
+        function openSessionModal(sessionId, user, model, backend, tokens) {
+            document.getElementById('modalSessionId').textContent = sessionId;
+            document.getElementById('modalUser').textContent = user;
+            document.getElementById('modalModel').textContent = model;
+            document.getElementById('modalBackend').textContent = backend;
+            document.getElementById('modalTokens').textContent = tokens;
+            document.getElementById('modalBackdrop').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalBackdrop').classList.remove('active');
+        }
+
+        function handleRangeChip(chip) {
+            const allChips = chip.parentElement.querySelectorAll('.range-chip');
+            allChips.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+        }
+
+        function handleNewSession() {
+            alert('Opening new session…');
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                handleNavClick(this);
+            });
+        });
+
+        document.getElementById('modalBackdrop').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        setTimeout(function() {
+            document.getElementById('sparkline').style.width = '78%';
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => {
+                const height = bar.getAttribute('data-height');
+                bar.style.height = height + '%';
+            });
+        }, 100);
+    </script>
+</body>
+</html>

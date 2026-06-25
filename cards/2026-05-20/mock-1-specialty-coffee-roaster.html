@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darren Chong Yu Jie - Pokok Kopi Roastery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: #F0EBE0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, #00000015 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.card-wrap {
+  width: 340px;
+  height: 200px;
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 0 auto;
+  position: relative;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.card-front {
+  background: #E94F1D;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-front::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: #00000020;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.card-front::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  width: 30px;
+  height: 35px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23000" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M12 11c-2 3-6 8-6 10h12c0-2-4-7-6-10z"/></svg>') no-repeat center;
+  background-size: contain;
+  opacity: 0.3;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: -8px;
+  transform: rotate(8deg);
+  background: #000;
+  color: #E94F1D;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.front-content {
+  position: relative;
+  z-index: 1;
+}
+
+.initial {
+  font-size: 48px;
+  font-weight: 900;
+  color: #000;
+  line-height: 1;
+  margin-bottom: 4px;
+  text-shadow: 2px 2px 0 #00000020;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 900;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+
+.company {
+  font-size: 13px;
+  font-weight: 700;
+  color: #000;
+  margin-top: 2px;
+}
+
+.card-back {
+  background: #000000;
+  border: 3px solid #E94F1D;
+  box-shadow: 6px 6px 0px #E94F1D;
+  padding: 24px;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.contact-row::before {
+  content: '▶';
+  color: #E94F1D;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  font-weight: 700;
+  color: #E94F1D;
+  min-width: 60px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.contact-value {
+  font-weight: 400;
+  flex: 1;
+}
+
+.tagline-back {
+  font-style: italic;
+  font-size: 11px;
+  color: #E94F1D;
+  margin-top: 8px;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.flip-hint {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #00000050;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+.badge {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@media (max-width: 400px) {
+  .card-wrap {
+    width: 300px;
+    height: 180px;
+  }
+  
+  .name {
+    font-size: 18px;
+  }
+  
+  .initial {
+    font-size: 42px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card-wrap" id="cardWrap">
+    <div class="card-inner" id="cardInner">
+      <div class="card-front">
+        <div class="badge">EST. 2019</div>
+        <div class="front-content">
+          <div class="initial">D</div>
+          <div class="name">Darren Chong<br>Yu Jie</div>
+          <div class="title">Head Roaster & Co-founder</div>
+          <div class="company">Pokok Kopi Roastery</div>
+        </div>
+      </div>
+      <div class="card-back">
+        <div class="contact-row">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+60 16-332 9087</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">darren@pokokkopi.com.my</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Bangsar, Kuala Lumpur</span>
+        </div>
+        <div class="tagline-back">
+          Single-origin Malaysian highland beans, roasted fortnightly in Bangsar
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="flip-hint">Tap to flip</div>
+</div>
+
+<script>
+document.getElementById('cardWrap').addEventListener('click', function() {
+  document.getElementById('cardInner').classList.toggle('flipped');
+});
+</script>
+</body>
+</html>

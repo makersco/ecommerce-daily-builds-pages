@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Lim Wei Chen · NexaLabs</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#fff;min-height:100vh;overflow-x:hidden}
+  .font-space{font-family:'Space Grotesk',sans-serif}
+  .banner{background:linear-gradient(90deg,#0a0a0f 0%,#1a0a2e 50%,#0a0a0f 100%);border-bottom:1px solid rgba(0,212,255,0.2);position:sticky;top:0;z-index:100;height:36px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .banner-inner{display:flex;align-items:center;gap:8px;white-space:nowrap;animation:marquee 30s linear infinite}
+  .banner-text{font-size:11px;color:rgba(0,212,255,0.9);letter-spacing:0.05em;font-weight:500}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .grid-bg{background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:40px 40px}
+  .glow-cyan{box-shadow:0 0 30px rgba(0,212,255,0.15),0 0 60px rgba(0,212,255,0.05)}
+  .glow-purple{box-shadow:0 0 30px rgba(123,47,190,0.2),0 0 60px rgba(123,47,190,0.1)}
+  .card-scene{width:340px;height:200px;perspective:1000px;cursor:pointer;margin:0 auto}
+  .card-3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.7s cubic-bezier(0.4,0.2,0.2,1)}
+  .card-3d.flipped{transform:rotateY(180deg)}
+  .card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden}
+  .card-front{background:linear-gradient(135deg,#00D4FF 0%,#0099cc 40%,#7B2FBE 100%)}
+  .card-back{background:linear-gradient(135deg,#0f0f1a 0%,#1a0a2e 60%,#0f1a0f 100%);border:1px solid rgba(0,212,255,0.3);transform:rotateY(180deg)}
+  .card-noise{position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .initials-circle{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;letter-spacing:-1px;flex-shrink:0}
+  .chip{height:6px;width:40px;background:linear-gradient(90deg,rgba(255,255,255,0.4),rgba(255,255,255,0.2));border-radius:2px;position:relative;overflow:hidden}
+  .chip::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);animation:shine 3s infinite}
+  @keyframes shine{0%{left:-100%}100%{left:200%}}
+  .contact-row{display:flex;align-items:center;gap:8px;font-size:10px;color:rgba(255,255,255,0.75);padding:3px 0}
+  .contact-row i{width:14px;color:#00D4FF;font-size:9px}
+  .social-btn{width:28px;height:28px;border-radius:8px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);display:flex;align-items:center;justify-content:center;color:#00D4FF;font-size:11px;transition:all 0.2s;cursor:pointer;text-decoration:none}
+  .social-btn:hover{background:rgba(0,212,255,0.2);border-color:#00D4FF;transform:translateY(-1px)}
+  .action-btn{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;border:none;font-family:'Inter',sans-serif;letter-spacing:0.01em}
+  .btn-primary{background:linear-gradient(135deg,#00D4FF,#0099cc);color:#0a0a0f}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,212,255,0.35)}
+  .btn-secondary{background:rgba(0,212,255,0.08);color:#00D4FF;border:1px solid rgba(0,212,255,0.25)}
+  .btn-secondary:hover{background:rgba(0,212,255,0.15);border-color:#00D4FF;transform:translateY(-2px)}
+  .btn-purple{background:rgba(123,47,190,0.15);color:#a855f7;border:1px solid rgba(123,47,190,0.3)}
+  .btn-purple:hover{background:rgba(123,47,190,0.25);border-color:#a855f7;transform:translateY(-2px)}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:0.03em}
+  .pill-cyan{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:#00D4FF}
+  .pill-purple{background:rgba(123,47,190,0.1);border:1px solid rgba(123,47,190,0.3);color:#a855f7}
+  .section-title-line{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.3),transparent)}
+  .qr-cell{fill:none}
+  .qr-cell.on{fill:#00D4FF}
+  .scan-label{font-size:9px;fill:rgba(0,212,255,0.6);font-family:'Inter',sans-serif}
+  .flip-hint{font-size:10px;color:rgba(0,212,255,0.5);text-align:center;margin-top:8px;letter-spacing:0.05em;display:flex;align-items:center;justify-content:center;gap:4px}
+  .flip-hint i{animation:spin-slow 4s linear infinite}
+  @keyframes spin-slow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  .scan-border{border:2px solid rgba(0,212,255,0.3);border-radius:12px;padding:12px;display:inline-block;position:relative}
+  .scan-border::before,.scan-border::after{content:'';position:absolute;width:14px;height:14px;border-color:#00D4FF}
+  .scan-border::before{top:-2px;left:-2px;border-top:2px solid;border-left:2px solid;border-radius:4px 0 0 0}
+  .scan-border::after{bottom:-2px;right:-2px;border-bottom:2px solid;border-right:2px solid;border-radius:0 0 4px 0}
+  .nexalab-dot{width:6px;height:6px;border-radius:50%;background:#00D4FF;display:inline-block;animation:pulse-dot 2s infinite}
+  @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+  .card-hover-hint{animation:bounce-subtle 2s ease-in-out infinite}
+  @keyframes bounce-subtle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- Sticky Banner -->
+<div class="banner">
+  <div class="banner-inner">
+    <span class="banner-text">✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span class="banner-text">✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✦ Digital Business Card by Makers Co · soonfookwg96@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="min-h-screen flex flex-col items-center justify-start py-10 px-4">
+
+  <!-- Section Title -->
+  <div class="flex items-center gap-3 w-full max-w-sm mb-8">
+    <div class="section-title-line"></div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <span style="font-size:13px;color:rgba(0,212,255,0.5);font-weight:600;letter-spacing:0.12em;text-transform:uppercase">Tech Startup Card</span>
+      <span class="nexalab-dot"></span>
+    </div>
+    <div class="section-title-line"></div>
+  </div>
+
+  <!-- 3D Flip Card -->
+  <div class="card-scene card-hover-hint mb-2" onclick="document.querySelector('.card-3d').classList.toggle('flipped')" title="Click to flip">
+    <div class="card-3d">
+
+      <!-- Front Face -->
+      <div class="card-face card-front">
+        <div class="card-noise"></div>
+        <!-- Decorative circles -->
+        <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.06)"></div>
+        <div style="position:absolute;bottom:-40px;left:-20px;width:100px;height:100px;border-radius:50%;background:rgba(0,0,0,0.1)"></div>
+        <!-- Rocket watermark -->
+        <div style="position:absolute;bottom:16px;right:16px;font-size:48px;opacity:0.08;transform:rotate(-15deg)">🚀</div>
+
+        <div style="position:relative;z-index:1;padding:24px;height:100%;display:flex;flex-direction:column;justify-content:space-between">
+          <!-- Top row -->
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="initials-circle font-space">JL</div>
+            <div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.15em;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:2px">NexaLabs Sdn Bhd</div>
+              <div class="chip"></div>
+            </div>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:4px">
+              <i class="fas fa-rocket" style="font-size:11px;color:rgba(255,255,255,0.5)"></i>
+            </div>
+          </div>
+
+          <!-- Name block -->
+          <div>
+            <div class="font-space" style="font-size:19px;font-weight:700;color:#fff;letter-spacing:-0.02em;line-height:1.2">Jordan Lim Wei Chen</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.75);margin-top:4px;font-weight:500;letter-spacing:0.04em">Co-Founder & CTO</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span style="width:20px;height:1px;background:rgba(255,255,255,0.3)"></span>
+              <span style="font-size:9px;color:rgba(255,255,255,0.5);letter-spacing:0.08em">NexaLabs Sdn Bhd</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back Face -->
+      <div class="card-face card-back">
+        <div class="card-noise"></div>
+        <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(123,47,190,0.1)"></div>
+        <div style="position:absolute;bottom:-30px;left:-10px;width:70px;height:70px;border-radius:50%;background:rgba(0,212,255,0.05)"></div>
+
+        <div style="position:relative;z-index:1;padding:20px;height:100%;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div class="contact-row">
+              <i class="fas fa-phone"></i>
+              <span>+60 16-789 0123</span>
+            </div>
+            <div class="contact-row">
+              <i class="fas fa-envelope"></i>
+              <span>jordan@nexalabs.io</span>
+            </div>
+            <div class="contact-row">
+              <i class="fas fa-globe"></i>
+              <span>www.nexalabs.io</span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="display:flex;gap:6px;margin-bottom:8px">
+                <a href="https://linkedin.com" target="_blank" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://twitter.com" target="_blank" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://github.com" target="_blank" class="social-btn"><i class="fab fa-github"></i></a>
+              </div>
+              <div style="font-size:9px;color:rgba(0,212,255,0.6);font-style:italic;letter-spacing:0.05em">Building tomorrow, today 🚀</div>
+            </div>
+            <!-- Mini SVG QR -->
+            <div>
+              <svg width="52" height="52" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                <rect width="52" height="52" rx="6" fill="rgba(0,212,255,0.05)" stroke="rgba(0,212,255,0.15)" stroke-width="1"/>
+                <!-- TL finder -->
+                <rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="#00D4FF" stroke-width="1.5"/>
+                <rect x="8" y="8" width="8" height="8" rx="1" fill="#00D4FF"/>
+                <!-- TR finder -->
+                <rect x="33" y="5" width="14" height="14" rx="2" fill="none" stroke="#00D4FF" stroke-width="1.5"/>
+                <rect x="36" y="8" width="8" height="8" rx="1" fill="#00D4FF"/>
+                <!-- BL finder -->
+                <rect x="5" y="33" width="14" height="14" rx="2" fill="none" stroke="#00D4FF" stroke-width="1.5"/>
+                <rect x="8" y="36" width="8" height="8" rx="1" fill="#00D4FF"/>
+                <!-- Data dots -->
+                <rect x="23" y="5" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="27" y="5" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="23" y="9" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="27" y="9" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="5" y="23" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="9" y="23" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="5" y="27" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="9" y="27" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="23" y="23" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="27" y="23" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="23" y="27" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="27" y="27" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="33" y="23" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="37" y="23" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="41" y="23" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="33" y="27" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="37" y="27" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="41" y="27" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="23" y="33" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="27" y="33" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="23" y="37" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="27" y="37" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="23" y="41" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="27" y="41" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="33" y="33" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="37" y="33" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="41" y="33" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="33" y="37" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="37" y="37" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="41" y="37" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="33" y="41" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+                <rect x="37" y="41" width="3" height="3" rx="0.5" fill="rgba(0,212,255,0.4)"/>
+                <rect x="41" y="41" width="3" height="3" rx="0.5" fill="#00D4FF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Flip hint -->
+  <div class="flip-hint mb-6">
+    <i class="fas fa-sync-alt" style="font-size:9px"></i>
+    <span>Click card to flip</span>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;padding-bottom:90px">
+    <div style="font-size:10px;color:rgba(255,255,255,0.15);letter-spacing:0.08em">Crafted by <span style="color:rgba(0,212,255,0.4)">Makers Co</span> · soonfookwg96@gmail.com</div>
+  </div>
+
+</div>
+
+<script>
+  // Keyboard: press space/enter to flip card
+  document.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter'){
+      const card=document.querySelector('.card-3d');
+      if(card){
+        e.preventDefault();card.classList.toggle('flipped');
+      }
+    }
+  });
+</script>
+</body>
+</html>

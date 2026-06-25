@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vellim Sport — Checkout</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --ink: #111827;
+  --ink-soft: #1f2937;
+  --ink-muted: #6b7280;
+  --line: #e5e7eb;
+  --paper: #f5f5f0;
+  --canvas: #fafaf7;
+  --accent: #e85d2f;
+  --accent-deep: #c4471f;
+  --accent-soft: #fde4d8;
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --white: #ffffff;
+  --shadow-card: 0 1px 2px rgba(17,24,39,0.04), 0 8px 24px rgba(17,24,39,0.06);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #fafaf7;
+  color: #111827;
+  font-weight: 300;
+  font-family: 'Satoshi', 'Inter', system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ TOPBAR ============ */
+.topbar {
+  height: 64px;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  background: #111827;
+  color: #e85d2f;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.logo-text {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  color: #111827;
+}
+
+.topnav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.topnav a {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  padding: 6px 2px;
+  transition: color 180ms ease;
+}
+
+.topnav a i {
+  font-size: 13px;
+}
+
+.topnav a:hover {
+  color: #111827;
+}
+
+.topnav a.active {
+  color: #111827;
+  font-weight: 700;
+}
+
+.topnav a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 2px;
+  background: #e85d2f;
+}
+
+.bag-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #111827;
+  font-size: 16px;
+}
+
+.bag-pill {
+  background: #e85d2f;
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ============ SHELL ============ */
+.shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 64px 32px;
+}
+
+/* ============ HERO ============ */
+.hero {
+  padding: 0 0 32px 0;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: #e85d2f;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 44px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.05;
+  margin-top: 12px;
+  margin-bottom: 0;
+  max-width: 680px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: #6b7280;
+  margin-top: 12px;
+  margin-bottom: 0;
+  max-width: 580px;
+}
+
+.chips {
+  margin-top: 20px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 180ms ease, color 180ms ease;
+  cursor: default;
+}
+
+.chip:hover {
+  background: #fde4d8;
+}
+
+.chip i {
+  font-size: 11px;
+}
+
+/* ============ GRID ============ */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 65fr 35fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.checkout-left {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.checkout-right {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ============ CARDS ============ */
+.card {
+  background: #f5f5f0;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  animation: rise 480ms ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stepper-card { animation-delay: 0ms; }
+.items-card { animation-delay: 80ms; }
+.ship-card { animation-delay: 160ms; }
+.donut-card { animation-delay: 120ms; }
+.summary-card { animation-delay: 200ms; }
+.pay-card { animation-delay: 280ms; }
+
+/* ============ STEPPER ============ */
+.stepper-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 24px 0;
+}
+
+.stepper {
+  display: flex;
+  gap: 0;
+  position: relative;
+}
+
+.step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+}
+
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 44px;
+  right: 8px;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-num.done {
+  background: #111827;
+  color: #ffffff;
+}
+
+.step-num.current {
+  background: #e85d2f;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px #fde4d8;
+}
+
+.step-num.upcoming {
+  background: #ffffff;
+  color: #6b7280;
+  border: 1.5px solid #e5e7eb;
+}
+
+.step.upcoming {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.step.done .step-label,
+.step.current .step-label {
+  color: #111827;
+}
+
+/* ============ ITEMS ============ */
+.items-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.items-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.items-count {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.items-table thead th {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b7280;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 0;
+  text-align: left;
+}
+
+.items-table thead th.center { text-align: center; width: 140px; }
+.items-table thead th.right { text-align: right; width: 100px; }
+
+.items-table tbody td {
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.items-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.item-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.item-name {
+  font-weight: 700;
+  color: #111827;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.item-meta {
+  font-weight: 300;
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.cell-center { text-align: center; }
+.cell-right { text-align: right; font-size: 14px; color: #111827; font-weight: 500; }
+
+/* ============ QTY STEPPER ============ */
+.qty {
+  display: inline-flex;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+  align-items: center;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #111827;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 80ms ease, background 160ms ease;
+}
+
+.qty-btn i { font-size: 10px; }
+
+.qty-btn:hover { background: #f5f5f0; }
+.qty-btn:active { transform: scale(0.97); }
+
+.qty-val {
+  width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #111827;
+}
+
+/* ============ SHIP FORM ============ */
+.ship-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #111827;
+}
+
+.ship-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 20px 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field { display: flex; flex-direction: column; }
+.field.full { grid-column: span 2; }
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.field input {
+  height: 44px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-family: 'Satoshi', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  color: #111827;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field input:focus {
+  border: 1.5px solid #e85d2f;
+  box-shadow: 0 0 0 4px #fde4d8;
+}
+
+/* ============ DONUT ============ */
+.donut-card h3,
+.summary-card h3,
+.pay-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111827;
+  margin: 0 0 12px 0;
+}
+
+.donut {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  margin: 16px auto 8px auto;
+  background: conic-gradient(#e85d2f 0deg 180deg, #e5e7eb 180deg 360deg);
+  position: relative;
+}
+
+.donut::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  background: #f5f5f0;
+  border-radius: 50%;
+}
+
+.donut-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  text-align: center;
+}
+
+.donut-pct {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.donut-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+}
+
+.donut-status {
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+  font-weight: 300;
+  margin: 8px 0 0 0;
+}
+
+/* ============ SUMMARY ============ */
+.summary-card h3 {
+  margin-bottom: 20px;
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  align-items: center;
+}
+
+.sum-row .label {
+  color: #6b7280;
+  font-weight: 300;
+}
+
+.sum-row .value {
+  color: #111827;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.free-chip {
+  background: #dcfce7;
+  color: #16a34a;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.sum-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 12px 0;
+  border: none;
+}
+
+.sum-total { padding: 6px 0 2px 0; }
+.sum-total .label { color: #111827; font-weight: 700; font-size: 16px; }
+.sum-total .value { color: #e85d2f; font-weight: 700; font-size: 22px; }
+
+.promo-wrap {
+  margin-top: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.promo-input {
+  flex: 1;
+  height: 40px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0 70px 0 14px;
+  font-family: 'Satoshi', 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: #111827;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.promo-input:focus {
+  border: 1.5px solid #e85d2f;
+  box-shadow: 0 0 0 4px #fde4d8;
+}
+
+.promo-apply {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #e85d2f;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 8px 10px;
+  font-family: inherit;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.promo-input.shake {
+  animation: shake 240ms ease;
+}
+
+.cta-btn {
+  width: 100%;
+  height: 52px;
+  margin-top: 20px;
+  background: #e85d2f;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  transition: transform 220ms var(--spring), background 220ms ease, box-shadow 220ms ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(232,93,47,0.35);
+  background: #c4471f;
+}
+
+.cta-btn:active {
+  transform: translateY(0);
+}
+
+.cta-btn.success {
+  background: #16a34a;
+  transition: all 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.security-row {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ============ PAY ============ */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pay-tile {
+  height: 44px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #111827;
+  font-size: 20px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.pay-tile:hover {
+  background: #fde4d8;
+}
+
+.pay-tile.active {
+  border: 1.5px solid #e85d2f;
+  background: #fde4d8;
+}
+
+.pay-tile.text-tile {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.pay-tile.text-tile.small {
+  font-size: 11px;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  max-width: 1280px;
+  margin: 40px auto 0 auto;
+  padding: 40px 32px 32px 32px;
+  border-top: 1px solid #e5e7eb;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer-brand .logo-lockup { margin-bottom: 12px; }
+.footer-tag {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 300;
+  max-width: 320px;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.newsletter {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter input {
+  flex: 1;
+  height: 40px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.newsletter input:focus {
+  border: 1.5px solid #e85d2f;
+  box-shadow: 0 0 0 4px #fde4d8;
+}
+
+.newsletter button {
+  height: 40px;
+  padding: 0 16px;
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 14px 0;
+  color: #111827;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  color: #6b7280;
+  text-decoration: none;
+  padding: 4px 0;
+  font-weight: 400;
+  transition: color 160ms ease;
+}
+
+.footer-col a:hover { color: #111827; }
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.socials a {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
+  font-size: 13px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.socials a:hover {
+  background: #111827;
+  color: #e85d2f;
+}
+
+.footer-base {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 32px 32px 32px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b7280;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo-lockup">
+    <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
+    <span class="logo-text">VELLIM SPORT</span>
+  </div>
+  <nav class="topnav">
+    <a href="#"><i class="fa-solid fa-shop"></i> Shop</a>
+    <a href="#"><i class="fa-solid fa-shoe-prints"></i> Gear</a>
+    <a href="#"><i class="fa-solid fa-user"></i> Account</a>
+    <a href="#" class="active"><i class="fa-solid fa-bag-shopping"></i> Checkout</a>
+  </nav>
+  <div class="bag-indicator">
+    <i class="fa-solid fa-basket-shopping"></i>
+    <span class="bag-pill">3</span>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="hero">
+    <span class="eyebrow">CHECKOUT · STEP 2 OF 4</span>
+    <h1 class="hero-title">Review your kit, then ship it</h1>
+    <p class="hero-sub">You're 50% to the trailhead. Confirm your items, address, and payment.</p>
+    <div class="chips">
+      <span class="chip"><i class="fa-solid fa-rotate-left"></i> Free returns</span>
+      <span class="chip"><i class="fa-solid fa-leaf" style="color:#16a34a"></i> Carbon-neutral shipping</span>
+      <span class="chip"><i class="fa-solid fa-truck-fast" style="color:#e85d2f"></i> Ships in 24h</span>
+    </div>
+  </section>
+
+  <section class="checkout-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="checkout-left">
+
+      <!-- STEPPER CARD -->
+      <div class="card stepper-card">
+        <h2>Checkout</h2>
+        <div class="stepper">
+          <div class="step done">
+            <div class="step-num done"><i class="fa-solid fa-check"></i></div>
+            <div class="step-label">Cart</div>
+          </div>
+          <div class="step current">
+            <div class="step-num current">2</div>
+            <div class="step-label">Shipping</div>
+          </div>
+          <div class="step upcoming">
+            <div class="step-num upcoming">3</div>
+            <div class="step-label">Payment</div>
+          </div>
+          <div class="step upcoming">
+            <div class="step-num upcoming">4</div>
+            <div class="step-label">Confirm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEMS CARD -->
+      <div class="card items-card">
+        <div class="items-head">
+          <h2>Your kit</h2>
+          <span class="items-count">3 items</span>
+        </div>
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>ITEM</th>
+              <th class="center">QTY</th>
+              <th class="right">PRICE</th>
+              <th class="right">TOTAL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="item-cell">
+                  <div class="thumb"><i class="fa-solid fa-shoe-prints" style="color:#e85d2f"></i></div>
+                  <div>
+                    <div class="item-name">Trail Runner Mid</div>
+                    <div class="item-meta">Size 9 · Lava Black</div>
+                  </div>
+                </div>
+              </td>
+              <td class="cell-center">
+                <div class="qty">
+                  <button class="qty-btn" data-action="minus"><i class="fa-solid fa-minus"></i></button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </td>
+              <td class="cell-right">RM 489.00</td>
+              <td class="cell-right">RM 489.00</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="item-cell">
+                  <div class="thumb"><i class="fa-solid fa-shirt" style="color:#e85d2f"></i></div>
+                  <div>
+                    <div class="item-name">Compression Base Layer</div>
+                    <div class="item-meta">Size M · Slate</div>
+                  </div>
+                </div>
+              </td>
+              <td class="cell-center">
+                <div class="qty">
+                  <button class="qty-btn" data-action="minus"><i class="fa-solid fa-minus"></i></button>
+                  <span class="qty-val">2</span>
+                  <button class="qty-btn" data-action="plus"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </td>
+              <td class="cell-right">RM 159.00</td>
+              <td class="cell-right">RM 318.00</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="item-cell">
+                  <div class="thumb"><i class="fa-solid fa-bottle-water" style="color:#e85d2f"></i></div>
+                  <div>
+                    <div class="item-name">Hydration Vest 8L</div>
+                    <div class="item-meta">Volume 8L · Ember</div>
+                  </div>
+                </div>
+              </td>
+              <td class="cell-center">
+                <div class="qty">
+                  <button class="qty-btn" data-action="minus"><i class="fa-solid fa-minus"></i></button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </td>
+              <td class="cell-right">RM 329.00</td>
+              <td class="cell-right">RM 329.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SHIPPING CARD -->
+      <div class="card ship-card">
+        <h2>Shipping address</h2>
+        <p class="ship-sub">We deliver across Peninsular Malaysia in 1–3 business days.</p>
+        <div class="form-grid">
+          <div class="field full">
+            <label>Full name</label>
+            <input type="text" value="Nurul Aisyah binti Ridzuan">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" value="aisyah.ridzuan@vellim.my">
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" value="+60 12-348 7721">
+          </div>
+          <div class="field full">
+            <label>Address line</label>
+            <input type="text" value="Unit 14-08, Residensi Aurora, Jalan Tun Razak">
+          </div>
+          <div class="field">
+            <label>City</label>
+            <input type="text" value="Kuala Lumpur">
+          </div>
+          <div class="field">
+            <label>Postcode</label>
+            <input type="text" value="50400">
+          </div>
+          <div class="field full">
+            <label>State</label>
+            <input type="text" value="Wilayah Persekutuan">
+          </div>
+          <div class="field full">
+            <label>Delivery note</label>
+            <input type="text" value="Leave at concierge, level G">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="checkout-right">
+
+      <!-- DONUT CARD -->
+      <div class="card donut-card">
+        <h3>Order progress</h3>
+        <div class="donut">
+          <div class="donut-label">
+            <div class="donut-pct">50%</div>
+            <div class="donut-sub">2 of 4 steps</div>
+          </div>
+        </div>
+        <p class="donut-status">Order ready in 2 of 4 steps</p>
+      </div>
+
+      <!-- SUMMARY CARD -->
+      <div class="card summary-card">
+        <h3>Order summary</h3>
+        <div class="sum-row">
+          <span class="label">Subtotal</span>
+          <span class="value">RM 1,136.00</span>
+        </div>
+        <div class="sum-row">
+          <span class="label">Shipping</span>
+          <span class="value">RM 0.00 <span class="free-chip">FREE</span></span>
+        </div>
+        <div class="sum-row">
+          <span class="label">Carbon offset</span>
+          <span class="value">Included</span>
+        </div>
+        <div class="sum-row">
+          <span class="label">Tax (SST 8%)</span>
+          <span class="value">RM 90.88</span>
+        </div>
+        <hr class="sum-divider">
+        <div class="sum-row sum-total">
+          <span class="label">Total</span>
+          <span class="value">RM 1,226.88</span>
+        </div>
+        <div class="promo-wrap">
+          <input type="text" class="promo-input" placeholder="Add promo code">
+          <button class="promo-apply">APPLY</button>
+        </div>
+        <button class="cta-btn">Pay RM 1,226.88 <i class="fa-solid fa-arrow-right" style="margin-left:10px"></i></button>
+        <div class="security-row">
+          <i class="fa-solid fa-lock"></i> Secure checkout · Stripe + FPX
+        </div>
+      </div>
+
+      <!-- PAY CARD -->
+      <div class="card pay-card">
+        <h3>Pay with</h3>
+        <div class="pay-grid">
+          <div class="pay-tile active"><i class="fa-brands fa-cc-visa"></i></div>
+          <div class="pay-tile"><i class="fa-brands fa-cc-mastercard"></i></div>
+          <div class="pay-tile text-tile">FPX</div>
+          <div class="pay-tile text-tile small">GrabPay</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="logo-lockup">
+      <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
+      <span class="logo-text">VELLIM SPORT</span>
+    </div>
+    <p class="footer-tag">Engineered in Kuala Lumpur for runners, climbers, and weekend trail chasers. Built to outlast the weather.</p>
+    <form class="newsletter" onsubmit="event.preventDefault();">
+      <input type="email" placeholder="your@email.com">
+      <button type="submit">Join</button>
+    </form>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <a href="#">Footwear</a>
+    <a href="#">Apparel</a>
+    <a href="#">Hydration</a>
+    <a href="#">Accessories</a>
+  </div>
+  <div class="footer-col">
+    <h4>Support</h4>
+    <a href="#">Order tracking</a>
+    <a href="#">Returns</a>
+    <a href="#">Sizing guide</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <a href="#">About</a>
+    <a href="#">Field journal</a>
+    <a href="#">Athletes</a>
+    <a href="#">Sustainability</a>
+    <div class="socials">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-strava"></i></a>
+      <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-base">
+  <span>© 2026 Vellim Sport Sdn Bhd · Reg 202301045772</span>
+  <span>Privacy · Terms · Cookies</span>
+</div>
+
+<script>
+  // Qty stepper logic
+  document.querySelectorAll('.qty').forEach(function(q) {
+    var minus = q.querySelector('[data-action="minus"]');
+    var plus  = q.querySelector('[data-action="plus"]');
+    var val   = q.querySelector('.qty-val');
+    minus.addEventListener('click', function() {
+      var n = parseInt(val.textContent, 10);
+      if (n > 1) val.textContent = (n - 1);
+    });
+    plus.addEventListener('click', function() {
+      var n = parseInt(val.textContent, 10);
+      if (n < 9) val.textContent = (n + 1);
+    });
+  });
+
+  // CTA button success flash
+  var cta = document.querySelector('.cta-btn');
+  if (cta) {
+    var original = cta.innerHTML;
+    cta.addEventListener('click', function() {
+      if (cta.classList.contains('success')) return;
+      cta.classList.add('success');
+      cta.innerHTML = '<i class="fa-solid fa-check"></i> Order placed';
+      setTimeout(function() {
+        cta.classList.remove('success');
+        cta.innerHTML = original;
+      }, 1200);
+    });
+  }
+
+  // Promo apply shake
+  var promoBtn = document.querySelector('.promo-apply');
+  var promoInput = document.querySelector('.promo-input');
+  if (promoBtn && promoInput) {
+    promoBtn.addEventListener('click', function() {
+      promoInput.classList.remove('shake');
+      void promoInput.offsetWidth;
+      promoInput.classList.add('shake');
+      setTimeout(function() { promoInput.classList.remove('shake'); }, 260);
+    });
+  }
+
+  // Payment tile selection
+  document.querySelectorAll('.pay-tile').forEach(function(t) {
+    t.addEventListener('click', function() {
+      document.querySelectorAll('.pay-tile').forEach(function(x) { x.classList.remove('active'); });
+      t.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kicklab — Air Riot 001 | Limited Drop</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: '#FF3B00',
+        'brand-dark': '#CC2F00',
+      },
+      fontFamily: {
+        mono: ['Courier New', 'monospace'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+  
+  * { box-sizing: border-box; }
+  
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #F5F0E8;
+    color: #0A0A0A;
+  }
+
+  .neo-border {
+    border: 3px solid #0A0A0A;
+    box-shadow: 5px 5px 0px #0A0A0A;
+  }
+
+  .neo-border-sm {
+    border: 2px solid #0A0A0A;
+    box-shadow: 3px 3px 0px #0A0A0A;
+  }
+
+  .neo-btn {
+    border: 3px solid #0A0A0A;
+    box-shadow: 4px 4px 0px #0A0A0A;
+    transition: all 0.1s ease;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .neo-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #0A0A0A;
+  }
+
+  .neo-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px #0A0A0A;
+  }
+
+  .neo-btn-brand {
+    background: #FF3B00;
+    color: #fff;
+  }
+
+  .neo-btn-black {
+    background: #0A0A0A;
+    color: #fff;
+  }
+
+  .neo-btn-white {
+    background: #F5F0E8;
+    color: #0A0A0A;
+  }
+
+  .size-btn {
+    border: 2px solid #0A0A0A;
+    box-shadow: 2px 2px 0px #0A0A0A;
+    transition: all 0.1s ease;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .size-btn:hover {
+    background: #FF3B00;
+    color: #fff;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #0A0A0A;
+  }
+
+  .size-btn.selected {
+    background: #FF3B00;
+    color: #fff;
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px #0A0A0A;
+  }
+
+  .size-btn.disabled {
+    background: #ddd;
+    color: #999;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .color-btn {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #0A0A0A;
+    box-shadow: 2px 2px 0px #0A0A0A;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    border-radius: 0;
+  }
+
+  .color-btn.selected {
+    box-shadow: 0px 0px 0px #0A0A0A;
+    transform: translate(2px, 2px);
+    outline: 3px solid #FF3B00;
+    outline-offset: 2px;
+  }
+
+  .thumb-img {
+    border: 2px solid #0A0A0A;
+    box-shadow: 2px 2px 0px #0A0A0A;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    object-fit: cover;
+  }
+
+  .thumb-img:hover, .thumb-img.active {
+    transform: translate(1px, 1px);
+    box-shadow: 0px 0px 0px #0A0A0A;
+    border-color: #FF3B00;
+  }
+
+  .tab-btn {
+    border: 2px solid #0A0A0A;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    padding: 10px 20px;
+    background: #F5F0E8;
+    transition: all 0.1s ease;
+  }
+
+  .tab-btn.active {
+    background: #0A0A0A;
+    color: #F5F0E8;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #FF3B00;
+    color: #fff;
+    border-top: 2px solid #0A0A0A;
+    border-bottom: 2px solid #0A0A0A;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .sticky-banner {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0A0A0A;
+    color: #F5F0E8;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-bottom: 2px solid #FF3B00;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-bar {
+    background: #F5F0E8;
+    border-bottom: 3px solid #0A0A0A;
+    position: sticky;
+    top: 36px;
+    z-index: 999;
+  }
+
+  .product-card {
+    border: 3px solid #0A0A0A;
+    box-shadow: 5px 5px 0px #0A0A0A;
+    background: #fff;
+    transition: all 0.15s ease;
+  }
+
+  .product-card:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px #0A0A0A;
+  }
+
+  .badge {
+    border: 2px solid #0A0A0A;
+    font-weight: 800;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+  }
+
+  .cart-count {
+    background: #FF3B00;
+    color: #fff;
+    border: 2px solid #0A0A0A;
+    border-radius: 0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .review-card {
+    border: 2px solid #0A0A0A;
+    box-shadow: 3px 3px 0px #0A0A0A;
+    background: #fff;
+    padding: 20px;
+  }
+
+  .floating-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    border: 3px solid #0A0A0A;
+    box-shadow: 5px 5px 0px #0A0A0A;
+    background: #25D366;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.1s ease;
+    letter-spacing: 0.05em;
+    animation: pulse-glow 2s infinite;
+  }
+
+  .floating-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px #0A0A0A;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 5px 5px 0px #0A0A0A; }
+    50% { box-shadow: 5px 5px 0px #0A0A0A, 0 0 20px rgba(37,211,102,0.4); }
+  }
+
+  .countdown-box {
+    background: #FF3B00;
+    color: #fff;
+    border: 3px solid #0A0A0A;
+    box-shadow: 4px 4px 0px #0A0A0A;
+    text-align: center;
+    padding: 8px 16px;
+  }
+
+  .countdown-num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    font-family: 'Courier New', monospace;
+  }
+
+  .countdown-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+
+  .qty-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #0A0A0A;
+    background: #F5F0E8;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s ease;
+  }
+
+  .qty-btn:hover {
+    background: #0A0A0A;
+    color: #fff;
+  }
+
+  .qty-display {
+    width: 56px;
+    height: 40px;
+    border-top: 2px solid #0A0A0A;
+    border-bottom: 2px solid #0A0A0A;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 420px;
+    height: 100vh;
+    background: #F5F0E8;
+    border-left: 3px solid #0A0A0A;
+    z-index: 10000;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    box-shadow: -5px 0 0 #0A0A0A;
+  }
+
+  .cart-sidebar.open {
+    right: 0;
+  }
+
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    display: none;
+  }
+
+  .cart-overlay.open {
+    display: block;
+  }
+
+  .toast {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    z-index: 99999;
+    background: #0A0A0A;
+    color: #fff;
+    padding: 14px 20px;
+    border: 3px solid #FF3B00;
+    box-shadow: 4px 4px 0px #FF3B00;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transform: translateX(150%);
+    transition: transform 0.3s ease;
+    max-width: 300px;
+  }
+
+  .toast.show {
+    transform: translateX(0);
+  }
+
+  .wishlist-btn.active i {
+    color: #FF3B00;
+  }
+
+  .main-img-container {
+    border: 3px solid #0A0A0A;
+    box-shadow: 8px 8px 0px #0A0A0A;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .main-img-container img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .main-img-container:hover img {
+    transform: scale(1.03);
+  }
+
+  .tag-chip {
+    border: 2px solid #0A0A0A;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    display: inline-block;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #F5F0E8; }
+  ::-webkit-scrollbar-thumb { background: #0A0A0A; }
+
+  @media (max-width: 768px) {
+    .cart-sidebar { width: 100%; right: -100%; }
+    .main-img-container img { height: 320px; }
+    .countdown-num { font-size: 1.3rem; }
+  }
+
+  .spec-row {
+    border-bottom: 2px dashed #0A0A0A;
+    padding: 10px 0;
+    display: flex;
+    gap: 16px;
+  }
+
+  .spec-key {
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    min-width: 140px;
+    color: #555;
+  }
+
+  .spec-val {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .stock-bar {
+    height: 10px;
+    background: #e0dbd0;
+    border: 2px solid #0A0A0A;
+    overflow: hidden;
+  }
+
+  .stock-fill {
+    height: 100%;
+    background: #FF3B00;
+    animation: fillUp 1.5s ease forwards;
+  }
+
+  @keyframes fillUp {
+    from { width: 0; }
+    to { width: 73%; }
+  }
+
+  .img-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .img-zoom-overlay.open {
+    display: flex;
+  }
+
+  .img-zoom-overlay img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border: 4px solid #fff;
+    object-fit: contain;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Banner -->
+<div class="sticky-banner">
+  🎨 Design by Makers Co &nbsp;·&nbsp; soonfookwg96@gmail.com &nbsp;·&nbsp; WhatsApp +60172996254
+</div>
+
+<!-- Navbar -->
+<nav class="nav-bar px-4 md:px-8 py-3">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <div style="background:#FF3B00;color:#fff;border:3px solid #0A0A0A;padding:4px 14px;font-size:1.3rem;font-weight:900;letter-spacing:-0.03em;box-shadow:3px 3px 0 #0A0A0A;">
+        KICK<span style="color:#0A0A0A;background:#fff;padding:0 4px;">LAB</span>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-6 font-bold text-sm uppercase tracking-wide">
+      <a href="#" class="hover:text-brand transition-colors">Drops</a>
+      <a href="#" class="hover:text-brand transition-colors">Sneakers</a>
+      <a href="#" class="hover:text-brand transition-colors">Streetwear</a>
+      <a href="#" class="hover:text-brand transition-colors">Collab</a>
+      <a href="#" class="hover:text-brand transition-colors">About</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="relative" onclick="toggleCart()">
+        <i class="fa-solid fa-bag-shopping text-xl"></i>
+        <span class="cart-count absolute -top-2 -right-2" id="cartBadge">0</span>
+      </button>
+      <button class="md:hidden text-xl" id="mobileMenuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="hidden bg-black text-white px-6 py-4 flex-col gap-4 font-bold text-sm uppercase tracking-wide border-b-4 border-brand">
+  <a href="#" class="block hover:text-brand">Drops</a>
+  <a href="#" class="block hover:text-brand">Sneakers</a>
+  <a href="#" class="block hover:text-brand">Streetwear</a>
+  <a href="#" class="block hover:text-brand">Collab</a>
+  <a href="#" class="block hover:text-brand">About</a>
+</div>
+
+<!-- Marquee -->
+<div class="marquee-container py-2">
+  <div class="marquee-track font-bold text-sm uppercase tracking-widest">
+    <span>⚡ NEW DROP: Air Riot 001 — Limited to 200 pairs &nbsp;·&nbsp; FREE shipping above RM300 &nbsp;·&nbsp; COD available &nbsp;·&nbsp; 7-day returns &nbsp;·&nbsp; ⚡ NEW DROP: Air Riot 001 — Limited to 200 pairs &nbsp;·&nbsp; FREE shipping above RM300 &nbsp;·&nbsp; COD available &nbsp;·&nbsp; 7-day returns &nbsp;·&nbsp;</span>
+    <span>⚡ NEW DROP: Air Riot 001 — Limited to 200 pairs &nbsp;·&nbsp; FREE shipping above RM300 &nbsp;·&nbsp; COD available &nbsp;·&nbsp; 7-day returns &nbsp;·&nbsp; ⚡ NEW DROP: Air Riot 001 — Limited to 200 pairs &nbsp;·&nbsp; FREE shipping above RM300 &nbsp;·&nbsp; COD available &nbsp;·&nbsp; 7-day returns &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- Breadcrumb -->
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-3">
+  <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">
+    <a href="#" class="hover:text-brand">Home</a> / <a href="#" class="hover:text-brand">Sneakers</a> / <span class="text-black">Air Riot 001</span>
+  </p>
+</div>
+
+<!-- Product Section -->
+<div class="max-w-7xl mx-auto px-4 md:px-8 pb-12">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+    <!-- Image Gallery -->
+    <div>
+      <div class="main-img-container mb-4 cursor-zoom-in" onclick="openZoom(currentMainImg)">
+        <div class="absolute top-4 left-4 z-10 flex flex-col gap-2">
+          <span class="badge" style="background:#FF3B00;color:#fff;">Limited Drop</span>
+          <span class="badge" style="background:#0A0A0A;color:#fff;">🔥 73% Sold</span>
+        </div>
+        <div class="absolute top-4 right-4 z-10">
+          <button class="wishlist-btn neo-btn-white py-2 px-3 neo-btn" onclick="toggleWishlist(this)">
+            <i class="fa-regular fa-heart text-lg"></i>
+          </button>
+        </div>
+        <img id="mainImg" src="https://picsum.photos/seed/sneaker/800/600" alt="Air Riot 001" loading="eager">
+      </div>
+      <div class="flex gap-3 overflow-x-auto pb-2">
+        <img class="thumb-img active w-20 h-20 flex-shrink-0" src="https://picsum.photos/seed/sneaker/400/400" alt="View 1" onclick="changeMainImg(this, 'https://picsum.photos/seed/sneaker/800/600')">
+        <img class="thumb-img w-20 h-20 flex-shrink-0" src="https://picsum.photos/seed/kicks/400/400" alt="View 2" onclick="changeMainImg(this, 'https://picsum.photos/seed/kicks/800/600')">
+        <img class="thumb-img w-20 h-20 flex-shrink-0" src="https://picsum.photos/seed/streetwear/400/400" alt="View 3" onclick="changeMainImg(this, 'https://picsum.photos/seed/streetwear/800/600')">
+        <img class="thumb-img w-20 h-20 flex-shrink-0" src="https://picsum.photos/seed/urban/400/400" alt="View 4" onclick="changeMainImg(this, 'https://picsum.photos/seed/urban/800/600')">
+        <img class="thumb-img w-20 h-20 flex-shrink-0" src="https://picsum.photos/seed/fashion/400/400" alt="View 5" onclick="changeMainImg(this, 'https://picsum.photos/seed/fashion/800/600')">
+      </div>
+
+      <!-- Countdown -->
+      <div class="mt-6 p-4 border-3" style="border:3px solid #0A0A0A;background:#0A0A0A;box-shadow:5px 5px 0 #FF3B00;">
+        <p class="text-white font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-fire text-brand"></i> Drop Closes In:
+        </p>
+        <div class="flex gap-3">
+          <div class="countdown-box">
+            <div class="countdown-num" id="cdHours">04</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-num" id="cdMins">23</div>
+            <div class="countdown-label">Mins</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-num" id="cdSecs">47</div>
+            <div class="countdown-label">Secs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div>
+      <!-- Tags -->
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span class="tag-chip" style="background:#FF3B00;color:#fff;">Exclusive</span>
+        <span class="tag-chip" style="background:#F5F0E8;">Drop 001</span>
+        <span class="tag-chip" style="background:#F5F0E8;">Unisex</span>
+        <span class="tag-chip" style="background:#F5F0E8;">KL Drop</span>
+      </div>
+
+      <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-1">
+        Air Riot 001
+      </h1>
+      <p class="text-gray-500 font-bold text-sm uppercase tracking-widest mb-4">by Kicklab × Riot Studios</p>
+
+      <!-- Rating -->
+      <div class="flex items-center gap-3 mb-5">
+        <div class="flex gap-1">
+          <i class="fa-solid fa-star text-brand"></i>
+          <i class="fa-solid fa-star text-brand"></i>
+          <i class="fa-solid fa-star text-brand"></i>
+          <i class="fa-solid fa-star text-brand"></i>
+          <i class="fa-solid fa-star-half-stroke text-brand"></i>
+        </div>
+        <span class="font-bold text-sm">4.8</span>
+        <span class="text-gray-500 text-sm font-semibold">(124 reviews)</span>
+        <span class="text-brand font-bold text-sm uppercase">In Stock</span>
+      </div>
+
+      <!-- Price -->
+      <div class="flex items-baseline gap-4 mb-6">
+        <span class="text-5xl font-black" style="color:#FF3B00;">RM 689</span>
+        <span class="text-2xl font-bold text-gray-400 line-through">RM 899</span>
+        <span class="badge" style="background:#FF3B00;color:#fff;">Save RM 210</span>
+      </div>
+
+      <!-- Stock Bar -->
+      <div class="mb-6">
+        <div class="flex justify-between mb-2">
+          <span class="text-sm font-bold uppercase tracking-wide">Stock Remaining</span>
+          <span class="text-sm font-black text-brand">54 / 200 left</span>
+        </div>
+        <div class="stock-bar">
+          <div class="stock-fill"></div>
+        </div>
+      </div>
+
+      <!-- Color Selector -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-black text-sm uppercase tracking-wider">Colour:</span>
+          <span class="text-sm font-bold" id="selectedColorLabel">Ember Red</span>
+        </div>
+        <div class="flex gap-3">
+          <div class="color-btn selected" style="background:#FF3B00;" onclick="selectColor(this,'Ember Red')" title="Ember Red"></div>
+          <div class="color-btn" style="background:#0A0A0A;" onclick="selectColor(this,'Midnight Black')" title="Midnight Black"></div>
+          <div class="color-btn" style="background:#F5F0E8;border-color:#aaa;" onclick="selectColor(this,'Bone White')" title="Bone White"></div>
+          <div class="color-btn" style="background:#4A90D9;" onclick="selectColor(this,'Phantom Blue')" title="Phantom Blue"></div>
+          <div class="color-btn" style="background:#2ECC71;" onclick="selectColor(this,'Venom Green')" title="Venom Green"></div>
+        </div>
+      </div>
+
+      <!-- Size Selector -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-black text-sm uppercase tracking-wider">Size (UK):</span>
+          <a href="#" class="text-sm font-bold underline hover:text-brand">Size Guide</a>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="size-btn disabled">5</div>
+          <div class="size-btn" onclick="selectSize(this)">6</div>
+          <div class="size-btn" onclick="selectSize(this)">7</div>
+          <div class="size-btn selected" onclick="selectSize(this)">8</div>
+          <div class="size-btn" onclick="selectSize(this)">9</div>
+          <div class="size-btn" onclick="selectSize(this)">10</div>
+          <div class="size-btn disabled">11</div>
+          <div class="size-btn" onclick="selectSize(this)">12</div>
+        </div>
+        <p class="text-xs text-gray-500 font-semibold mt-2 uppercase tracking-wide">* Strikethrough = Sold Out</p>
+      </div>
+
+      <!-- Quantity -->
+      <div class="mb-6">
+        <span class="font-black text-sm uppercase tracking-wider block mb-3">Quantity:</span>
+        <div class="flex items-center gap-0">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <div class="qty-display" id="qtyDisplay">1</div>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <button class="neo-btn neo-btn-brand flex-1 py-4 text-base flex items-center justify-center gap-2" onclick="addToCart()">
+          <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+        </button>
+        <button class="neo-btn neo-btn-black flex-1 py-4 text-base flex items-center justify-center gap-2" onclick="buyNow()">
+          <i class="fa-solid fa-bolt"></i> Buy Now
+        </button>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="text-center p-3" style="border:2px solid #0A0A0A;background:#fff;">
+          <i class="fa-solid fa-shield-halved text-brand text-xl mb-1 block"></i>
+          <span class="text-xs font-bold uppercase tracking-wide">Authentic Guaranteed</span>
+        </div>
+        <div class="text-center p-3" style="border:2px solid #0A0A0A;background:#fff;">
+          <i class="fa-solid fa-rotate-left text-brand text-xl mb-1 block"></i>
+          <span class="text-xs font-bold uppercase tracking-wide">7-Day Returns</span>
+        </div>
+        <div class="text-center p-3" style="border:2px solid #0A0A0A;background:#fff;">
+          <i class="fa-solid fa-truck-fast text-brand text-xl mb-1 block"></i>
+          <span class="text-xs font-bold uppercase tracking-wide">2-3 Day Delivery</span>
+        </div>
+      </div>
+
+      <!-- Payment Icons -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="text-xs font-bold uppercase text-gray-500 tracking-wider">Accepted:</span>
+        <span class="badge" style="background:#0A0A0A;color:#fff;font-size:0.65rem;">FPX</span>
+        <span class="badge" style="background:#1A1F71;color:#fff;font-size:0.65rem;">VISA</span>
+        <span class="badge" style="background:#EB001B;color:#fff;font-size:0.65rem;">Mastercard</span>
+        <span class="badge" style="background:#009B77;color:#fff;font-size:0.65rem;">GrabPay</span>
+        <span class="badge" style="background:#6F2DA8;color:#fff;font-size:0.65rem;">TnG</span>
+        <span class="badge" style="background:#0A0A0A;color:#fff;font-size:0.65rem;">COD</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs Section -->
+<div class="max-w-7xl mx-auto px-4 md:px-8 pb-16">
+  <div class="flex flex-wrap gap-0 mb-0">
+    <button class="tab-btn active" onclick="switchTab(this,'desc')">Description</button>
+    <button class="tab-btn" onclick="switchTab(this,'specs')" style="border-left:none;">Specs</button>
+    <button class="tab-btn" onclick="switchTab(this,'reviews')" style="border-left:none;">Reviews (124)</button>
+  </div>
+
+  <div style="border:3px solid #0A0A0A;border-top:none;background:#fff;box-shadow:5px 5px 0 #0A0A0A;padding:32px;">
+
+    <!-- Description Tab -->
+    <div id="tab-desc" class="tab-content active">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-3xl font-black uppercase tracking-tight mb-4">Built For The Streets. Worn By The Bold.</h2>
+          <p class="text-gray-700 font-medium leading-relaxed mb-4">
+            The <strong>Air Riot 001</strong> is the first chapter in Kicklab's original footwear series — a manifesto stitched into silhouette. Designed in KL, built for global streets. Raw, loud, and limited to 200 pairs worldwide.
+          </p>
+          <p class="text-gray-700 font-medium leading-relaxed mb-4">
+            The upper pairs premium tumbled leather with ballistic mesh panels for airflow without compromise. The chunky vulcanised outsole draws from 90s basketball DNA but hits different — an all-day sole that eats concrete for breakfast.
+          </p>
+          <p class="text-gray-700 font-medium leading-relaxed mb-4">
+            Each pair ships with a Kicklab authentication card, an extra lace set, and a drop-numbered box. This is not restockable. Once it's gone, it's gone.
+          </p>
+          <div class="flex flex-col gap-3 mt-6">
+            <div class="flex items-center gap-3 font-semibold text-sm">
+              <i class="fa-solid fa-check text-brand"></i> Premium tumbled leather upper
+            </div>
+            <div class="flex items-center gap-3 font-semibold text-sm">
+              <i class="fa-solid fa-check text-brand"></i> Ballistic mesh side panels
+            </div>
+            <div class="flex items-center gap-3 font-semibold text-sm">
+              <i class="fa-solid fa-check text-brand"></i> Kicklab air-cushion midsole
+            </div>
+            <div class="flex items-center gap-3 font-semibold text-sm">
+              <i class="fa-solid fa-check text-brand"></i> Vulcanised rubber outsole
+            </div>
+            <div class="flex items-center gap-3 font-semibold text-sm">
+              <i class="fa-solid fa-check text-brand"></i> Drop-numbered authentication card
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://picsum.photos/seed/sneakerdetail/600/500" alt="Air Riot 001 Detail" style="border:3px solid #0A0A0A;box-shadow:6px 6px 0 #FF3B00;width:100%;object-fit:cover;height:340px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs Tab -->
+    <div id="tab-specs" class="tab-content">
+      <h2 class="text-2xl font-black uppercase tracking-tight mb-6">Technical Specifications</h2>
+      <div>
+        <div class="spec-row"><span class="spec-key">SKU</span><span class="spec-val">KL-AIR-001-RE</span></div>
+        <div class="spec-row"><span class="spec-key">Colourway</span><span class="spec-val">Ember Red / Midnight / Bone</span></div>
+        <div class="spec-row"><span class="spec-key">Upper Material</span><span class="spec-val">Tumbled Full-Grain Leather + Ballistic Mesh</span></div>
+        <div class="spec-row"><span class="spec-key">Lining</span><span class="spec-val">Moisture-Wicking Terry Cloth</span></div>
+        <div class="spec-row"><span class="spec-key">Midsole</span><span class="spec-val">KL AirCush™ EVA Foam Compound</span></div>
+        <div class="spec-row"><span class="spec-key">Outsole</span><span class="spec-val">Vulcanised Rubber, Multi-Directional Grip</span></div>
+        <div class="spec-row"><span class="spec-key">Closure</span><span class="spec-val">Flat Wax Lace (Bonus Set Included)</span></div>
+        <div class="spec-row"><span class="spec-key">Drop Edition</span><span class="spec-val">Drop 001 — 200 Pairs Global</span></div>
+        <div class="spec-row"><span class="spec-key">Weight (UK 9)</span><span class="spec-val">Approx. 480g per pair</span></div>
+        <div class="spec-row"><span class="spec-key">Sizing</span><span class="spec-val">UK 5–12 (True to size)</span></div>
+        <div class="spec-row"><span class="spec-key">Care</span><span class="spec-val">Spot clean with damp cloth. Avoid machine wash.</span></div>
+        <div class="spec-row"><span class="spec-key">Country of Origin</span><span class="spec-val">Designed in KL · Crafted in Portugal</span></div>
+        <div class="spec-row"><span class="spec-key">Packaging</span><span class="spec-val">Numbered Drop Box + Auth Card + Tissue Wrap</span></div>
+      </div>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div id="tab-reviews" class="tab-content">
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div class="text-center p-6" style="border:3px solid #0A0A0A;background:#FF3B00;color:#fff;box-shadow:5px 5px 0 #0A0A0A;">
+          <div style="font-size:4rem;font-weight:900;line-height:1;">4.8</div>
+          <div class="flex justify-center gap-1 my-2">
+            <i class="fa-solid fa-star text-white"></i>
+            <i class="fa-solid fa-star text-white"></i>
+            <i class="fa-solid fa-star text-white"></i>
+            <i class="fa-solid fa-star text-white"></i>
+            <i class="fa-solid fa-star-half-stroke text-white"></i>
+          </div>
+          <div class="font-bold text-sm uppercase tracking-widest">124 Reviews</div>
+        </div>
+        <div class="col-span-2 flex flex-col justify-center gap-2">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold w-12 text-right">5 ★</span>
+            <div class="flex-1 h-4 bg-gray-200" style="border:2px solid #0A0A0A;"><div style="width:82%;height:100%;background:#FF3B00;"></div></div>
+            <span class="text-xs font-bold w-8">82%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold w-12 text-right">4 ★</span>
+            <div class="flex-1 h-4 bg-gray-200" style="border:2px solid #0A0A0A;"><div style="width:12%;height:100%;background:#FF3B00;"></div></div>
+            <span class="text-xs font-bold w-8">12%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold w-12 text-right">3 ★</span>
+            <div class="flex-1 h-4 bg-gray-200" style="border:2px solid #0A0A0A;"><div style="width:4%;height:100%;background:#FF3B00;"></div></div>
+            <span class="text-xs font-bold w-8">4%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold w-12 text-right">2 ★</span>
+            <div class="flex-1 h-4 bg-gray-200" style="border:2px solid #0A0A0A;"><div style="width:1%;height:100%;background:#FF3B00;"></div></div>
+            <span class="text-xs font-bold w-8">1%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold w-12 text-right">1 ★</span>
+            <div class="flex-1 h-4 bg-gray-200" style="border:2px solid #0A0A0A;"><div style="width:1%;height:100%;background:#FF3B00;"></div></div>
+            <span class="text-xs font-bold w-8">1%</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-black uppercase tracking-tight mb-4">Customer Reviews</h3>
+
+      <div class="flex flex-col gap-5 mb-8">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div style="width:44px;height:44px;background:#FF3B00;color:#fff;border:2px solid #0A0A0A;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;">A</div>
+              <div>
+                <div class="font-black text-sm">Amirul H.</div>
+                <div class="text-xs text-gray-500 font-semibold">Kuala Lumpur · Verified Buyer</div>
+              </div>
+            </div>
+            <div>
+              <div class="flex gap-1 text-brand text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <div class="text-xs text-gray-400 font-semibold text-right">2 May 2026</div>
+            </div>
+          </div>
+          <h4 class="font-black text-base mb-2">"Finally, a local brand that gets it."</h4>
+          <p class="text-sm text-gray-700 font-medium leading-relaxed">Been waiting for a KL brand to drop something at this level. The Ember Red colourway is absolutely fire — the leather quality is top notch and it fits true to size. The drop-numbered box made it feel extra premium. Already got compliments at Bangsar.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="badge" style="background:#F5F0E8;font-size:0.65rem;">Size UK 9</span>
+            <span class="badge" style="background:#F5F0E8;font-size:0.65rem;">Ember Red</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div style="width:44px;height:44px;background:#0A0A0A;color:#fff;border:2px solid #0A0A0A;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;">N</div>
+              <div>
+                <div class="font-black text-sm">Nurul A.</div>
+                <div class="text-xs text-gray-500 font-semibold">Petaling Jaya · Verified Buyer</div>
+              </div>
+            </div>
+            <div>
+              <div class="flex gap-1 text-brand text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+              </div>
+              <div class="text-xs text-gray-400 font-semibold text-right">28 Apr 2026</div>
+            </div>
+          </div>
+          <h4 class="font-black text-base mb-2">"Comfortable AF but delivery took 4 days"</h4>
+          <p class="text-sm text-gray-700 font-medium leading-relaxed">Love the Phantom Blue colourway, goes with everything. Midsole cushioning is really good for all-day wear — wore it around Mid Valley the whole day with zero discomfort. Only minus is delivery was a bit slow, but packaging was impeccable. Worth it.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="badge" style="background:#F5F0E8;font-size:0.65rem;">Size UK 7</span>
+            <span class="badge" style="background:#F5F0E8;font-size:0.65rem;">Phantom Blue</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div style="width:44px;height:44px;background:#4A90D9;color:#fff;border:2px solid #0A0A0A;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;">R</div>
+              <div>
+                <div class="font-black text-sm">Reza K.</div>
+                <div class="text-xs text-gray-500 font-semibold">Johor Bahru · Verified Buyer</div>
+              </div>
+            </div>
+            <div>
+              <div class="flex gap-1 text-brand text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <div class="text-xs text-gray-400 font-semibold text-right">15 Apr 2026</div>
+            </div>
+          </div>
+          <h4 class="font-black text-base mb-2">"Copped two pairs — one to wear, one to keep."</h4>
+          <p class="text-sm text-gray-700 font-medium leading-relaxed">These are an instant grail. The Midnight Black is clean as a whistle — pairs with literally anything. The auth card is a nice touch, makes it feel like you own something special. If you're sleeping on Kicklab, wake up. This is the Malaysian hype brand to watch.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="badge" style="background:#F5F0E8;font-size:0.65rem;">Size UK 10</span>
+            <span class="badge" style="background:#F5F0E8;font-size:0.65rem;">Midnight Black</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Write Review -->
+      <div style="border:3px solid #0A0A0A;padding:24px;background:#F5F0E8;box-shadow:5px 5px 0 #0A0A0A;">
+        <h4 class="text-lg font-black uppercase tracking-tight mb-4">Write a Review</h4>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <input type="text" placeholder="Your Name" class="w-full p-3 font-semibold text-sm" style="border:2px solid #0A0A0A;background:#fff;outline:none;">
+          <input type="email" placeholder="Email (not published)" class="w-full p-3 font-semibold text-sm" style="border:2px solid #0A0A0A;background:#fff;outline:none;">
+        </div>
+        <div class="mb-4">
+          <p class="font-bold text-sm uppercase tracking-wide mb-2">Your Rating:</p>
+          <div class="flex gap-2" id="starRating">
+            <i class="fa-regular fa-star text-2xl cursor-pointer hover:text-brand transition-colors" onclick="setRating(1)"></i>
+            <i class="fa-regular fa-star text-2xl cursor-pointer hover:text-brand transition-colors" onclick="setRating(2)"></i>
+            <i class="fa-regular fa-star text-2xl cursor-pointer hover:text-brand transition-colors" onclick="setRating(3)"></i>
+            <i class="fa-regular fa-star text-2xl cursor-pointer hover:text-brand transition-colors" onclick="setRating(4)"></i>
+            <i class="fa-regular fa-star text-2xl cursor-pointer hover:text-brand transition-colors" onclick="setRating(5)"></i>
+          </div>
+        </div>
+        <input type="text" placeholder="Review Title (e.g. 'Best drop of the year')" class="w-full p-3 font-semibold text-sm mb-4" style="border:2px solid #0A0A0A;background:#fff;outline:none;">
+        <textarea placeholder="Tell others about your experience..." rows="4" class="w-full p-3 font-semibold text-sm mb-4 resize-none" style="border:2px solid #0A0A0A;background:#fff;outline:none;"></textarea>
+        <button class="neo-btn neo-btn-brand px-8 py-3 text-sm" onclick="submitReview(this)">
+          <i class="fa-solid fa-paper-plane mr-2"></i>Submit Review
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Related Products -->
+<div class="max-w-7xl mx-auto px-4 md:px-8 pb-20">
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-3xl font-black uppercase tracking-tight">You Might Also Want</h2>
+    <a href="#" class="neo-btn neo-btn-black px-5 py-2 text-xs">View All <i class="fa-solid fa-arrow-right ml-1"></i></a>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+    
+    <!-- Related 1 -->
+    <div class="product-card">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/airmax/400/400" alt="Riot Slide 01" class="w-full" style="height:200px;object-fit:cover;border-bottom:3px solid #0A0A0A;">
+        <span class="badge absolute top-3 left-3" style="background:#FF3B00;color:#fff;">New</span>
+      </div>
+      <div class="p-4">
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Kicklab</p>
+        <h3 class="font-black text-base uppercase leading-tight mb-2">Riot Slide 01</h3>
+        <div class="flex items-center gap-1 mb-3">
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <span class="text-xs font-bold ml-1">(38)</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-black text-lg text-brand">RM 189</span>
+          <button class="neo-btn neo-btn-black px-3 py-2 text-xs" onclick="showToast('Riot Slide 01 added to cart!')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related 2 -->
+    <div class="product-card">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/hoodie/400/400" alt="KB Chaos Hoodie" class="w-full" style="height:200px;object-fit:cover;border-bottom:3px solid #0A0A0A;">
+        <span class="badge absolute top-3 left-3" style="background:#0A0A0A;color:#fff;">Hot</span>
+      </div>
+      <div class="p-4">
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Kicklab</p>
+        <h3 class="font-black text-base uppercase leading-tight mb-2">KB Chaos Hoodie</h3>
+        <div class="flex items-center gap-1 mb-3">
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-regular fa-star text-brand text-xs"></i>
+          <span class="text-xs font-bold ml-1">(61)</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-black text-lg text-brand">RM 299</span>
+          <button class="neo-btn neo-btn-black px-3 py-2 text-xs" onclick="showToast('KB Chaos Hoodie added to cart!')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related 3 -->
+    <div class="product-card">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/cap/400/400" alt="Drop Logo Cap" class="w-full" style="height:200px;object-fit:cover;border-bottom:3px solid #0A0A0A;">
+        <span class="badge absolute top-3 left-3" style="background:#2ECC71;color:#0A0A0A;">Bestseller</span>
+      </div>
+      <div class="p-4">
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Kicklab</p>
+        <h3 class="font-black text-base uppercase leading-tight mb-2">Drop Logo Cap</h3>
+        <div class="flex items-center gap-1 mb-3">
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star-half-stroke text-brand text-xs"></i>
+          <span class="text-xs font-bold ml-1">(94)</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-black text-lg text-brand">RM 119</span>
+          <button class="neo-btn neo-btn-black px-3 py-2 text-xs" onclick="showToast('Drop Logo Cap added to cart!')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related 4 -->
+    <div class="product-card">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/tshirt/400/400" alt="Riot Tee 001" class="w-full" style="height:200px;object-fit:cover;border-bottom:3px solid #0A0A0A;">
+        <span class="badge absolute top-3 left-3" style="background:#FF3B00;color:#fff;">Low Stock</span>
+      </div>
+      <div class="p-4">
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Kicklab</p>
+        <h3 class="font-black text-base uppercase leading-tight mb-2">Riot Tee 001</h3>
+        <div class="flex items-center gap-1 mb-3">
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <i class="fa-solid fa-star text-brand text-xs"></i>
+          <span class="text-xs font-bold ml-1">(47)</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-black text-lg text-brand">RM 149</span>
+          <button class="neo-btn neo-btn-black px-3 py-2 text-xs" onclick="showToast('Riot Tee 001 added to cart!')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer style="background:#0A0A0A;border-top:4px solid #FF3B00;color:#F5F0E8;">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 py-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div style="background:#FF3B00;color:#fff;border:3px solid #F5F0E8;padding:6px 16px;font-size:1.4rem;font-weight:900;letter-spacing:-0.03em;display:inline-block;margin-bottom:16px;box-shadow:3px 3px 0 #F5F0E8;">
+          KICK<span style="color:#0A0A0A;background:#fff;padding:0 4px;">LAB</span>
+        </div>
+        <p class="text-gray-400 font-medium text-sm leading-relaxed mb-4">Drop culture, built different. Limited sneakers and streetwear, designed in Kuala Lumpur for the bold.</p>
+        <div class="flex gap-3">
+          <a href="#" class="neo-btn-brand py-2 px-3 text-sm" style="border:2px solid #F5F0E8;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="neo-btn-brand py-2 px-3 text-sm" style="border:2px solid #F5F0E8;"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="neo-btn-brand py-2 px-3 text-sm" style="border:2px solid #F5F0E8;"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-black text-sm uppercase tracking-widest mb-4 text-brand">Shop</h4>
+        <ul class="flex flex-col gap-2 text-sm font-semibold text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">All Sneakers</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Streetwear</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Collaborations</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Accessories</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-black text-sm uppercase tracking-widest mb-4 text-brand">Help</h4>
+        <ul class="flex flex-col gap-2 text-sm font-semibold text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Size Guide</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Returns</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Authentication</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-black text-sm uppercase tracking-widest mb-4 text-brand">Drop Alerts</h4>
+        <p class="text-gray-400 text-sm font-medium mb-3">Be first to know about the next drop.</p>
+        <div class="flex">
+          <input type="email" placeholder="your@email.com" class="flex-1 p-2 text-sm font-semibold text-black outline-none" style="border:2px solid #F5F0E8;border-right:none;background:#fff;">
+          <button class="px-4 py-2 font-black text-sm uppercase" style="background:#FF3B00;border:2px solid #F5F0E8;" onclick="showToast('You&apos;re on the list!')">GO</button>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:2px solid #333;padding-top:24px;" class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-semibold">
+      <p>© 2026 Kicklab. All rights reserved. Drop culture, built different.</p>
+      <p>Designed by <a href="https://wa.me/60172996254" class="text-brand hover:text-white transition-colors">Makers Co</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div style="border-bottom:3px solid #0A0A0A;padding:20px 24px;" class="flex items-center justify-between sticky top-0 bg-inherit z-10">
+    <h2 class="text-xl font-black uppercase tracking-tight flex items-center gap-2">
+      <i class="fa-solid fa-bag-shopping text-brand"></i> Your Cart
+    </h2>
+    <button onclick="toggleCart()" class="font-black text-xl hover:text-brand transition-colors">✕</button>
+  </div>
+  <div id="cartItems" class="p-6 flex flex-col gap-4">
+    <div id="emptyCart" class="text-center py-16">
+      <i class="fa-solid fa-bag-shopping text-5xl text-gray-300 mb-4 block"></i>
+      <p class="font-black uppercase text-gray-400 tracking-wide">Your bag is empty</p>
+      <p class="text-sm text-gray-400 font-medium mt-2">Add something fire above</p>
+    </div>
+  </div>
+  <div id="cartFooter" class="hidden p-6 sticky bottom-0" style="background:#F5F0E8;border-top:3px solid #0A0A0A;">
+    <div class="flex justify-between mb-4">
+      <span class="font-bold text-sm uppercase tracking-wider">Subtotal</span>
+      <span class="font-black text-xl text-brand" id="cartTotal">RM 0</span>
+    </div>
+    <button class="neo-btn neo-btn-brand w-full py-4 text-base" onclick="showToast('Checkout coming soon!')">
+      <i class="fa-solid fa-lock mr-2"></i>Secure Checkout
+    </button>
+    <p class="text-xs text-gray-500 text-center mt-3 font-semibold">Free shipping above RM 300</p>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Image Zoom Overlay -->
+<div class="img-zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+  <img id="zoomImg" src="" alt="Zoomed">
+  <button onclick="closeZoom()" style="position:absolute;top:20px;right:24px;color:#fff;font-size:2rem;font-weight:900;background:none;border:none;cursor:pointer;">✕</button>
+</div>
+
+<!-- Floating CTA Button -->
+<a href="https://wa.me/60172996254?text=Hi%20Makers%20Co!%20I%20want%20this%20product-page%20design%20for%20limited%20edition%20sneakers%20and%20streetwear" target="_blank" class="floating-btn">
+  <i class="fa-brands fa-whatsapp text-xl"></i>
+  <span class="hidden sm:inline">Get This Design</span>
+  <span class="sm:hidden">Get Design</span>
+</a>
+
+<script>
+  // State
+  let qty = 1;
+  let cartItems = [];
+  let selectedSize = 'UK 8';
+  let selectedColor = 'Ember Red';
+  let currentMainImg = 'https://picsum.photos/seed/sneaker/800/600';
+  let userRating = 0;
+  let wishlistActive = false;
+
+  // Countdown Timer
+  function initCountdown() {
+    let totalSecs = (4 * 3600) + (23 * 60) + 47;
+    function tick() {
+      const h = Math.floor(totalSecs / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      if (totalSecs > 0) totalSecs--;
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+  initCountdown();
+
+  // Quantity
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(10, qty + delta));
+    document.getElementById('qtyDisplay').textContent = qty;
+  }
+
+  // Size Selector
+  function selectSize(el) {
+    if (el.classList.contains('disabled')) return;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedSize = 'UK ' + el.textContent.trim();
+  }
+
+  // Color Selector
+  function selectColor(el, name) {
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedColor = name;
+    document.getElementById('selectedColorLabel').textContent = name;
+  }
+
+  // Main Image
+  function changeMainImg(thumb, src) {
+    document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+    const mainImg = document.getElementById('mainImg');
+    mainImg.style.opacity = '0';
+    setTimeout(() => {
+      mainImg.src = src;
+      currentMainImg = src;
+      mainImg.style.transition = 'opacity 0.3s';
+      mainImg.style.opacity = '1';
+    }, 150);
+  }
+
+  // Zoom
+  function openZoom(src) {
+    document.getElementById('zoomImg').src = src;
+    document.getElementById('zoomOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeZoom() {
+    document.getElementById('zoomOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Tab Switching
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  // Toast
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerHTML = '<i class="fa-solid fa-check-circle text-brand mr-2"></i>' + msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // Cart
+  function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function addToCart() {
+    const existingIdx = cartItems.findIndex(i => i.size === selectedSize && i.color === selectedColor);
+    if (existingIdx >= 0) {
+      cartItems[existingIdx].qty += qty;
+    } else {
+      cartItems.push({
+        name: 'Air Riot 001',
+        size: selectedSize,
+        color: selectedColor,
+        price: 689,
+        qty: qty,
+        img: 'https://picsum.photos/seed/sneaker/100/100'
+      });
+    }
+    updateCart();
+    showToast('Air Riot 001 (' + selectedSize + ', ' + selectedColor + ') added!');
+    toggleCart();
+  }
+
+  function removeFromCart(idx) {
+    cartItems.splice(idx, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    const badge = document.getElementById('cartBadge');
+    const totalQty = cartItems.reduce((a, i) => a + i.qty, 0);
+    badge.textContent = totalQty;
+
+    const container = document.getElementById('cartItems');
+    const emptyDiv = document.getElementById('emptyCart');
+    const footer = document.getElementById('cartFooter');
+
+    if (cartItems.length === 0) {
+      container.innerHTML = '';
+      container.appendChild(emptyDiv);
+      emptyDiv.style.display = 'block';
+      footer.classList.add('hidden');
+      return;
+    }
+
+    emptyDiv.style.display = 'none';
+    container.innerHTML = '';
+    cartItems.forEach((item, idx) => {
+      const el = document.createElement('div');
+      el.style.cssText = 'border:2px solid #0A0A0A;background:#fff;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:3px 3px 0 #0A0A0A;';
+      el.innerHTML = `
+        <img src="${item.img}" style="width:64px;height:64px;object-fit:cover;border:2px solid #0A0A0A;flex-shrink:0;">
+        <div style="flex:1;min-width:0;">
+          <p style="font-weight:900;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.03em;">${item.name}</p>
+          <p style="font-size:0.75rem;color:#666;font-weight:600;">${item.size} · ${item.color}</p>
+          <p style="font-weight:900;color:#FF3B00;font-size:1rem;">RM ${(item.price * item.qty).toLocaleString()}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div style="display:flex;align-items:center;gap:0;">
+            <button onclick="changeCartQty(${idx}, -1)" style="width:28px;height:28px;border:2px solid #0A0A0A;background:#F5F0E8;font-weight:900;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;">−</button>
+            <span style="width:36px;height:28px;border-top:2px solid #0A0A0A;border-bottom:2px solid #0A0A0A;display:flex;align-items:center;justify-content:center;font-weight:900;">${item.qty}</span>
+            <button onclick="changeCartQty(${idx}, 1)" style="width:28px;height:28px;border:2px solid #0A0A0A;background:#F5F0E8;font-weight:900;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;">+</button>
+          </div>
+          <button onclick="removeFromCart(${idx})" style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:#FF3B00;cursor:pointer;background:none;border:none;letter-spacing:0.05em;">Remove</button>
+        </div>
+      `;
+      container.appendChild(el);
+    });
+
+    const total = cartItems.reduce((a, i) => a + i.price * i.qty, 0);
+    document.getElementById('cartTotal').textContent = 'RM ' + total.toLocaleString();
+    footer.classList.remove('hidden');
+  }
+
+  function changeCartQty(idx, delta) {
+    cartItems[idx].qty = Math.max(1, cartItems[idx].qty + delta);
+    updateCart();
+  }
+
+  function buyNow() {
+    addToCart();
+    showToast('Redirecting to checkout...');
+  }
+
+  // Wishlist
+  function toggleWishlist(btn) {
+    const icon = btn.querySelector('i');
+    icon.classList.toggle('fa-regular');
+    icon.classList.toggle('fa-solid');
+    if (icon.classList.contains('fa-solid')) {
+      icon.style.color = '#FF3B00';
+      showToast('Added to wishlist!');
+    } else {
+      icon.style.color = '';
+      showToast('Removed from wishlist.');
+    }
+  }
+
+  // Star Rating (Review Form)
+  function setRating(n) {
+    userRating = n;
+    const stars = document.querySelectorAll('#starRating i');
+    stars.forEach((s, i) => {
+      if (i < n) {
+        s.className = 'fa-solid fa-star text-2xl cursor-pointer text-brand';
+      } else {
+        s.className = 'fa-regular fa-star text-2xl cursor-pointer hover:text-brand transition-colors';
+      }
+    });
+  }
+
+  function submitReview(btn) {
+    if (userRating === 0) {
+      showToast('Please select a star rating first!');
+      return;
+    }
+    btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i>Review Submitted!';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    showToast('Thank you for your review!');
+  }
+
+  // Mobile Menu
+  document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('hidden');
+    menu.classList.toggle('flex');
+  });
+
+  // Init cart badge
+  updateCart();
+</script>
+</body>
+</html>

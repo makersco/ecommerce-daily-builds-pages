@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olwen Press — A laptop you can open</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@800,900&family=Space+Grotesk:wght@400,500,700&display=swap');
+
+:root {
+  --bone: #f4f1ea;
+  --ink: #1a1a1a;
+  --brick: #d94f3a;
+  --brick-dark: #b53e2d;
+  --paper: #ffffff;
+  --mute: #6b6b6b;
+  --border: 1px solid #1a1a1a;
+  --shadow: 4px 4px 0 #1a1a1a;
+  --shadow-brick: 4px 4px 0 #d94f3a;
+  --radius: 0px;
+  --gap: 24px;
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface2: #f4f1ea;
+  --accent: #d94f3a;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  background: #f4f1ea;
+  color: #1a1a1a;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+a { color: inherit; }
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ============= TOP NAV ============= */
+.topnav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: #1a1a1a;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: #d94f3a;
+  margin-right: 10px;
+}
+
+.nav-items {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-link {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+  text-decoration: none;
+  padding: 8px 0;
+  transition: color 120ms ease;
+}
+
+.nav-link i {
+  margin-right: 6px;
+  font-size: 13px;
+}
+
+.nav-link:hover {
+  color: #d94f3a;
+  border-bottom: 2px solid #d94f3a;
+  padding-bottom: 6px;
+}
+
+.nav-link.active {
+  color: #d94f3a;
+  border-bottom: 2px solid #d94f3a;
+  padding-bottom: 6px;
+}
+
+.nav-cta {
+  background: #1a1a1a;
+  color: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #d94f3a;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.nav-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #d94f3a;
+}
+
+.nav-cta:active {
+  transform: scale(0.97);
+  box-shadow: 2px 2px 0 #d94f3a;
+}
+
+/* ============= HERO ============= */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  padding: 80px 0 120px 0;
+  align-items: center;
+}
+
+.pill-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid #1a1a1a;
+  background: #f4f1ea;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #1a1a1a;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.pill::before {
+  content: '•';
+  color: #d94f3a;
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+.pill:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #1a1a1a;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d94f3a;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.hero-h1 {
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: #1a1a1a;
+  margin-bottom: 28px;
+}
+
+.hero-h1 .hl {
+  background: #d94f3a;
+  color: #f4f1ea;
+  padding: 0 8px;
+}
+
+.hero-sub {
+  font-size: 18px;
+  line-height: 1.55;
+  color: #1a1a1a;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #d94f3a;
+  color: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  padding: 18px 28px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #1a1a1a;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 2px 2px 0 #1a1a1a;
+}
+
+.btn-secondary {
+  background: #f4f1ea;
+  color: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  padding: 18px 28px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #1a1a1a;
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+  box-shadow: 2px 2px 0 #1a1a1a;
+}
+
+/* ============= COUNTDOWN ============= */
+.countdown {
+  margin-top: 40px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.countdown-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-right: 8px;
+}
+
+.countdown-box {
+  background: #1a1a1a;
+  color: #f4f1ea;
+  padding: 10px 14px;
+  border: 1px solid #1a1a1a;
+  min-width: 64px;
+  text-align: center;
+  box-shadow: 3px 3px 0 #d94f3a;
+}
+
+.countdown-num {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.countdown-unit {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 4px;
+  color: #d94f3a;
+}
+
+/* ============= HERO RIGHT — LAPTOP ============= */
+.hero-right {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border: 1px solid #1a1a1a;
+  background: #f4f1ea;
+  box-shadow: 8px 8px 0 #1a1a1a;
+  padding: 32px;
+  overflow: hidden;
+}
+
+.laptop-base {
+  position: absolute;
+  left: 90px;
+  top: 280px;
+  width: 320px;
+  height: 16px;
+  background: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  transform: skewX(-45deg);
+  box-shadow: 3px 3px 0 #1a1a1a;
+}
+
+.laptop-screen {
+  position: absolute;
+  left: 110px;
+  top: 80px;
+  width: 300px;
+  height: 200px;
+  background: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  transform: skewX(-15deg) skewY(-5deg);
+}
+
+.screen-line {
+  height: 1px;
+  background: #1a1a1a;
+  opacity: 0.4;
+  margin: 18px 18px;
+}
+
+.screen-block {
+  background: #d94f3a;
+  height: 14px;
+  width: 60px;
+  margin: 12px 18px;
+}
+
+.laptop-keys {
+  position: absolute;
+  left: 140px;
+  top: 250px;
+  display: grid;
+  grid-template-columns: repeat(5, 18px);
+  grid-template-rows: repeat(3, 14px);
+  gap: 2px;
+  transform: skewX(-45deg);
+}
+
+.key {
+  width: 18px;
+  height: 14px;
+  border: 1px solid #1a1a1a;
+  background: #f4f1ea;
+}
+
+.annot {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+}
+
+.annot.tl { top: 20px; left: 20px; }
+.annot.tr { top: 20px; right: 20px; }
+.annot.bl { bottom: 20px; left: 20px; }
+.annot.br { bottom: 20px; right: 20px; }
+
+.dash {
+  border-top: 1px dashed #1a1a1a;
+  width: 40px;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.annot.tr .dash, .annot.br .dash {
+  margin-right: 0;
+  margin-left: 8px;
+  order: 2;
+}
+
+/* ============= SPEC BENTO ============= */
+.section-head {
+  margin-bottom: 48px;
+}
+
+.section-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d94f3a;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.section-h2 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 56px;
+  color: #1a1a1a;
+  letter-spacing: -0.025em;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 60px 0;
+}
+
+.spec-card {
+  background: #ffffff;
+  border: 1px solid #1a1a1a;
+  padding: 28px;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.spec-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 #1a1a1a;
+}
+
+.spec-top-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #6b6b6b;
+  font-weight: 700;
+}
+
+.spec-number {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  color: #1a1a1a;
+  margin-top: 16px;
+  letter-spacing: -0.025em;
+}
+
+.spec-desc {
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.spec-icon {
+  align-self: flex-end;
+  font-size: 24px;
+  color: #d94f3a;
+  margin-top: 16px;
+}
+
+/* ============= BAR CHART SECTION ============= */
+.bar-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 60px 0;
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+  align-items: start;
+}
+
+.bar-left p {
+  font-size: 16px;
+  margin-top: 24px;
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.bar-card {
+  background: #ffffff;
+  border: 1px solid #1a1a1a;
+  padding: 32px;
+  box-shadow: 6px 6px 0 #d94f3a;
+}
+
+.bar-title {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 50px;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.bar-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bar-track {
+  height: 22px;
+  background: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #1a1a1a;
+  animation: growBar 800ms ease-out forwards;
+  width: 0;
+}
+
+.bar-fill.brick {
+  background: #d94f3a;
+}
+
+.bar-value {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+@keyframes growBar {
+  from { width: 0; }
+  to { width: var(--target); }
+}
+
+hr.bar-sep {
+  border: none;
+  border-top: 1px solid #1a1a1a;
+  margin: 28px 0 24px 0;
+}
+
+/* ============= PRODUCTS ============= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 80px 0;
+}
+
+.product-card {
+  background: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 #1a1a1a;
+}
+
+.product-img {
+  height: 220px;
+  background: #ffffff;
+  border-bottom: 1px solid #1a1a1a;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img i {
+  font-size: 72px;
+  color: #1a1a1a;
+}
+
+.sale-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #d94f3a;
+  color: #f4f1ea;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid #1a1a1a;
+  box-shadow: 3px 3px 0 #1a1a1a;
+  z-index: 2;
+}
+
+.product-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-sku {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #d94f3a;
+  font-weight: 700;
+}
+
+.product-name {
+  font-size: 22px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  margin-top: 6px;
+  letter-spacing: -0.02em;
+}
+
+.product-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-top: 8px;
+}
+
+.product-desc {
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-top: 12px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.add-to-cart {
+  background: #1a1a1a;
+  color: #f4f1ea;
+  border: none;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  width: 100%;
+  transition: background 200ms ease;
+}
+
+.add-to-cart.added {
+  background: #d94f3a;
+}
+
+/* ============= FILTER ============= */
+.filter-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 #1a1a1a;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.filter-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #1a1a1a;
+}
+
+.filter-btn.active {
+  background: #1a1a1a;
+  color: #f4f1ea;
+  box-shadow: 3px 3px 0 #d94f3a;
+}
+
+/* ============= TABLE ============= */
+.press-section {
+  padding: 60px 0;
+}
+
+.table-container {
+  background: #ffffff;
+  border: 1px solid #1a1a1a;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #1a1a1a;
+  color: #f4f1ea;
+}
+
+th {
+  text-align: left;
+  padding: 16px 20px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #1a1a1a;
+  font-size: 14px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid #1a1a1a;
+  transition: all 120ms ease;
+}
+
+.badge-confirmed {
+  background: #d94f3a;
+  color: #f4f1ea;
+}
+
+.badge-confirmed:hover {
+  background: #1a1a1a;
+  color: #d94f3a;
+}
+
+.badge-pending {
+  background: #f4f1ea;
+  color: #1a1a1a;
+}
+
+.badge-review {
+  background: #1a1a1a;
+  color: #f4f1ea;
+}
+
+/* ============= SOCIAL PROOF ============= */
+.social-proof {
+  padding: 60px 0;
+  border-top: 1px solid #1a1a1a;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.proof-card {
+  background: #ffffff;
+  border: 1px solid #1a1a1a;
+  padding: 24px;
+  box-shadow: 4px 4px 0 #1a1a1a;
+}
+
+.proof-num {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  color: #d94f3a;
+  letter-spacing: -0.03em;
+}
+
+.proof-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #1a1a1a;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.proof-desc {
+  font-size: 13px;
+  color: #6b6b6b;
+  margin-top: 8px;
+}
+
+/* ============= EMAIL CAPTURE ============= */
+.email-capture {
+  padding: 60px 0;
+}
+
+.email-card {
+  background: #ffffff;
+  border: 1px solid #1a1a1a;
+  box-shadow: 6px 6px 0 #d94f3a;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.email-card h3 {
+  font-size: 36px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.email-card p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #6b6b6b;
+}
+
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.email-input {
+  border: 1px solid #1a1a1a;
+  background: #f4f1ea;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+}
+
+.email-input:focus {
+  outline: 2px solid #d94f3a;
+  outline-offset: 2px;
+}
+
+.email-submit {
+  background: #1a1a1a;
+  color: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #d94f3a;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.email-submit:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #d94f3a;
+}
+
+/* ============= CTA STRIP ============= */
+.cta-strip {
+  background: #1a1a1a;
+  color: #f4f1ea;
+  padding: 80px 0;
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.cta-grid h2 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  color: #f4f1ea;
+  letter-spacing: -0.025em;
+}
+
+.cta-btn {
+  background: #d94f3a;
+  color: #f4f1ea;
+  border: 1px solid #f4f1ea;
+  padding: 22px 32px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 6px 6px 0 #f4f1ea;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.cta-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #f4f1ea;
+}
+
+.cta-btn:active {
+  transform: scale(0.97);
+  box-shadow: 4px 4px 0 #f4f1ea;
+}
+
+/* ============= FOOTER ============= */
+footer {
+  background: #f4f1ea;
+  padding: 48px 0;
+  border-top: 1px solid #1a1a1a;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 16px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.footer-col p {
+  font-size: 13px;
+  color: #6b6b6b;
+  margin-top: 16px;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  font-size: 13px;
+  color: #1a1a1a;
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.footer-col ul li a:hover {
+  color: #d94f3a;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #1a1a1a;
+  font-size: 12px;
+  color: #6b6b6b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a1a;
+  font-size: 14px;
+  transition: all 120ms ease;
+}
+
+.footer-social a:hover {
+  background: #d94f3a;
+  color: #f4f1ea;
+}
+
+/* ============= MODAL ============= */
+#reserve-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,26,26,0.7);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+#reserve-modal.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #f4f1ea;
+  border: 1px solid #1a1a1a;
+  box-shadow: 8px 8px 0 #d94f3a;
+  padding: 40px;
+  width: 480px;
+  position: relative;
+  animation: popIn 200ms ease forwards;
+}
+
+@keyframes popIn {
+  from { transform: translate(8px, 8px); opacity: 0; }
+  to { transform: translate(0,0); opacity: 1; }
+}
+
+.modal-box h3 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+  border: 1px solid #1a1a1a;
+  background: #ffffff;
+  padding: 12px;
+  font-size: 14px;
+  width: 100%;
+  font-family: inherit;
+  border-radius: 0;
+}
+
+.modal-submit {
+  width: 100%;
+  background: #d94f3a;
+  color: #f4f1ea;
+  padding: 16px;
+  border: 1px solid #1a1a1a;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  margin-top: 8px;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.modal-submit:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #1a1a1a;
+}
+
+/* ============= SECTION SPACING ============= */
+section { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+
+<!-- ============= TOP NAV ============= -->
+<div class="wrap">
+  <nav class="topnav">
+    <a href="#" class="logo-block">
+      <span class="logo-mark"></span>OLWEN/PRESS
+    </a>
+    <div class="nav-items">
+      <a href="#hardware" class="nav-link active" onclick="switchNav(this); event.preventDefault();"><i class="fa-solid fa-microchip"></i>Hardware</a>
+      <a href="#specs" class="nav-link" onclick="switchNav(this); event.preventDefault();"><i class="fa-solid fa-list-check"></i>Specs</a>
+      <a href="#repair" class="nav-link" onclick="switchNav(this); event.preventDefault();"><i class="fa-solid fa-screwdriver-wrench"></i>Repair</a>
+      <a href="#press" class="nav-link" onclick="switchNav(this); event.preventDefault();"><i class="fa-solid fa-newspaper"></i>Press Kit</a>
+      <button class="nav-cta" onclick="reserveOlwen()">PRE-ORDER</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ============= HERO ============= -->
+<section id="hardware" class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="pill-row">
+        <span class="pill">OPEN HARDWARE</span>
+        <span class="pill">CERN-OHL-S v2</span>
+      </div>
+      <div class="eyebrow">OLWEN 14 — LAUNCH CAMPAIGN / Q3 2026</div>
+      <h1 class="hero-h1">A laptop you can <span class="hl">open</span> without voiding anything.</h1>
+      <p class="hero-sub">Fully documented schematics. Replaceable everything. Built in collaboration with the Penang Hardware Collective and shipped under CERN-OHL-S so you actually own the machine on your desk.</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="reserveOlwen()">RESERVE — RM 6,890</button>
+        <button class="btn-secondary">READ THE SCHEMATIC →</button>
+      </div>
+      <div class="countdown">
+        <span class="countdown-label">LAUNCH IN</span>
+        <div class="countdown-box">
+          <div class="countdown-num" id="cd-days">47</div>
+          <div class="countdown-unit">DAYS</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="cd-hrs">12</div>
+          <div class="countdown-unit">HRS</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="cd-mins">38</div>
+          <div class="countdown-unit">MIN</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="cd-secs">22</div>
+          <div class="countdown-unit">SEC</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="annot tl"><span class="dash"></span>01 — RISC-V MAINBOARD</div>
+      <div class="annot tr">02 — MATTE 14" PANEL<span class="dash"></span></div>
+      <div class="annot bl"><span class="dash"></span>03 — SWAPPABLE BATTERY</div>
+      <div class="annot br">04 — MAGNETIC HINGE<span class="dash"></span></div>
+
+      <div class="laptop-screen">
+        <div class="screen-line"></div>
+        <div class="screen-line"></div>
+        <div class="screen-block"></div>
+        <div class="screen-line"></div>
+        <div class="screen-line"></div>
+      </div>
+      <div class="laptop-base"></div>
+      <div class="laptop-keys">
+        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SPEC BENTO ============= -->
+<section id="specs" class="wrap">
+  <div class="section-head">
+    <div class="section-eyebrow">[ 02 ] SPECIFICATIONS</div>
+    <h2 class="section-h2">Numbers, not adjectives.</h2>
+  </div>
+  <div class="spec-grid">
+    <div class="spec-card">
+      <div>
+        <div class="spec-top-label">CPU / SoC</div>
+        <div class="spec-number">RV64-G</div>
+        <div class="spec-desc">SiFive P670 octa-core at 2.4GHz. Fully open ISA. No microcode blobs.</div>
+      </div>
+      <i class="fa-solid fa-microchip spec-icon"></i>
+    </div>
+    <div class="spec-card">
+      <div>
+        <div class="spec-top-label">MEMORY / STORAGE</div>
+        <div class="spec-number">32 + 2TB</div>
+        <div class="spec-desc">LPDDR5 modules on socketed SO-DIMMs. M.2 2280 NVMe slot. User-replaceable.</div>
+      </div>
+      <i class="fa-solid fa-memory spec-icon"></i>
+    </div>
+    <div class="spec-card">
+      <div>
+        <div class="spec-top-label">WEIGHT / DIMENSIONS</div>
+        <div class="spec-number">1.34 kg</div>
+        <div class="spec-desc">314 × 220 × 18.5 mm aluminium chassis. Fasteners are Torx T5 — not glue.</div>
+      </div>
+      <i class="fa-solid fa-weight-scale spec-icon"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ============= BAR CHART ============= -->
+<section id="repair" class="wrap">
+  <div class="bar-section">
+    <div class="bar-left">
+      <div class="section-eyebrow">[ 03 ] WHY IT MATTERS</div>
+      <h2 class="section-h2">Scored against the industry.</h2>
+      <p>Every modern laptop gets a repairability index from iFixit, a port count audit, and a verified battery cycle test. Here is how the Olwen 14 compares to three popular 14-inch competitors shipping in 2026.</p>
+    </div>
+    <div class="bar-card">
+      <div class="bar-title">REPAIRABILITY INDEX (0–10)</div>
+
+      <div class="bar-row">
+        <div class="bar-label">Olwen 14</div>
+        <div class="bar-track"><div class="bar-fill brick" style="--target: 96%;"></div></div>
+        <div class="bar-value">9.6</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Framework 13</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 92%;"></div></div>
+        <div class="bar-value">9.2</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">MacBook Air</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 35%;"></div></div>
+        <div class="bar-value">3.5</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Dell XPS 14</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 41%;"></div></div>
+        <div class="bar-value">4.1</div>
+      </div>
+
+      <hr class="bar-sep">
+      <div class="bar-title">PORTS (count)</div>
+
+      <div class="bar-row">
+        <div class="bar-label">Olwen 14</div>
+        <div class="bar-track"><div class="bar-fill brick" style="--target: 100%;"></div></div>
+        <div class="bar-value">8</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Framework 13</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 50%;"></div></div>
+        <div class="bar-value">4</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">MacBook Air</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 37%;"></div></div>
+        <div class="bar-value">3</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Dell XPS 14</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 50%;"></div></div>
+        <div class="bar-value">4</div>
+      </div>
+
+      <hr class="bar-sep">
+      <div class="bar-title">BATTERY CYCLES TO 80%</div>
+
+      <div class="bar-row">
+        <div class="bar-label">Olwen 14</div>
+        <div class="bar-track"><div class="bar-fill brick" style="--target: 100%;"></div></div>
+        <div class="bar-value">2000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Framework 13</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 50%;"></div></div>
+        <div class="bar-value">1000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">MacBook Air</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 50%;"></div></div>
+        <div class="bar-value">1000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Dell XPS 14</div>
+        <div class="bar-track"><div class="bar-fill" style="--target: 40%;"></div></div>
+        <div class="bar-value">800</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PRODUCTS ============= -->
+<section class="wrap">
+  <div class="section-head" style="padding-top: 60px;">
+    <div class="section-eyebrow">[ 04 ] BUY THE PARTS</div>
+    <h2 class="section-h2">Modular, by design.</h2>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">ALL PARTS</button>
+    <button class="filter-btn" onclick="filterProducts('compute', this)">COMPUTE</button>
+    <button class="filter-btn" onclick="filterProducts('input', this)">INPUT</button>
+    <button class="filter-btn" onclick="filterProducts('power', this)">POWER</button>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <div class="product-card" data-cat="compute">
+      <div class="product-img">
+        <span class="sale-badge">PRE-ORDER</span>
+        <i class="fa-solid fa-microchip"></i>
+      </div>
+      <div class="product-body">
+        <div class="product-sku">SKU-OL-MB-14</div>
+        <h3 class="product-name">Olwen 14 Mainboard Kit</h3>
+        <div class="product-price">RM 3,290.00</div>
+        <p class="product-desc">RISC-V SoC, RAM sockets, M.2 slot, and the screws to mount it. Fits the Olwen 14 chassis.</p>
+      </div>
+      <button class="add-to-cart" onclick="addToCart('SKU-OL-MB-14', this)">ADD TO CART →</button>
+    </div>
+    <div class="product-card" data-cat="input">
+      <div class="product-img">
+        <span class="sale-badge">IN STOCK</span>
+        <i class="fa-solid fa-keyboard"></i>
+      </div>
+      <div class="product-body">
+        <div class="product-sku">SKU-OL-KB-T1</div>
+        <h3 class="product-name">Modular Keyboard Tray</h3>
+        <div class="product-price">RM 480.00</div>
+        <p class="product-desc">Hot-swap mechanical switches, 60-key compact ISO layout. Pull and replace in 90 seconds with no tools.</p>
+      </div>
+      <button class="add-to-cart" onclick="addToCart('SKU-OL-KB-T1', this)">ADD TO CART →</button>
+    </div>
+    <div class="product-card" data-cat="power">
+      <div class="product-img">
+        <span class="sale-badge">SHIPS Q3</span>
+        <i class="fa-solid fa-battery-three-quarters"></i>
+      </div>
+      <div class="product-body">
+        <div class="product-sku">SKU-OL-BT-55</div>
+        <h3 class="product-name">Replaceable Battery Module</h3>
+        <div class="product-price">RM 320.00</div>
+        <p class="product-desc">55Wh LiFePO4 pack. Released by a single slider — no adhesive, no service appointment, no excuses.</p>
+      </div>
+      <button class="add-to-cart" onclick="addToCart('SKU-OL-BT-55', this)">ADD TO CART →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SOCIAL PROOF ============= -->
+<section class="wrap social-proof">
+  <div class="section-eyebrow">[ 04B ] WHAT BACKERS ARE SAYING</div>
+  <h2 class="section-h2" style="font-size: 44px;">Numbers from the first 90 days.</h2>
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-num">2,847</div>
+      <div class="proof-label">PRE-ORDERS</div>
+      <div class="proof-desc">From 38 countries since reservations opened in January 2026.</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">RM19.6M</div>
+      <div class="proof-label">RESERVED REVENUE</div>
+      <div class="proof-desc">Refundable deposits held in escrow at Maybank Berhad.</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">14</div>
+      <div class="proof-label">STOCKIST PARTNERS</div>
+      <div class="proof-desc">Independent repair shops and hackerspaces across Malaysia.</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">9.6 / 10</div>
+      <div class="proof-label">IFIXIT SCORE</div>
+      <div class="proof-desc">The highest score ever awarded to a 14-inch consumer laptop.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PRESS TABLE ============= -->
+<section id="press" class="wrap press-section">
+  <div class="section-head">
+    <div class="section-eyebrow">[ 05 ] EARLY BACKERS</div>
+    <h2 class="section-h2">Reserved by these stockists.</h2>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ORDER #</th>
+          <th>STOCKIST</th>
+          <th>CONTACT</th>
+          <th>UNITS</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>OL-2026-0118</td>
+          <td>Penang Hardware Collective</td>
+          <td>Aisha Bt Ramlan</td>
+          <td>120 units</td>
+          <td><span class="badge badge-confirmed">CONFIRMED</span></td>
+        </tr>
+        <tr>
+          <td>OL-2026-0119</td>
+          <td>Hackerspace KL</td>
+          <td>Tan Wei Ming</td>
+          <td>48 units</td>
+          <td><span class="badge badge-confirmed">CONFIRMED</span></td>
+        </tr>
+        <tr>
+          <td>OL-2026-0120</td>
+          <td>Kedai Repair Bangsar</td>
+          <td>Siti Nuraini</td>
+          <td>24 units</td>
+          <td><span class="badge badge-confirmed">CONFIRMED</span></td>
+        </tr>
+        <tr>
+          <td>OL-2026-0121</td>
+          <td>JB Maker Lab</td>
+          <td>Lim Chee Keong</td>
+          <td>36 units</td>
+          <td><span class="badge badge-pending">PENDING</span></td>
+        </tr>
+        <tr>
+          <td>OL-2026-0122</td>
+          <td>Open Source Sabah</td>
+          <td>Mohd Faizal Abdullah</td>
+          <td>60 units</td>
+          <td><span class="badge badge-confirmed">CONFIRMED</span></td>
+        </tr>
+        <tr>
+          <td>OL-2026-0123</td>
+          <td>Repair Cafe Ipoh</td>
+          <td>Nurul Izzah Hashim</td>
+          <td>18 units</td>
+          <td><span class="badge badge-pending">PENDING</span></td>
+        </tr>
+        <tr>
+          <td>OL-2026-0124</td>
+          <td>Cyberjaya Tech Co-op</td>
+          <td>Rajesh Krishnan</td>
+          <td>90 units</td>
+          <td><span class="badge badge-confirmed">CONFIRMED</span></td>
+        </tr>
+        <tr>
+          <td>OL-2026-0125</td>
+          <td>Kuching Electronics</td>
+          <td>Vivian Chong Mei Ling</td>
+          <td>15 units</td>
+          <td><span class="badge badge-review">REVIEW</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============= EMAIL CAPTURE ============= -->
+<section class="wrap email-capture">
+  <div class="email-card">
+    <div>
+      <div class="section-eyebrow">[ 06 ] STAY IN THE LOOP</div>
+      <h3>Schematics in your inbox, monthly.</h3>
+      <p>BOM revisions, hardware errata, firmware drops, and field reports from the Penang assembly line. No marketing fluff — just the changelog.</p>
+    </div>
+    <form class="email-form" onsubmit="event.preventDefault(); subscribeEmail(this);">
+      <input type="email" class="email-input" placeholder="your@email.com" required>
+      <input type="text" class="email-input" placeholder="Your country (e.g., Malaysia)">
+      <button type="submit" class="email-submit">SUBSCRIBE — IT'S FREE →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============= CTA STRIP ============= -->
+<section class="cta-strip">
+  <div class="wrap">
+    <div class="cta-grid">
+      <h2>Open the machine. Read the schematic. Fix the part.</h2>
+      <div>
+        <button class="cta-btn" onclick="downloadPressKit()">DOWNLOAD PRESS KIT (12MB)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="logo-block"><span class="logo-mark"></span>OLWEN/PRESS</a>
+        <p>Open-source hardware. Made in Penang. Shipped worldwide from Q3 2026.</p>
+      </div>
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <ul>
+          <li><a href="#">Mainboard</a></li>
+          <li><a href="#">Keyboard</a></li>
+          <li><a href="#">Battery</a></li>
+          <li><a href="#">Schematics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>LICENSE</h4>
+        <ul>
+          <li><a href="#">CERN-OHL-S v2</a></li>
+          <li><a href="#">Source Repo</a></li>
+          <li><a href="#">BOM</a></li>
+          <li><a href="#">KiCad Files</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:press@olwen.press">press@olwen.press</a></li>
+          <li><a href="tel:+6042268821">+60 4-226 8821</a></li>
+          <li><a href="#">Mastodon</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Olwen Press Sdn Bhd. Released under CERN-OHL-S v2.</div>
+      <div class="footer-social">
+        <a href="#" title="Mastodon"><i class="fa-brands fa-mastodon"></i></a>
+        <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" title="RSS"><i class="fa-solid fa-rss"></i></a>
+        <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============= MODAL ============= -->
+<div id="reserve-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('reserve-modal').classList.remove('open'); document.getElementById('reserve-modal').style.display='none';">×</button>
+    <h3>Reserve your Olwen 14</h3>
+    <form onsubmit="event.preventDefault(); submitReservation();">
+      <div class="form-group">
+        <label>FULL NAME</label>
+        <input type="text" required>
+      </div>
+      <div class="form-group">
+        <label>EMAIL</label>
+        <input type="email" required>
+      </div>
+      <div class="form-group">
+        <label>MALAYSIAN STATE</label>
+        <select required>
+          <option value="">Select state…</option>
+          <option>Selangor</option>
+          <option>Kuala Lumpur</option>
+          <option>Penang</option>
+          <option>Johor</option>
+          <option>Sabah</option>
+          <option>Sarawak</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>QUANTITY</label>
+        <input type="number" value="1" min="1" required>
+      </div>
+      <button type="submit" class="modal-submit">CONFIRM RESERVATION (RM 6,890 × QTY)</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function reserveOlwen() {
+  const modal = document.getElementById('reserve-modal');
+  modal.style.display = 'flex';
+  modal.classList.add('open');
+}
+
+function addToCart(sku, btn) {
+  const originalText = 'ADD TO CART →';
+  btn.textContent = '✓ ADDED';
+  btn.classList.add('added');
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.classList.remove('added');
+  }, 1500);
+}
+
+function downloadPressKit() {
+  alert('Press kit download starting — olwen-press-kit-2026.zip (12.4MB)');
+}
+
+function switchNav(item) {
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  item.classList.add('active');
+  const target = item.getAttribute('href');
+  if (target && target.startsWith('#')) {
+    const el = document.querySelector(target);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function submitReservation() {
+  alert('Reservation received. Confirmation email will arrive within 5 minutes.');
+  document.getElementById('reserve-modal').classList.remove('open');
+  document.getElementById('reserve-modal').style.display = 'none';
+}
+
+function subscribeEmail(form) {
+  const btn = form.querySelector('.email-submit');
+  const original = btn.textContent;
+  btn.textContent = '✓ SUBSCRIBED';
+  setTimeout(() => { btn.textContent = original; form.reset(); }, 2000);
+}
+
+// Countdown
+(function() {
+  const target = new Date();
+  target.setDate(target.getDate() + 47);
+  target.setHours(target.getHours() + 12);
+  target.setMinutes(target.getMinutes() + 38);
+
+  function tick() {
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= days * 1000 * 60 * 60 * 24;
+    const hrs = Math.floor(diff / (1000 * 60 * 60));
+    diff -= hrs * 1000 * 60 * 60;
+    const mins = Math.floor(diff / (1000 * 60));
+    diff -= mins * 1000 * 60;
+    const secs = Math.floor(diff / 1000);
+
+    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('cd-hrs').textContent = String(hrs).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

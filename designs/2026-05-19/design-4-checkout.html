@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Ferncrest Provisions</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+:root {
+  --sage: #4A6B3A;
+  --sage-hover: #3D5930;
+  --sage-light: #E8F0E2;
+  --bg-page: #FAFAF7;
+  --bg-card: #FFFFFF;
+  --border: #E8E6E0;
+  --text-primary: #1A1A1A;
+  --text-secondary: #6B6B66;
+  --text-muted: #9A9A94;
+  --pill-success-bg: #DCFCE7;
+  --pill-success-fg: #16A34A;
+  --pill-error-bg: #FEE2E2;
+  --pill-error-fg: #DC2626;
+  --pill-warning-bg: #FEF3C7;
+  --pill-warning-fg: #B45309;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  margin: 0;
+  animation: fadeIn 400ms ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 48px;
+}
+
+.header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--sage);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo i {
+  font-size: 18px;
+}
+
+.step-indicator {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  gap: 48px;
+  align-items: start;
+}
+
+.summary-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.summary-heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.summary-subheading {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin: 0 0 32px 0;
+}
+
+.produce-row {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+
+.produce-row:last-of-type {
+  border-bottom: 1px solid var(--border);
+}
+
+.produce-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--sage-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sage);
+  font-size: 20px;
+}
+
+.produce-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.produce-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.produce-description {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.produce-price {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.subtotal-block {
+  padding-top: 24px;
+}
+
+.subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.subtotal-row.discount .amount {
+  color: var(--sage);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.total-label {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.total-amount {
+  font-weight: 800;
+  font-size: 48px;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.form-panel {
+  width: 560px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.form-heading {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 28px 0;
+}
+
+.form-section {
+  margin-bottom: 32px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.field-group {
+  margin-bottom: 20px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+  color: var(--text-primary);
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.field-input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  background: #FFF;
+  color: var(--text-primary);
+  transition: border-color 180ms ease, outline 180ms ease;
+}
+
+.field-input:focus {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+  border-color: var(--sage);
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: pillEnter 240ms var(--ease-spring);
+}
+
+@keyframes pillEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.pill-success {
+  background: var(--pill-success-bg);
+  color: var(--pill-success-fg);
+}
+
+.pill-error {
+  background: var(--pill-error-bg);
+  color: var(--pill-error-fg);
+}
+
+.pill-warning {
+  background: var(--pill-warning-bg);
+  color: var(--pill-warning-fg);
+}
+
+.slot-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.slot-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.slot-scroll::-webkit-scrollbar-track {
+  background: var(--bg-page);
+  border-radius: 3px;
+}
+
+.slot-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.date-card {
+  min-width: 96px;
+  height: 96px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 12px;
+  cursor: pointer;
+  background: #FFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.date-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.date-card.selected {
+  border: 2px solid var(--sage);
+  background: var(--sage-light);
+}
+
+.date-weekday {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+.date-card.selected .date-weekday {
+  color: var(--sage);
+}
+
+.date-day {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.date-month {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.location-card {
+  border: 1px solid var(--border);
+  background: #FFF;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.location-card:hover {
+  border-color: var(--sage);
+}
+
+.location-card.selected {
+  border: 2px solid var(--sage);
+  background: var(--sage-light);
+}
+
+.location-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.location-address {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.payment-info {
+  padding: 14px 16px;
+  background: var(--bg-page);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.payment-info i {
+  font-size: 16px;
+  color: var(--sage);
+}
+
+.payment-info span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.confirm-button {
+  width: 100%;
+  height: 56px;
+  background: var(--sage);
+  color: #FFF;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.confirm-button:hover {
+  background: var(--sage-hover);
+  transform: translateY(-1px);
+}
+
+.confirm-button:active {
+  transform: translateY(0);
+}
+
+.confirm-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.terms-text {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--sage-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sage);
+  font-size: 28px;
+}
+
+.success-heading {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 20px 0 0 0;
+}
+
+.success-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 8px 0 0 0;
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .form-panel {
+    width: 100%;
+  }
+  
+  .container {
+    padding: 24px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+  }
+  
+  .summary-panel,
+  .form-panel {
+    padding: 24px;
+  }
+  
+  .total-amount {
+    font-size: 36px;
+  }
+  
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <div class="logo">
+      <i class="fa-solid fa-leaf"></i>
+      Ferncrest Provisions
+    </div>
+    <div class="step-indicator">Step 1 of 2</div>
+  </header>
+
+  <div class="main-grid">
+    <div class="summary-panel">
+      <h1 class="summary-heading">Your Tuesday box, ready for pickup</h1>
+      <p class="summary-subheading">Pickup window: Tuesday, May 26 · 3:00–7:00 PM</p>
+      
+      <div class="produce-list">
+        <div class="produce-row">
+          <div class="produce-icon">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div class="produce-details">
+            <p class="produce-name">Spring Greens Box</p>
+            <p class="produce-description">Arugula · Butter lettuce · Pea shoots · Radish</p>
+          </div>
+          <div class="produce-price">RM 42.00</div>
+        </div>
+
+        <div class="produce-row">
+          <div class="produce-icon">
+            <i class="fa-solid fa-wheat-awn"></i>
+          </div>
+          <div class="produce-details">
+            <p class="produce-name">Heritage Grain Share</p>
+            <p class="produce-description">Stone-ground cornmeal · Spelt flour · Rolled oats</p>
+          </div>
+          <div class="produce-price">RM 38.00</div>
+        </div>
+
+        <div class="produce-row">
+          <div class="produce-icon">
+            <i class="fa-solid fa-apple-whole"></i>
+          </div>
+          <div class="produce-details">
+            <p class="produce-name">Orchard Stone Fruit</p>
+            <p class="produce-description">White peaches · Apricots · Pluots</p>
+          </div>
+          <div class="produce-price">RM 34.00</div>
+        </div>
+      </div>
+
+      <div class="subtotal-block">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span class="amount">RM 114.00</span>
+        </div>
+        <div class="subtotal-row discount">
+          <span>Member discount</span>
+          <span class="amount">−RM 8.00</span>
+        </div>
+        <div class="subtotal-row">
+          <span>Local delivery</span>
+          <span class="amount">RM 6.00</span>
+        </div>
+        <div class="divider"></div>
+        <div class="total-row">
+          <span class="total-label">Total</span>
+          <span class="total-amount">RM 112.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-panel" id="formPanel">
+      <h2 class="form-heading">Checkout details</h2>
+      
+      <div class="form-section">
+        <span class="section-label">CONTACT</span>
+        
+        <div class="field-group">
+          <label class="field-label">Full name</label>
+          <div class="field-row">
+            <input type="text" class="field-input" value="Nur Aisyah Binti Rahman" oninput="validateField(this)">
+            <span class="pill pill-success">✓ Valid</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <div class="field-row">
+            <input type="email" class="field-input" value="nur.aisyah@ferncrest.my" oninput="validateField(this)">
+            <span class="pill pill-success">✓ Valid</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Phone</label>
+          <div class="field-row">
+            <input type="tel" class="field-input" value="012-3847-291" oninput="validateField(this)">
+            <span class="pill pill-warning">Verify number</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <span class="section-label">PICKUP DATE</span>
+        <div class="slot-scroll">
+          <div class="date-card" onclick="selectDateCard(this)">
+            <div class="date-weekday">MON</div>
+            <div class="date-day">25</div>
+            <div class="date-month">May</div>
+          </div>
+          <div class="date-card selected" onclick="selectDateCard(this)">
+            <div class="date-weekday">TUE</div>
+            <div class="date-day">26</div>
+            <div class="date-month">May</div>
+          </div>
+          <div class="date-card" onclick="selectDateCard(this)">
+            <div class="date-weekday">WED</div>
+            <div class="date-day">27</div>
+            <div class="date-month">May</div>
+          </div>
+          <div class="date-card" onclick="selectDateCard(this)">
+            <div class="date-weekday">THU</div>
+            <div class="date-day">28</div>
+            <div class="date-month">May</div>
+          </div>
+          <div class="date-card" onclick="selectDateCard(this)">
+            <div class="date-weekday">FRI</div>
+            <div class="date-day">29</div>
+            <div class="date-month">May</div>
+          </div>
+          <div class="date-card" onclick="selectDateCard(this)">
+            <div class="date-weekday">SAT</div>
+            <div class="date-day">30</div>
+            <div class="date-month">May</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <span class="section-label">PICKUP LOCATION</span>
+        <div class="location-grid">
+          <div class="location-card selected" onclick="selectLocation(this)">
+            <p class="location-name">Ferncrest Farm Stand</p>
+            <p class="location-address">12 Jalan Kebun, Bangsar, KL</p>
+          </div>
+          <div class="location-card" onclick="selectLocation(this)">
+            <p class="location-name">Co-op Pickup Hub</p>
+            <p class="location-address">88 Jalan SS2/24, Petaling Jaya</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-info">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Secure checkout · Encrypted with TLS 1.3</span>
+      </div>
+
+      <button class="confirm-button" onclick="confirmCheckout()">
+        Confirm pickup · RM 112.00
+      </button>
+
+      <p class="terms-text">
+        By confirming you agree to our pickup terms. Boxes held for 24 hours.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+function selectDateCard(el) {
+  const allCards = document.querySelectorAll('.date-card');
+  allCards.forEach(card => card.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectLocation(el) {
+  const allCards = document.querySelectorAll('.location-card');
+  allCards.forEach(card => card.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function validateField(input) {
+  const pill = input.parentElement.querySelector('.pill');
+  if (!pill) return;
+  
+  pill.classList.remove('pill-enter');
+  void pill.offsetWidth;
+  pill.classList.add('pill-enter');
+  
+  if (input.value.length >= 3) {
+    pill.textContent = '✓ Valid';
+    pill.className = 'pill pill-success';
+    pill.style.display = 'inline-block';
+  } else if (input.value.length > 0 && input.value.length < 3) {
+    pill.textContent = 'Too short';
+    pill.className = 'pill pill-error';
+    pill.style.display = 'inline-block';
+  } else {
+    pill.style.display = 'none';
+  }
+}
+
+function confirmCheckout() {
+  const button = document.querySelector('.confirm-button');
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing…';
+  
+  setTimeout(() => {
+    const formPanel = document.getElementById('formPanel');
+    formPanel.innerHTML = `
+      <div class="success-state">
+        <div class="success-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 class="success-heading">Pickup confirmed</h2>
+        <p class="success-text">Order #FC-2851 · See you Tuesday</p>
+      </div>
+    `;
+  }, 1400);
+}
+</script>
+
+</body>
+</html>
